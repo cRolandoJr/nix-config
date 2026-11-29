@@ -130,6 +130,9 @@ in
       gcm = "git commit -m";
       gp = "git push";
       gl = "git pull";
+
+      #Deadlock
+      dead = "cd /home/rolando/projects/deadlock/deadlocked && nix-shell --run './target/release/deadlocked'";
     };
 
     initContent = ''
