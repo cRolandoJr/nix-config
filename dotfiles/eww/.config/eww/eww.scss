@@ -343,41 +343,6 @@ window {
   color: $white;
 }
 
-// ── Stats card ───────────────────────────────────────────────────────────────
-.circ {
-  background-color: rgba($navy, 0.60);
-  color: $cyan;
-  border-radius: 100px;
-}
-.circ-cpu   { color: $blue; background-color: $blue-dim; }
-.circ-ram   { color: $cyan; background-color: $cyan-soft; }
-.circ-bat   { color: $ok;   background-color: $ok-dim; }
-.circ-bat-ok  { color: $ok;  background-color: $ok-dim; }
-.circ-bat-crit { color: $crit; background-color: $crit-dim; }
-.circ-disk  { color: $warn; background-color: $warn-dim; }
-.circ-gpu   { color: $blue; background-color: $blue-dim; }
-.circ-net   { color: $ok;   background-color: $ok-dim; }
-
-.circ-icon {
-  font-size: 22px;
-  color: $fg-dim;
-}
-.circ-value {
-  color: $fg;
-  font-size: 13px;
-  font-weight: bold;
-}
-.circ-label {
-  color: $fg-dim;
-  font-size: 10px;
-}
-
-// El dato que el porcentaje no responde: temperatura, GiB libres, watts.
-.circ-extra {
-  color: $cyan;
-  font-size: 10px;
-}
-
 // ── Network card ─────────────────────────────────────────────────────────────
 .net-row {
   background-color: $surface-1;
@@ -640,3 +605,11 @@ tooltip decoration {
   border-radius: 2px;
   min-width: 8px;
 }
+
+// Resumen y acceso al monitor.
+.compact-stat { min-width: 70px; padding: 8px; }
+.compact-icon { color: $cyan; font-size: 27px; }
+.compact-value { color: $fg; font-size: 21px; font-weight: bold; }
+.compact-label { color: $fg-dim; font-size: 12px; }
+.monitor-button { background-image: none; background-color: $surface-1; border: 1px solid $border-hi; border-radius: $rad-sm; padding: 9px; color: $cyan; font-weight: bold; }
+.monitor-button:hover { background-color: $surface-2; color: $white; }

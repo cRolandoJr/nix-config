@@ -1339,6 +1339,7 @@ Scope {
         height: hexListView.height
         clip: false
         property int colIdx: index
+        z: colIdx === hexListView._selectedCol ? 1 : 0
 
         readonly property real _colCenter: (x - hexListView.contentX) + width * 0.5
         readonly property bool _insideView: _colCenter > -hexListView._hexW && _colCenter < hexListView.width + hexListView._hexW
@@ -1381,6 +1382,14 @@ Scope {
             parallaxY: 0
 
             scale: hexCol._colScale
+            property real selectionScale: isSelected ? 1.08 : 1
+            Behavior on selectionScale { NumberAnimation { duration: Style.animFast; easing.type: Easing.OutCubic } }
+            transform: Scale {
+              origin.x: width / 2
+              origin.y: height / 2
+              xScale: selectionScale
+              yScale: selectionScale
+            }
             transformOrigin: hexCol._nearLeft ? Item.Left : Item.Right
             opacity: hexCol._colScale < 0.01 ? 0 : 1
             pulledOut: hexBackOverlay.overlayItemKey !== "" && hexBackOverlay.overlayItemKey === ((itemData && ((itemData.weId || "") !== "")) ? itemData.weId : (itemData ? itemData.name : ""))

@@ -64,17 +64,16 @@
   ;; el script ya emite la ruta (o vacío), así que acá solo hay que elegir el player
   "bash -c 'P=$(playerctl --list-all 2>/dev/null | grep -i spotify | head -1); [ -z \"$P\" ] && P=$(playerctl --list-all 2>/dev/null | head -1); $HOME/.config/eww/scripts/mpris-art.sh \"$P\"'")
 
-(defpoll gpu
-  :interval "3s"
-  :initial '{"busy":0,"vram_used":0,"vram_total":0,"temp":0}'
-  "$HOME/.config/eww/scripts/gpu-stat.sh")
+(defpoll nightlight
+  :interval "2s"
+  :initial "unknown"
+  "hyprctl hyprsunset temperature 2>/dev/null | awk 'NR == 1 && $1 ~ /^[0-9]+$/ { print ($1 < 5000 ? \"on\" : \"off\"); found=1 } END { if (!found) print \"unknown\" }'")
 
 (defpoll media_tick
   :interval "500ms"
   :initial '{"status":"stopped","position":0,"pct":0,"elapsed":"","total":"","remaining":"","stalled":false,"lyric":"","lyric_prev":"","lyric_next":""}'
   "$HOME/.config/eww/scripts/media-tick.sh")
 
-(defvar ram_mode "pct")
 
 
 ;; ── Header ───────────────────────────────────────────────────────────────────
@@ -285,104 +284,23 @@
                  :visible {media_tick.lyric_next != ""}))))))
 
 
-(defwidget circ-stat [value label icon cls extra]
-  (box :class "circ-stat-wrap"
-       :orientation "h"
-       :space-evenly false
-       :spacing 10
-       :hexpand true
-    (circular-progress
-      :value value
-      :class "circ ${cls}"
-      :thickness 7
-      :width 70
-      :height 70
-      :valign "center"
-      (label :class "circ-icon" :text icon))
-    (box :orientation "v" :space-evenly false :spacing 1 :valign "center"
-      (label :class "circ-value" :text "${value}%" :halign "start")
-      (label :class "circ-label" :text label :halign "start")
-      (label :class "circ-extra" :text extra :halign "start"))))
-
-(defwidget circ-stat-ram []
-  (eventbox :cursor "pointer"
-            :onclick "eww update ram_mode=${ram_mode == 'gib' ? 'swap' : 'gib'}"
-    (box :class "circ-stat-wrap"
-         :orientation "h"
-         :space-evenly false
-         :spacing 10
-         :hexpand true
-      (circular-progress
-        :value {EWW_RAM.used_mem_perc}
-        :class "circ circ-ram"
-        :thickness 7
-        :width 70
-        :height 70
-        :valign "center"
-        (label :class "circ-icon" :text "󰘚"))
-      (box :orientation "v" :space-evenly false :spacing 1 :valign "center"
-        (label :class "circ-value" :text "${round(EWW_RAM.used_mem_perc, 0)}%" :halign "start")
-        (label :class "circ-label" :text "RAM" :halign "start")
-        ;; click alterna GiB usado/total ↔ swap: el % no dice cuánto queda
-        (label :class "circ-extra"
-               :text {ram_mode == "swap"
-                       ? "swap ${round((EWW_RAM.total_swap - EWW_RAM.free_swap) / 1073741824, 1)} / ${round(EWW_RAM.total_swap / 1073741824, 0)} GiB"
-                       : "${round(EWW_RAM.used_mem / 1073741824, 1)} / ${round(EWW_RAM.total_mem / 1073741824, 1)} GiB"}
-               :halign "start")))))
-
 (defwidget stats-card []
-  (box :class "card stats-card"
-       :orientation "v"
-       :space-evenly false
-       :spacing 4          ;; 2 gaps × 4px: los 8px exactos que sobraban en esta columna
-       :hexpand true
-    ;; 2x2 en vez de 4 en fila: cada celda gana ancho para un dato que el
-    ;; porcentaje no responde, y la card gana el alto que balancea la columna.
-    (box :orientation "h" :space-evenly true :spacing 8
-      (circ-stat :value {round(EWW_CPU.avg, 0)}
-                 :label "CPU"
-                 :icon "󰻠"
-                 :cls "circ-cpu"
-                 :extra "${round(EWW_TEMPS.K10TEMP_TCTL, 1)}°C")
-      (circ-stat-ram))
-    ;; GPU dedicada (RX 6500M) y red. Con GPU híbrida muxless saber CUÁL de las
-    ;; dos trabaja no estaba en ningún lado del sistema.
-    (box :orientation "h" :space-evenly true :spacing 8
-      (circ-stat :value {gpu.busy}
-                 :label "GPU"
-                 :icon "󰢮"
-                 :cls "circ-gpu"
-                 :extra "${gpu.temp}°C · ${gpu.vram_used} MiB")
-      ;; el anillo se llena contra un techo de 100 Mbps (12.5 MB/s), que es lo
-      ;; que da esta WiFi; sin techo una velocidad no tiene porcentaje
-      (circ-stat :value {round(EWW_NET.wlo1.NET_DOWN / 131072, 0)}
-                 :label "Red"
-                 :icon "󰀂"
-                 :cls "circ-net"
-                 :extra {EWW_NET.wlo1.NET_DOWN > 1048576
-                          ? "${round(EWW_NET.wlo1.NET_DOWN / 1048576, 1)} MiB/s ↓"
-                          : "${round(EWW_NET.wlo1.NET_DOWN / 1024, 0)} KiB/s ↓"}))
-    (box :orientation "h" :space-evenly true :spacing 8
-      (circ-stat :value {battery.capacity}
-                 :label {battery.status == "Charging" ? "Cargando"
-                          : battery.status == "Full" ? "Llena"
-                          : "Batería"}
-                 :icon {battery.status == "Charging" ? "󰂄"
-                         : battery.status == "Full" ? "󰂅"
-                         : "󰁹"}
-                 :cls {battery.capacity < "20" ? "circ-bat-crit"
-                        : battery.status == "Charging" ? "circ-bat-ok"
-                        : "circ-bat"}
-                 ;; los watts solo informan cuando descarga; a la red son 0 fijo
-                 :extra {battery.status == "Discharging"
-                          ? "${round(battery.power_uw / 1000000, 1)} W"
-                          : "enchufado"})
-      (circ-stat :value {round(EWW_DISK["/"].used_perc, 0)}
-                 :label "Disco"
-                 :icon "󰋊"
-                 :cls "circ-disk"
-                 :extra "${round(EWW_DISK["/"].free / 1073741824, 0)} GiB libres"))))
-
+  (box :class "card stats-card" :orientation "v" :space-evenly false :spacing 12 :vexpand true
+    (box :orientation "h" :space-evenly true :spacing 8 :vexpand true :valign "center"
+      (box :class "compact-stat" :orientation "v" :spacing 4
+        (label :class "compact-icon" :text "󰻠")
+        (label :class "compact-value" :text "${round(EWW_CPU.avg, 0)}%")
+        (label :class "compact-label" :text "CPU"))
+      (box :class "compact-stat" :orientation "v" :spacing 4
+        (label :class "compact-icon" :text "󰍛")
+        (label :class "compact-value" :text "${round(EWW_RAM.used_mem_perc, 0)}%")
+        (label :class "compact-label" :text "RAM"))
+      (box :class "compact-stat" :orientation "v" :spacing 4
+        (label :class "compact-icon" :text "󰁹")
+        (label :class "compact-value" :text "${battery.capacity}%")
+        (label :class "compact-label" :text {battery.status == "Charging" ? "Cargando" : "Batería"})))
+    (button :class "monitor-button" :onclick "$HOME/.config/hypr/scripts/monitor-toggle.sh"
+      (label :text "󰍛  Abrir monitor"))))
 
 ;; ── Network ───────────────────────────────────────────────────────────────────
 
@@ -525,11 +443,11 @@
           (label :class "qtoggle-icon"
                  :text {dnd_active == "true" ? "󰂛" : "󰂚"})
           (label :class "qtoggle-label" :text "No molestar")))
-      (button :class "qtoggle"
+      (button :class "qtoggle ${nightlight == 'on' ? 'qtoggle-on' : ''}"
               :onclick "$HOME/.config/hypr/scripts/toggle-nightlight.sh"
         (box :orientation "h" :space-evenly false :spacing 8
           (label :class "qtoggle-icon" :text "󰖔")
-          (label :class "qtoggle-label" :text "Night light"))))))
+          (label :class "qtoggle-label" :text {nightlight == "unknown" ? "Night light · —" : "Night light"}))))))
 
 
 
