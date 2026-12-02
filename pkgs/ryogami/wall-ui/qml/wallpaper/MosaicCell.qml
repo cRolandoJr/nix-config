@@ -164,7 +164,7 @@ Item {
     Shape {
         anchors.fill: parent
         antialiasing: true
-        visible: cell.hovered
+        visible: false
         ShapePath {
             fillColor: "transparent"
             strokeColor: cell.colors ? cell.colors.primary : Qt.rgba(1, 1, 1, 0.6)

@@ -83,6 +83,7 @@ hl.bind(
 	{ description = "Night light: alternar (hyprsunset)" }
 )
 hl.bind("SUPER + grave", hl.dsp.exec_cmd("~/.config/hypr/scripts/hub-toggle.sh"), { description = "Hub dashboard" })
+hl.bind("SUPER + SHIFT + grave", hl.dsp.exec_cmd("~/.config/hypr/scripts/monitor-toggle.sh"), { description = "Monitor del sistema" })
 
 -- --- DWINDLE LAYOUT ---
 -- togglesplit en 0.54+ va vía layoutmsg (ya no es dispatcher directo).

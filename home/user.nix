@@ -272,6 +272,22 @@ in
     Install.WantedBy = [ "graphical-session.target" ];
   };
 
+  # El historial sigue tomando muestras aunque la ventana esté cerrada.
+  systemd.user.services.victus-monitor = {
+    Unit = {
+      Description = "Monitor del sistema — historial local";
+      PartOf = [ "graphical-session.target" ];
+      After = [ "graphical-session.target" ];
+    };
+    Service = {
+      ExecStart = "${pkgs.python3}/bin/python3 ${dotfilesDir}/eww/.config/eww/monitor/collector.py";
+      Restart = "on-failure";
+      RestartSec = "5s";
+      Environment = "PATH=${lib.makeBinPath [ pkgs.systemd ]}";
+    };
+    Install.WantedBy = [ "graphical-session.target" ];
+  };
+
   # Bot de Telegram (Pedco): daemon + avisos 8/20h. Binario pineado al store
   # desde inputs.pedco-bot (reemplaza el unit y el nix-profile imperativos).
   systemd.user.services.pedco-bot = {
@@ -755,7 +771,6 @@ in
       # ~/.config/{kitty,yazi,qt6ct}. Hoy no rompe nada porque home-manager deja
       # esas rutas de solo lectura, pero no conviene depender de eso.
       ${pkgs.jq}/bin/jq '.paths.wallpaper = "${config.home.homeDirectory}/Wallpapers"
-        | .components.wallpaperSelector.displayMode = "slices"
         | .features.matugen = false
         | .features.steam = false
         | .transition = {enabled: true, shader: "random", durationMs: 600}' \

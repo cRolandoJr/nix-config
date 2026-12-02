@@ -1634,9 +1634,7 @@ Scope {
           anchors.fill: parent; anchors.margins: 4; radius: 6
           color: "transparent"
 
-          border.width: thumbGridView.hoveredIdx === gridThumbDelegate.index ? 1 : 0
-          border.color: wallpaperSelector.colors ? wallpaperSelector.colors.primary : "#ff8800"
-          Behavior on border.width { NumberAnimation { duration: Style.animFast; easing.type: Easing.OutQuad } }
+          border.width: 0
 
           property bool _pulledOut: gridBackOverlay.overlayItemKey !== "" && gridBackOverlay.overlayItemKey === ((gridThumbDelegate.model.weId || "") !== "" ? gridThumbDelegate.model.weId : gridThumbDelegate.model.name)
           visible: !_pulledOut

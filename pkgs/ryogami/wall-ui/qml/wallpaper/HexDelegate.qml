@@ -219,11 +219,8 @@ Item {
         preferredRendererType: Shape.CurveRenderer
         ShapePath {
             fillColor: "transparent"
-            strokeColor: hexItem.isSelected
-                ? (hexItem.colors ? hexItem.colors.primary : Style.fallbackAccent)
-                : Qt.rgba(0, 0, 0, 0.5)
-            Behavior on strokeColor { ColorAnimation { duration: Style.animFast } }
-            strokeWidth: hexItem.isSelected ? 1.5 : 1
+            strokeColor: "transparent"
+            strokeWidth: 0
             startX: hexItem._cx + hexItem._r;                          startY: hexItem._cy
             PathLine { x: hexItem._cx + hexItem._r * hexItem._sin30;  y: hexItem._cy - hexItem._r * hexItem._cos30 }
             PathLine { x: hexItem._cx - hexItem._r * hexItem._sin30;  y: hexItem._cy - hexItem._r * hexItem._cos30 }
