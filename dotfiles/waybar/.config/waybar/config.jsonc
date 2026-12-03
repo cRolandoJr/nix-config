@@ -218,6 +218,8 @@
     "icon-spacing": 6,
     "icon-size": 14,
     "transition-duration": 200,
+    // Cava analiza la salida de audio del reproductor, no el micrófono.
+    "ignore": [{ "type": "audio-in", "name": "cava" }],
     "modules": [
       {
         "type": "screenshare",
