@@ -370,11 +370,10 @@
          :spacing 8
       (power-btn :icon "󰌾" :label "Lock"     :cls ""            :cmd "loginctl lock-session")
       (power-btn :icon "󰒲" :label "Suspend"  :cls ""            :cmd "systemctl suspend")
-      (power-btn :icon "󰈲" :label "Logout"   :cls ""            :cmd "hyprctl dispatch 'hl.dsp.exit()'"))
+      (power-btn :icon "󰈲" :label "Logout"   :cls ""            :cmd "hyprshutdown -t 'Cerrando sesión…'"))
     (box :orientation "h"
          :space-evenly true
          :spacing 8
-      (power-btn :icon "󰜗" :label "Hibernar" :cls ""            :cmd "systemctl hibernate")
       (power-btn :icon "󰜉" :label "Reiniciar":cls ""            :cmd "systemctl reboot")
       (power-btn :icon "󰐥" :label "Apagar"   :cls "destructive" :cmd "systemctl poweroff"))))
 

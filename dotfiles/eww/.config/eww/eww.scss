@@ -604,8 +604,8 @@ tooltip decoration {
 
 // Resumen y acceso al monitor.
 .compact-stat { min-width: 70px; padding: 2px; }
-.compact-icon { color: $cyan; font-size: 20px; }
-.compact-value { color: $fg; font-size: 18px; font-weight: bold; }
+.compact-icon { color: $cyan; font-size: 27px; }
+.compact-value { color: $fg; font-size: 21px; font-weight: bold; }
 .compact-label { color: $fg-dim; font-size: 12px; }
 .monitor-button { background-image: none; background-color: $surface-1; border: 1px solid $border-hi; border-radius: $rad-sm; padding: 5px; color: $cyan; font-weight: bold; }
 .monitor-button:hover { background-color: $surface-2; color: $white; }

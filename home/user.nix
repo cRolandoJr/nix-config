@@ -462,6 +462,7 @@ in
     mako
     hypridle
     hyprlock
+    hyprshutdown
     swayosd
     cliphist
     wl-clipboard
