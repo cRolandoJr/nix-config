@@ -100,9 +100,6 @@ in
       tree = "eza --tree --icons";
       cat = "bat";
 
-      # Lanza el asistente Astro (run.sh carga config + secreto y corre el daemon).
-      astro = "~/projects/astro/run.sh";
-
       # Ruta Nix: marca la fila pendiente del calendario (nada avanza sin ✅); `ruta` solo la muestra.
       hecho = "~/Documentos/Obsidian\\ Vault/Ruta-Nix/herramientas/hecho.sh";
       ruta = "~/Documentos/Obsidian\\ Vault/Ruta-Nix/herramientas/hecho.sh ver";
@@ -469,6 +466,7 @@ in
     cliphist
     wl-clipboard
     brightnessctl
+    ddcutil
     libnotify
     kdePackages.qt6ct
     foot

@@ -39,7 +39,27 @@ else
   CLASS="dirty"
 fi
 
-TEXT="<span color='$ICON_COLOR' size='15pt'>$ICON</span>"
-TOOLTIP="NixOS $VER\nGen $GEN | Kernel $KERNEL\nFlake: $FLAKE_LABEL\nRebuild: $LAST"
+# btrbk es oneshot: inactive es normal y el resultado no prueba copia externa.
+SNAP_RESULT="$(systemctl show btrbk-home.service -p Result --value 2>/dev/null || true)"
+SNAP_FINISHED="$(systemctl show btrbk-home.service -p ExecMainExitTimestamp --value 2>/dev/null || true)"
+if [ -z "$SNAP_FINISHED" ] || [ -z "$SNAP_RESULT" ]; then
+  SNAP_RUN="sin datos de ejecución"
+elif [ "$SNAP_RESULT" = success ]; then
+  SNAP_RUN="última ejecución correcta: $SNAP_FINISHED"
+else
+  SNAP_RUN="última ejecución: $SNAP_RESULT ($SNAP_FINISHED)"
+fi
+
+SNAP_LAST="no disponible"
+for SNAP_PATH in /.snapshots/home/@home.*; do
+  [ -d "$SNAP_PATH" ] || continue
+  SNAP_NAME=${SNAP_PATH##*/}
+  if [[ "$SNAP_NAME" =~ ^@home\.([0-9]{4})([0-9]{2})([0-9]{2})T([0-9]{2})([0-9]{2})$ ]]; then
+    SNAP_LAST="${BASH_REMATCH[1]}-${BASH_REMATCH[2]}-${BASH_REMATCH[3]} ${BASH_REMATCH[4]}:${BASH_REMATCH[5]}"
+  fi
+done
+
+TEXT="<span color='$ICON_COLOR' size='20pt'>$ICON</span>"
+TOOLTIP="NixOS $VER\nGen $GEN | Kernel $KERNEL\nFlake: $FLAKE_LABEL\nRebuild: $LAST\nSnapshot local: $SNAP_LAST\nbtrbk: $SNAP_RUN"
 
 printf '{"text":"%s","tooltip":"%s","class":"%s"}\n' "$TEXT" "$TOOLTIP" "$CLASS"

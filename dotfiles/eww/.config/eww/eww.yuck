@@ -17,11 +17,6 @@
   :initial '{"temp":"--","desc":"...","icon":"󰖑","city":""}'
   "$HOME/.config/eww/scripts/weather.sh")
 
-(defpoll notif_count
-  :interval "10s"
-  :initial "0"
-  "makoctl list -j 2>/dev/null | jq 'length' || echo 0")
-
 (defpoll uptime
   :interval "60s"
   :initial "..."
@@ -37,10 +32,15 @@
   :initial "50"
   "if command -v brightnessctl >/dev/null 2>&1; then brightnessctl -m | cut -d, -f4 | tr -d %; else echo 0; fi")
 
+(defpoll samsung_brightness
+  :interval "10s"
+  :initial '{"available":false,"value":0}'
+  "bash $HOME/.config/hypr/scripts/samsung-brightness.sh get")
+
 (defpoll volume
   :interval "3s"
   :initial "50"
-  "wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk '{print int($2*100)}'")
+  "wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk '{printf \"%.0f\\n\", $2*100}'")
 
 (defpoll battery
   :interval "30s"
@@ -49,7 +49,7 @@
   "jq -n --arg c \"$(cat /sys/class/power_supply/BAT0/capacity 2>/dev/null || echo 0)\" --arg s \"$(cat /sys/class/power_supply/BAT0/status 2>/dev/null || echo unknown)\" --arg w \"$(cat /sys/class/power_supply/BAT0/power_now 2>/dev/null || echo 0)\" '{capacity: $c, status: $s, power_uw: $w}'")
 
 (defpoll dnd_active
-  :interval "5s"
+  :interval "1s"
   :initial "false"
   "makoctl mode | grep -q 'do-not-disturb' && echo true || echo false")
 
@@ -91,10 +91,11 @@
          :valign "center"
       (label :class "header-name" :text "rolando" :halign "start")
       (label :class "header-sub"  :text "Uptime · ${uptime}" :halign "start"))
-    (box :class "notif-badge-wrap"
-         :visible {notif_count != "0"}
-         :valign "center"
-      (label :class "notif-badge" :text notif_count))
+    (button :class "header-close"
+            :onclick "python3 $HOME/.config/eww/scripts/notification-history.py"
+            :tooltip "Ver notificaciones de esta sesión"
+            :valign "center"
+      (label :text "󰂚"))
     (button :class "header-close"
             :onclick "eww close hub"
             :valign "center"
@@ -130,7 +131,7 @@
   ;; El box exterior pinta el fondo de la card: GtkOverlay NO dibuja background
   ;; propio en GTK3, así que ponerle la clase `card` al overlay dejaba el texto
   ;; flotando sobre el escritorio.
-  (box :class "card media-band"
+  (box :class "card media-band" :vexpand true
     (overlay
       ;; primer hijo del overlay = el fondo (el ecualizador)
       (eq-row)
@@ -285,7 +286,7 @@
 
 
 (defwidget stats-card []
-  (box :class "card stats-card" :orientation "v" :space-evenly false :spacing 12 :vexpand true
+  (box :class "card stats-card" :orientation "v" :space-evenly false :spacing 6 :vexpand true
     (box :orientation "h" :space-evenly true :spacing 8 :vexpand true :valign "center"
       (box :class "compact-stat" :orientation "v" :spacing 4
         (label :class "compact-icon" :text "󰻠")
@@ -333,16 +334,6 @@
        :space-evenly false
        :spacing 8
        :hexpand true
-    (net-row :icon "󰖩"
-             :label "WiFi"
-             :active {network.wifi_enabled}
-             :value {network.wifi_enabled == "true"
-                      ? (network.wifi_ssid != ""
-                          ? "${network.wifi_ssid} · ${network.wifi_signal}%"
-                          : "Sin conexión")
-                      : "Apagado"}
-             :click_cmd "setsid -f $HOME/.config/rofi/wifi/wifi_manager.sh"
-             :right_cmd "$HOME/.config/eww/scripts/net-toggle.sh wifi")
     (net-row :icon "󰂯"
              :label "Bluetooth"
              :active {network.bt_powered}
@@ -408,12 +399,23 @@
            :valign "center"
         (label :class "slider-icon-modern"
                :text {brillo < "30" ? "󰃞" : brillo < "70" ? "󰃝" : "󰃠"})
-        (label :class "slider-name" :text "Brillo"
+        (label :class "slider-name" :text "Brillo · laptop"
                :hexpand true :halign "start"))
       (scale :class "hub-slider slider-brightness"
              :min 1 :max 100
              :value brillo
              :onchange "brightnessctl s {}% >/dev/null"
+             :hexpand true))
+    (box :class "slider-block"
+         :orientation "v" :space-evenly false :spacing 2
+         :visible {samsung_brightness.available}
+      (box :orientation "h" :space-evenly false :spacing 8 :valign "center"
+        (label :class "slider-icon-modern" :text "󰍹")
+        (label :class "slider-name" :text "Brillo · Samsung" :hexpand true :halign "start"))
+      (scale :class "hub-slider slider-brightness"
+             :min 0 :max 100 :round-digits 0 :timeout "5s"
+             :value {samsung_brightness.value}
+             :onchange "bash $HOME/.config/hypr/scripts/samsung-brightness.sh set {}"
              :hexpand true))
     ;; — Volumen —
     (box :class "slider-block"
@@ -430,8 +432,9 @@
                :hexpand true :halign "start"))
       (scale :class "hub-slider slider-volume"
              :min 0 :max 100
+             :round-digits 0
              :value volume
-             :onchange "wpctl set-volume @DEFAULT_AUDIO_SINK@ {}%"
+             :onchange "wpctl set-volume @DEFAULT_AUDIO_SINK@ $(awk 'BEGIN {v={}; print v >= 99 ? 100 : v}')%"
              :hexpand true))
     ;; — Toggles integrados —
     (box :orientation "h"
@@ -500,7 +503,7 @@
   :geometry (geometry :x "5px"
                       :y "20px"
                       :width "820px"
-                      :height "800px"
+                      :height "880px"
                       :anchor "bottom right")
   :stacking "fg"
   :focusable "ondemand"

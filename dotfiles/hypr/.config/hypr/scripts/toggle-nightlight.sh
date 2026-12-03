@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Toggle night light vía hyprsunset IPC. Bind: SUPER+CTRL+N
+# Toggle night light vía hyprsunset IPC.
 #
 # Estados:
 #   día   = 6500K (neutral, sin warm shift)

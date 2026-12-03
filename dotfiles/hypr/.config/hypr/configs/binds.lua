@@ -51,15 +51,6 @@ hl.bind(
 	{ description = "Ver estos keybinds" }
 )
 
--- Activar a Astro por voz: escribe al FIFO que Astro lee (modo ASTRO_INPUT=hotkey). El `[ -p ]` escribe
--- SOLO si el FIFO existe (= Astro corriendo, que lo crea/borra) → si está apagado no crea un archivo
--- basura que rompería el próximo arranque. El timeout 0.3 es red por si Astro murió sucio (FIFO sin lector).
-hl.bind(
-	"SUPER + SHIFT + A",
-	hl.dsp.exec_cmd([[[ -p /tmp/astro-trigger.fifo ] && timeout 0.3 bash -c 'echo go > /tmp/astro-trigger.fifo']]),
-	{ description = "Astro: escuchá" }
-)
-
 -- Reload de waybar (config + style). Usar tras editar style.css o config.jsonc.
 hl.bind("SUPER + SHIFT + R", hl.dsp.exec_cmd("pkill -SIGUSR2 waybar"), { description = "Recargar waybar" })
 
@@ -77,11 +68,6 @@ hl.bind("SUPER + V", function()
 	end
 end, { description = "Alternar flotante (1450x800 y centrar)" })
 hl.bind("SUPER + P", hl.dsp.window.pseudo(), { description = "Alternar pseudo-tiling" })
-hl.bind(
-	"SUPER + CTRL + N",
-	hl.dsp.exec_cmd("~/.config/hypr/scripts/toggle-nightlight.sh"),
-	{ description = "Night light: alternar (hyprsunset)" }
-)
 hl.bind("SUPER + grave", hl.dsp.exec_cmd("~/.config/hypr/scripts/hub-toggle.sh"), { description = "Hub dashboard" })
 hl.bind("SUPER + SHIFT + grave", hl.dsp.exec_cmd("~/.config/hypr/scripts/monitor-toggle.sh"), { description = "Monitor del sistema" })
 
@@ -90,18 +76,6 @@ hl.bind("SUPER + SHIFT + grave", hl.dsp.exec_cmd("~/.config/hypr/scripts/monitor
 hl.bind("SUPER + J", hl.dsp.layout("togglesplit"), { description = "Alternar split horizontal/vertical" })
 hl.bind("SUPER + H", hl.dsp.layout("swapsplit"), { description = "Intercambiar ventanas del split actual" })
 hl.bind("SUPER + O", hl.dsp.layout("movetoroot"), { description = "Promover ventana a nodo raiz" })
-
--- --- NOTIFICACIONES ---
-hl.bind(
-	"SUPER + N",
-	hl.dsp.exec_cmd("~/.config/hypr/scripts/toggle-dnd.sh"),
-	{ description = "No molestar: alternar (mako)" }
-)
-hl.bind(
-	"SUPER + SHIFT + N",
-	hl.dsp.exec_cmd("makoctl dismiss --all"),
-	{ description = "Descartar todas las notificaciones" }
-)
 
 -- --- EL SCRATCHPAD (Terminal Oculta) ---
 hl.bind(

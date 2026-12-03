@@ -85,9 +85,14 @@ window#waybar {
 
 /* Logo NixOS — primer elemento del island */
 #custom-nixos {
+  background: transparent;
   color: @accent;
+  margin: 0 10px 1px 0;
+  padding: 0 5px 0 2px;
+  min-height: 20px;
+  border: none;
+  box-shadow: none;
   font-size: 12px;
-  padding: 0 10px 0 4px;
   /* asimetrico: centra el glyph opticamente */
   transition: color 140ms ease;
 }
@@ -310,21 +315,26 @@ window#waybar {
   padding: 0 6px;
 }
 
-#custom-gamemode {
+#custom-dnd {
+  color: @accent;
+  padding: 0 6px;
+}
+
+#custom-k3s {
   color: @fg-dim;
   padding: 0 6px;
 }
 
-#custom-gamemode.on {
+#custom-k3s.running {
   color: @accent;
 }
 
-#custom-gamemode.busy {
+#custom-k3s.busy {
   color: @warn;
 }
 
 /* Perfil battery: k3s no existe, no hay nada que togglear */
-#custom-gamemode.absent {
+#custom-k3s.absent {
   color: @fg-dim;
 }
 
@@ -341,3 +351,4 @@ tooltip {
 tooltip label {
   color: @fg;
 }
+#systemd-failed-units { color: @crit; padding: 0 8px; }

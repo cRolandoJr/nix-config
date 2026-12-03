@@ -1,16 +1,15 @@
 #!/usr/bin/env bash
-# Modo juego: para k3s. NO toca el perfil de energía: gamemode ya pone el governor en
-# performance por juego, y powerprofilesctl necesita un polkit que un click no tiene.
+# Estado y control de k3s desde Waybar; no cambia el perfil de energía.
 
 UNITS=(k3s.service)
 SYSTEMCTL=/run/current-system/sw/bin/systemctl
-ICON="<span size='12pt'>󰊴</span>"
+ICON="<span size='12pt'>󱃾</span>"
 
 # `is-active` devuelve "inactive" tanto si el unit está parado como si NO EXISTE,
 # así que no alcanza para decidir. `is-enabled` sí distingue (da "not-found").
 exists() { [ "$(systemctl is-enabled "$1" 2>/dev/null)" != "not-found" ]; }
 
-# Estado del conjunto: si alguno corre, el modo juego está OFF.
+# Estado del servicio consultado directamente en systemd.
 state() {
   local any_exists=0 any_active=0 u
   for u in "${UNITS[@]}"; do
@@ -30,10 +29,10 @@ state() {
 emit() {
   case "$(state)" in
     running)
-      printf '{"text":"%s","class":"off","tooltip":"Modo juego OFF\\nk3s corriendo\\nClick para detenerlo"}\n' "$ICON"
+      printf '{"text":"%s","class":"running","tooltip":"k3s activo\\nClick para detenerlo"}\n' "$ICON"
       ;;
     stopped)
-      printf '{"text":"%s","class":"on","tooltip":"Modo juego ON\\nk3s parado\\nClick para volver a arrancarlo"}\n' "$ICON"
+      printf '{"text":"%s","class":"stopped","tooltip":"k3s detenido\\nClick para iniciarlo"}\n' "$ICON"
       ;;
     absent)
       printf '{"text":"%s","class":"absent","tooltip":"k3s no está declarado en esta config\\nNada que togglear"}\n' "$ICON"
@@ -45,7 +44,7 @@ case "${1:-status}" in
   toggle)
     case "$(state)" in
       absent)
-        notify-send -u low -a "Modo juego" "Nada que togglear" \
+        notify-send -u low -a "k3s" "Nada que togglear" \
           "k3s no está declarado en esta config."
         exit 0
         ;;
@@ -60,11 +59,11 @@ case "${1:-status}" in
     done
 
     if [ "$action" = stop ]; then
-      notify-send -a "Modo juego" -i input-gaming \
-        "Modo juego ON" "Parados: ${done_units[*]:-nada}"
+      notify-send -a "k3s" -i input-gaming \
+        "k3s detenido" "Parados: ${done_units[*]:-nada}"
     else
-      notify-send -a "Modo juego" -i input-gaming \
-        "Modo juego OFF" "De vuelta: ${done_units[*]:-nada}"
+      notify-send -a "k3s" -i input-gaming \
+        "k3s activo" "De vuelta: ${done_units[*]:-nada}"
     fi
     pkill -RTMIN+11 waybar 2>/dev/null || true
     ;;

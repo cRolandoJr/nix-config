@@ -16,15 +16,17 @@
   "reload_on_change": true,
   "reload_style_on_change": true,
 
-  "modules-left": ["group/sistema", "hyprland/submap", "mpris"],
+  "modules-left": ["custom/nixos", "group/sistema", "hyprland/submap", "mpris"],
   "modules-center": ["hyprland/window"],
   // Todo visible: un modulo plegado es un modulo que se olvida. El orden va de
   // interactivos a estado pasivo, y termina en las anclas que no se mueven.
   "modules-right": [
+    "systemd-failed-units",
     "privacy",
+    "custom/dnd",
     "pulseaudio",
     "idle_inhibitor",
-    "custom/gamemode",
+    "custom/k3s",
     "temperature",
     "battery",
     "clock",
@@ -127,9 +129,9 @@
     "interval": 2,
     "tooltip": false,
     "format-critical": "<span size='12pt'>{icon}</span> {temperatureC}°C",
-    "format": "<span size='12pt'>{icon}</span> {temperatureC}°C",
+    "format": "",
     "format-icons": ["󰔏"],
-    "on-click": "~/.config/hypr/scripts/hub-toggle.sh",
+    "on-click": "~/.config/hypr/scripts/monitor-toggle.sh",
   },
 
   "battery": {
@@ -178,14 +180,13 @@
     "tooltip-format-deactivated": "Idle normal",
   },
 
-  // Un solo island para todo lo de la izquierda, como .modules-right. mpris
+  // Workspaces y teclado comparten isla; NixOS y mpris tienen la suya. mpris
   // queda afuera a proposito: es el unico que aparece y desaparece, y dentro
   // haria respirar la capsula entera cada vez que arranca o para la musica.
   // Sin "drawer": es un contenedor, no un plegable.
   "group/sistema": {
     "orientation": "horizontal",
     "modules": [
-      "custom/nixos",
       "hyprland/workspaces",
       "hyprland/language",
       "keyboard-state",
@@ -206,6 +207,13 @@
     "tooltip": false,
   },
 
+  "systemd-failed-units": {
+    "hide-on-ok": true,
+    "format": "⚠ {nr_failed}",
+    "system": true,
+    "user": true
+  },
+
   "privacy": {
     "icon-spacing": 6,
     "icon-size": 14,
@@ -224,10 +232,17 @@
     ],
   },
 
-  // ─── Modo juego — libera k3s (6.7% CPU y 539 MiB en idle) ────────────────
+  "custom/dnd": {
+    "exec": "if makoctl mode | grep -Fxq do-not-disturb; then printf '󰂛'; fi",
+    "format": "<span size='12pt'>{}</span>",
+    "interval": 1,
+    "tooltip-format": "No molestar activado"
+  },
+
+  // ─── Estado y control de k3s ────────────────────────────────────────────
   //   El estado lo deriva de systemctl, no de un flag, así que no se
   //   desincroniza si k3s arranca o se para por otra vía.
-  "custom/gamemode": {
+  "custom/k3s": {
     "exec": "$HOME/.config/hypr/scripts/waybar-gamemode.sh",
     "return-type": "json",
     "interval": 30,

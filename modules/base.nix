@@ -83,6 +83,7 @@
       "libvirtd" # KVM/QEMU
       "kvm"
       "input"
+      "i2c" # DDC/CI para monitores externos
       "bluetooth"
       "podman"
     ];
