@@ -1,0 +1,15 @@
+LISTEN                                               UNIT                        ACTIVATES
+/run/user/1000/bus                                   dbus.socket                 dbus-broker.service
+/run/user/1000/gnupg/S.gpg-agent                     gpg-agent.socket            gpg-agent.service
+/run/user/1000/pipewire-0                            pipewire.socket             pipewire.service
+/run/user/1000/pipewire-0-manager                    pipewire.socket             pipewire.service
+/run/user/1000/podman/podman.sock                    podman.socket               podman.service
+/run/user/1000/pulse/native                          pipewire-pulse.socket       pipewire-pulse.service
+/run/user/1000/speech-dispatcher/speechd.sock        speech-dispatcher.socket    speech-dispatcher.service
+/run/user/1000/systemd/io.systemd.AskPassword        systemd-ask-password.socket -
+/run/user/1000/systemd/io.systemd.Import             systemd-importd.socket      systemd-importd.service
+/run/user/1000/systemd/io.systemd.JournalAccess      systemd-journalctl.socket   -
+/run/user/1000/systemd/io.systemd.StorageProvider/fs systemd-storage-fs.socket   -
+/run/user/1000/systemd/machine/io.systemd.Machine    systemd-machined.socket     systemd-machined.service
+
+12 sockets listed.

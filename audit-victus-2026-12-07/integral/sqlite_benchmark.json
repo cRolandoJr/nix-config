@@ -1,0 +1,62 @@
+[
+  {
+    "mode": "immediate",
+    "seconds": 0.4082,
+    "rows": 4610,
+    "visible_after_11": 4501,
+    "journal_mode": "delete",
+    "synchronous": 2,
+    "write_bytes": 30986240,
+    "syscw": 1767
+  },
+  {
+    "mode": "batch12",
+    "seconds": 0.0389,
+    "rows": 4610,
+    "visible_after_11": 4490,
+    "journal_mode": "delete",
+    "synchronous": 2,
+    "write_bytes": 3002368,
+    "syscw": 211
+  },
+  {
+    "mode": "batch12",
+    "seconds": 0.0388,
+    "rows": 4610,
+    "visible_after_11": 4490,
+    "journal_mode": "delete",
+    "synchronous": 2,
+    "write_bytes": 3117056,
+    "syscw": 211
+  },
+  {
+    "mode": "immediate",
+    "seconds": 0.4404,
+    "rows": 4610,
+    "visible_after_11": 4501,
+    "journal_mode": "delete",
+    "synchronous": 2,
+    "write_bytes": 35966976,
+    "syscw": 1767
+  },
+  {
+    "mode": "immediate",
+    "seconds": 0.3449,
+    "rows": 4610,
+    "visible_after_11": 4501,
+    "journal_mode": "delete",
+    "synchronous": 2,
+    "write_bytes": 35704832,
+    "syscw": 1767
+  },
+  {
+    "mode": "batch12",
+    "seconds": 0.033,
+    "rows": 4610,
+    "visible_after_11": 4490,
+    "journal_mode": "delete",
+    "synchronous": 2,
+    "write_bytes": 2936832,
+    "syscw": 211
+  }
+]

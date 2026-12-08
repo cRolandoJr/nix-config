@@ -1,0 +1,171 @@
+{
+  "timestamp": "2026-12-07T18:00:12.787979-03:00",
+  "mounts": {
+    "/": {
+      "exit": 0,
+      "stdout": "/ btrfs rw,noatime,compress=zstd:3,ssd,discard=async,space_cache=v2,subvolid=256,subvol=/@\n",
+      "stderr": ""
+    },
+    "/home": {
+      "exit": 0,
+      "stdout": "/home btrfs rw,noatime,compress=zstd:3,ssd,discard=async,space_cache=v2,subvolid=257,subvol=/@home\n",
+      "stderr": ""
+    },
+    "/nix": {
+      "exit": 0,
+      "stdout": "/nix btrfs rw,noatime,compress=zstd:3,ssd,discard=async,space_cache=v2,subvolid=258,subvol=/@nix\n",
+      "stderr": ""
+    },
+    "/var/log": {
+      "exit": 0,
+      "stdout": "/var/log btrfs rw,noatime,compress=zstd:3,ssd,discard=async,space_cache=v2,subvolid=259,subvol=/@log\n",
+      "stderr": ""
+    }
+  },
+  "disk_free": {
+    "exit": 0,
+    "stdout": "Filesystem               1B-blocks         Used    Available Use% Mounted on\n/dev/mapper/cryptroot 999112572928 578775695360 414355341312  59% /nix\n",
+    "stderr": ""
+  },
+  "nix_generations": {
+    "exit": 1,
+    "stdout": "",
+    "stderr": "error: opening lock file \"/nix/var/nix/profiles/system.lock\": Permission denied\n"
+  },
+  "nix_config": {
+    "max-jobs": 12,
+    "cores": 0,
+    "auto-optimise-store": true,
+    "sandbox": true,
+    "max-substitution-jobs": 16
+  },
+  "services": {
+    "libvirtd.service": {
+      "exit": 0,
+      "stdout": "Requires=virt-secret-init-encryption.service virtlogd.socket system.slice libvirtd-config.service sysinit.target\nWants=libvirtd.socket libvirtd-admin.socket virtlockd.socket libvirtd-ro.socket systemd-machined.service\nAfter=libvirtd.socket xencommons.service systemd-journald.socket iscsid.service apparmor.service sysinit.target libvirtd-config.service virtlockd.service remote-fs.target libvirtd-ro.socket libvirtd-admin.socket basic.target virtlogd.socket systemd-machined.service system.slice network.target virt-secret-init-encryption.service virtlogd.service virtlockd.socket dbus-broker.service\nTriggers=\nTriggeredBy=libvirtd.socket libvirtd-ro.socket libvirtd-admin.socket\nActiveState=active\nSubState=running\nUnitFileState=enabled\nMemoryCurrent=55701504\nCPUUsageNSec=785604000\n",
+      "stderr": ""
+    },
+    "libvirt-guests.service": {
+      "exit": 0,
+      "stdout": "Requires=system.slice virt-guest-shutdown.target sysinit.target\nWants=\nAfter=time-sync.target virtvzd.socket virtvboxd.socket basic.target systemd-journald.socket libvirtd.socket sysinit.target virt-guest-shutdown.target virtqemud.socket virtxend.socket network.target virtlxcd.socket system.slice libvirtd.service\nTriggers=\nTriggeredBy=\nActiveState=active\nSubState=exited\nUnitFileState=enabled\nMemoryCurrent=[not set]\nCPUUsageNSec=11883000\n",
+      "stderr": ""
+    },
+    "podman.socket": {
+      "exit": 0,
+      "stdout": "Requires=-.mount sysinit.target system.slice\nWants=\nAfter=-.mount sysinit.target system.slice\nTriggers=podman.service\nTriggeredBy=\nActiveState=active\nSubState=listening\nUnitFileState=enabled\nMemoryCurrent=0\nCPUUsageNSec=836000\n",
+      "stderr": ""
+    },
+    "podman.service": {
+      "exit": 0,
+      "stdout": "Requires=sysinit.target system.slice podman.socket\nWants=\nAfter=basic.target podman.socket system.slice systemd-journald.socket sysinit.target\nTriggers=\nTriggeredBy=podman.socket\nActiveState=inactive\nSubState=dead\nUnitFileState=linked\nMemoryCurrent=[not set]\nCPUUsageNSec=[not set]\n",
+      "stderr": ""
+    },
+    "systemd-oomd.service": {
+      "exit": 0,
+      "stdout": "Requires=system.slice systemd-oomd.socket\nWants=\nAfter=systemd-journald.socket swap.target systemd-sysusers.service systemd-oomd.socket system.slice\nTriggers=\nTriggeredBy=systemd-oomd.socket\nActiveState=active\nSubState=running\nUnitFileState=enabled\nMemoryCurrent=1073152\nCPUUsageNSec=400944000\n",
+      "stderr": ""
+    },
+    "ananicy-cpp.service": {
+      "exit": 0,
+      "stdout": "Requires=sysinit.target system.slice\nWants=-.mount\nAfter=systemd-journald.socket local-fs.target system.slice sysinit.target systemd-tmpfiles-setup.service basic.target -.mount\nTriggers=\nTriggeredBy=\nActiveState=active\nSubState=running\nUnitFileState=enabled\nMemoryCurrent=14675968\nCPUUsageNSec=9489818000\n",
+      "stderr": ""
+    },
+    "NetworkManager.service": {
+      "exit": 0,
+      "stdout": "Requires=-.mount sysinit.target dbus.socket system.slice\nWants=-.mount network.target\nAfter=systemd-tmpfiles-setup.service basic.target systemd-remount-fs.service openvswitch.service sysinit.target network-pre.target -.mount systemd-journald.socket dbus.socket system.slice dbus-broker.service\nTriggers=\nTriggeredBy=\nActiveState=active\nSubState=running\nUnitFileState=enabled\nMemoryCurrent=22245376\nCPUUsageNSec=1528441000\n",
+      "stderr": ""
+    },
+    "k3s.service": {
+      "exit": 0,
+      "stdout": "Requires=sysinit.target system.slice\nWants=network-online.target firewall.service\nAfter=network-online.target sysinit.target basic.target firewall.service systemd-journald.socket system.slice\nTriggers=\nTriggeredBy=\nActiveState=inactive\nSubState=dead\nUnitFileState=linked\nMemoryCurrent=[not set]\nCPUUsageNSec=[not set]\n",
+      "stderr": ""
+    },
+    "ollama.service": {
+      "exit": 0,
+      "stdout": "Requires=sysinit.target system.slice -.mount\nWants=-.mount\nAfter=network.target basic.target -.mount systemd-remount-fs.service system.slice sysinit.target systemd-journald.socket systemd-tmpfiles-setup.service\nTriggers=\nTriggeredBy=\nActiveState=inactive\nSubState=dead\nUnitFileState=linked\nMemoryCurrent=[not set]\nCPUUsageNSec=[not set]\n",
+      "stderr": ""
+    },
+    "lactd.service": {
+      "exit": 0,
+      "stdout": "Requires=sysinit.target system.slice\nWants=\nAfter=systemd-journald.socket sysinit.target basic.target system.slice multi-user.target\nTriggers=\nTriggeredBy=\nActiveState=active\nSubState=running\nUnitFileState=enabled\nMemoryCurrent=64679936\nCPUUsageNSec=150159000\n",
+      "stderr": ""
+    }
+  },
+  "libvirt_domain_count": 3,
+  "libvirt_query_exit": 0,
+  "opengl": {
+    "exit": 0,
+    "lines": [
+      "direct rendering: Yes",
+      "OpenGL vendor string: AMD",
+      "OpenGL renderer string: AMD Radeon 660M (radeonsi, rembrandt, ACO, DRM 3.64, 7.3.5)",
+      "OpenGL core profile version string: 4.6 (Core Profile) Mesa 26.3.1",
+      "OpenGL version string: 4.6 (Compatibility Profile) Mesa 26.3.1"
+    ]
+  },
+  "vaapi": {
+    "exit": 0,
+    "lines": [
+      "vainfo: Driver version: Mesa Gallium driver 26.3.1 for AMD Radeon 660M (radeonsi, rembrandt, ACO, DRM 3.64, 7.3.5)",
+      "      VAProfileH264ConstrainedBaseline:\tVAEntrypointVLD",
+      "      VAProfileH264ConstrainedBaseline:\tVAEntrypointEncSlice",
+      "      VAProfileH264Main               :\tVAEntrypointVLD",
+      "      VAProfileH264Main               :\tVAEntrypointEncSlice",
+      "      VAProfileH264High               :\tVAEntrypointVLD",
+      "      VAProfileH264High               :\tVAEntrypointEncSlice",
+      "      VAProfileHEVCMain               :\tVAEntrypointVLD",
+      "      VAProfileHEVCMain               :\tVAEntrypointEncSlice",
+      "      VAProfileHEVCMain10             :\tVAEntrypointVLD",
+      "      VAProfileHEVCMain10             :\tVAEntrypointEncSlice",
+      "      VAProfileJPEGBaseline           :\tVAEntrypointVLD",
+      "      VAProfileVP9Profile0            :\tVAEntrypointVLD",
+      "      VAProfileVP9Profile2            :\tVAEntrypointVLD",
+      "      VAProfileAV1Profile0            :\tVAEntrypointVLD",
+      "      VAProfileNone                   :\tVAEntrypointVideoProc"
+    ]
+  },
+  "vulkan": {
+    "exit": 0,
+    "lines": [
+      "\tapiVersion         = 1.4.363",
+      "\tdriverVersion      = 26.3.1",
+      "\tvendorID           = 0x1002",
+      "\tdeviceID           = 0x1681",
+      "\tdeviceName         = AMD Radeon 660M (RADV REMBRANDT)",
+      "\tdriverName         = radv",
+      "\tapiVersion         = 1.4.363",
+      "\tdriverVersion      = 26.3.1",
+      "\tvendorID           = 0x1002",
+      "\tdeviceID           = 0x743f",
+      "\tdeviceName         = AMD Radeon RX 6500M (RADV NAVI24)",
+      "\tdriverName         = radv",
+      "\tapiVersion         = 1.4.363",
+      "\tdriverVersion      = 26.3.1",
+      "\tvendorID           = 0x10005",
+      "\tdeviceID           = 0x0000",
+      "\tdeviceName         = llvmpipe (LLVM 21.1.8, 256 bits)",
+      "\tdriverName         = llvmpipe"
+    ]
+  },
+  "gpu_runtime": {
+    "before_vulkan": "suspended",
+    "after_vulkan": "active",
+    "after_pause": "suspended",
+    "collector_stop_exit": 0,
+    "collector_start_exit": 0
+  },
+  "autostart": {
+    "/etc/xdg/autostart": [],
+    "/home/rolando/.config/autostart": []
+  },
+  "trace_access": {
+    "/sys/kernel/tracing/available_events": {
+      "read": false,
+      "errno": 13
+    },
+    "/sys/kernel/debug/tracing/available_events": {
+      "read": false,
+      "errno": 13
+    }
+  }
+}

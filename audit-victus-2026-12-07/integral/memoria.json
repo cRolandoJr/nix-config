@@ -1,0 +1,61 @@
+{
+  "timestamp": "2026-12-07T18:04:38.623646-03:00",
+  "meminfo": {
+    "MemTotal_kib": 32033352,
+    "MemFree_kib": 23024864,
+    "MemAvailable_kib": 26430812,
+    "Buffers_kib": 3312,
+    "Cached_kib": 4838116,
+    "SwapCached_kib": 0,
+    "SwapTotal_kib": 16016380,
+    "SwapFree_kib": 16014748,
+    "Dirty_kib": 1532,
+    "Writeback_kib": 496,
+    "Shmem_kib": 62500,
+    "SReclaimable_kib": 185136
+  },
+  "pressure_cpu": "some avg10=0.00 avg60=0.02 avg300=0.77 total=21275300\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+  "pressure_memory": "some avg10=0.00 avg60=0.00 avg300=0.00 total=2058\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=2030",
+  "pressure_io": "some avg10=0.00 avg60=0.00 avg300=0.00 total=10233330\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=9605969",
+  "swaps": "Filename\t\t\t\tType\t\tSize\t\tUsed\t\tPriority\n/dev/zram0                              partition\t16016380\t1632\t\t5",
+  "zram_mm_stat": "1675264   381634  1220608        0  1220608        0        0        0        0",
+  "zram_comp_algorithm": "lzo-rle lzo lz4 lz4hc [zstd] deflate 842",
+  "zram_disksize": "16400777216",
+  "zswap_enabled": "N",
+  "thp": "always [madvise] never",
+  "thp_defrag": "always defer defer+madvise [madvise] never",
+  "swappiness": "180",
+  "overcommit_memory": "1",
+  "temperatures": [
+    {
+      "device": "spd5118",
+      "input": "temp1_input",
+      "millidegrees_c": 43250
+    },
+    {
+      "device": "k10temp",
+      "input": "temp1_input",
+      "millidegrees_c": 40750
+    },
+    {
+      "device": "acpitz",
+      "input": "temp1_input",
+      "millidegrees_c": 40000
+    },
+    {
+      "device": "acpitz",
+      "input": "temp2_input",
+      "millidegrees_c": 20000
+    },
+    {
+      "device": "nvme",
+      "input": "temp1_input",
+      "millidegrees_c": 40850
+    },
+    {
+      "device": "spd5118",
+      "input": "temp1_input",
+      "millidegrees_c": 43250
+    }
+  ]
+}

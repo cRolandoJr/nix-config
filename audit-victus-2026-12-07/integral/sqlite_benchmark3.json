@@ -1,0 +1,32 @@
+[
+  {
+    "mode": "batch3",
+    "seconds": 0.1327,
+    "rows": 4610,
+    "visible_after_11": 4499,
+    "journal_mode": "delete",
+    "synchronous": 2,
+    "write_bytes": 8802304,
+    "syscw": 639
+  },
+  {
+    "mode": "batch3",
+    "seconds": 0.1406,
+    "rows": 4610,
+    "visible_after_11": 4499,
+    "journal_mode": "delete",
+    "synchronous": 2,
+    "write_bytes": 10358784,
+    "syscw": 639
+  },
+  {
+    "mode": "batch3",
+    "seconds": 0.1398,
+    "rows": 4610,
+    "visible_after_11": 4499,
+    "journal_mode": "delete",
+    "synchronous": 2,
+    "write_bytes": 11325440,
+    "syscw": 639
+  }
+]

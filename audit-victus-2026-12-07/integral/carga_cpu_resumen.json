@@ -1,0 +1,53 @@
+[
+  {
+    "phase": "A1",
+    "seconds": 30.014,
+    "reason": "completed",
+    "workers": 12,
+    "workers_reported": 12,
+    "iterations": 108425728,
+    "reported_nice": [
+      -4
+    ],
+    "temp_max_c": 69.75,
+    "power_mean_w": 49.965,
+    "probe_p50_ms": 0.057446751270617824,
+    "probe_p95_ms": 0.062486981732945424,
+    "probe_p99_ms": 0.46693188505742,
+    "probe_max_ms": 19.553344626729086
+  },
+  {
+    "phase": "B",
+    "seconds": 30.01,
+    "reason": "completed",
+    "workers": 12,
+    "workers_reported": 12,
+    "iterations": 106893824,
+    "reported_nice": [
+      6
+    ],
+    "temp_max_c": 76.875,
+    "power_mean_w": 54.848,
+    "probe_p50_ms": 0.057377555094717536,
+    "probe_p95_ms": 0.06801499876019079,
+    "probe_p99_ms": 0.11790772441599984,
+    "probe_max_ms": 11.600142999668606
+  },
+  {
+    "phase": "A2",
+    "seconds": 30.012,
+    "reason": "completed",
+    "workers": 12,
+    "workers_reported": 12,
+    "iterations": 104392704,
+    "reported_nice": [
+      -4
+    ],
+    "temp_max_c": 74.75,
+    "power_mean_w": 51.637,
+    "probe_p50_ms": 0.05740548567700898,
+    "probe_p95_ms": 0.11175375948369037,
+    "probe_p99_ms": 0.6035757369318162,
+    "probe_max_ms": 19.975629626060254
+  }
+]

@@ -1,0 +1,151 @@
+7.950s sys-devices-virtual-dmi-id.device
+7.827s sys-devices-platform-MSFT0101:00-tpm-tpm0.device
+7.827s dev-tpm0.device
+7.770s dev-ttyS3.device
+7.770s sys-devices-platform-serial8250-serial8250:0-serial8250:0.3-tty-ttyS3.device
+7.768s sys-devices-platform-serial8250-serial8250:0-serial8250:0.0-tty-ttyS0.device
+7.768s dev-ttyS0.device
+7.767s sys-devices-platform-serial8250-serial8250:0-serial8250:0.1-tty-ttyS1.device
+7.767s dev-ttyS1.device
+7.765s sys-devices-platform-serial8250-serial8250:0-serial8250:0.2-tty-ttyS2.device
+7.765s dev-ttyS2.device
+7.763s sys-devices-platform-MSFT0101:00-tpmrm-tpmrm0.device
+7.763s dev-tpmrm0.device
+7.716s dev-disk-by\x2did-nvme\x2dWD_BLACK_SN850X_1000GB_25410G805817_1\x2dpart1.device
+7.716s dev-disk-by\x2dpartuuid-0a2566ad\x2d447f\x2d4def\x2d9865\x2d019de8511bd7.device
+7.716s dev-disk-by\x2dpath-pci\x2d0000:07:00.0\x2dnvme\x2d1\x2dpart-by\x2dpartuuid-0a2566ad\x2d447f\x2d4def\x2d9865\x2d019de8511bd7.device
+7.716s dev-disk-by\x2did-nvme\x2dWD_BLACK_SN850X_1000GB_25410G805817\x2dpart1.device
+7.716s dev-nvme0n1p1.device
+7.716s dev-disk-by\x2dpath-pci\x2d0000:07:00.0\x2dnvme\x2d1\x2dpart-by\x2duuid-AA36\x2d39F6.device
+7.716s sys-devices-pci0000:00-0000:00:02.4-0000:07:00.0-nvme-nvme0-nvme0n1-nvme0n1p1.device
+7.716s dev-disk-by\x2dpartlabel-ESP.device
+7.716s dev-disk-by\x2dpath-pci\x2d0000:07:00.0\x2dnvme\x2d1\x2dpart-by\x2dpartnum-1.device
+7.716s dev-disk-by\x2ddiskseq-1\x2dpart1.device
+7.716s dev-disk-by\x2ddesignator-esp.device
+7.716s dev-disk-by\x2did-nvme\x2deui.e8238fa6bf530001001b448b4f98768a\x2dpart1.device
+7.716s dev-disk-by\x2dpath-pci\x2d0000:07:00.0\x2dnvme\x2d1\x2dpart1.device
+7.716s dev-disk-by\x2dlabel-BOOT.device
+7.716s dev-disk-by\x2dpath-pci\x2d0000:07:00.0\x2dnvme\x2d1\x2dpart-by\x2dlabel-BOOT.device
+7.716s dev-disk-by\x2dpath-pci\x2d0000:07:00.0\x2dnvme\x2d1\x2dpart-by\x2dpartlabel-ESP.device
+7.716s dev-disk-by\x2duuid-AA36\x2d39F6.device
+7.702s dev-disk-by\x2did-nvme\x2dWD_BLACK_SN850X_1000GB_25410G805817_1\x2dpart2.device
+7.702s dev-disk-by\x2dpath-pci\x2d0000:07:00.0\x2dnvme\x2d1\x2dpart-by\x2dpartlabel-primary.device
+7.702s dev-nvme0n1p2.device
+7.702s dev-disk-by\x2dpath-pci\x2d0000:07:00.0\x2dnvme\x2d1\x2dpart2.device
+7.702s dev-disk-by\x2dpath-pci\x2d0000:07:00.0\x2dnvme\x2d1\x2dpart-by\x2dpartuuid-d76fca4e\x2d1a88\x2d40ba\x2d9599\x2d651a68590b1b.device
+7.702s dev-disk-by\x2did-nvme\x2dWD_BLACK_SN850X_1000GB_25410G805817\x2dpart2.device
+7.702s dev-disk-by\x2dpath-pci\x2d0000:07:00.0\x2dnvme\x2d1\x2dpart-by\x2duuid-6956c372\x2d5707\x2d4921\x2d90b0\x2dce7484f16e07.device
+7.702s dev-disk-by\x2did-nvme\x2deui.e8238fa6bf530001001b448b4f98768a\x2dpart2.device
+7.702s dev-disk-by\x2ddiskseq-1\x2dpart2.device
+7.702s dev-disk-by\x2dpartlabel-primary.device
+7.702s dev-disk-by\x2dpath-pci\x2d0000:07:00.0\x2dnvme\x2d1\x2dpart-by\x2dpartnum-2.device
+7.702s sys-devices-pci0000:00-0000:00:02.4-0000:07:00.0-nvme-nvme0-nvme0n1-nvme0n1p2.device
+7.702s dev-disk-by\x2dpartuuid-d76fca4e\x2d1a88\x2d40ba\x2d9599\x2d651a68590b1b.device
+7.702s dev-disk-by\x2duuid-6956c372\x2d5707\x2d4921\x2d90b0\x2dce7484f16e07.device
+7.675s dev-disk-by\x2did-nvme\x2dWD_BLACK_SN850X_1000GB_25410G805817_1.device
+7.675s sys-devices-pci0000:00-0000:00:02.4-0000:07:00.0-nvme-nvme0-nvme0n1.device
+7.675s dev-nvme0n1.device
+7.675s dev-disk-by\x2ddiskseq-1.device
+7.675s dev-disk-by\x2dpath-pci\x2d0000:07:00.0\x2dnvme\x2d1.device
+7.675s dev-disk-by\x2did-nvme\x2dWD_BLACK_SN850X_1000GB_25410G805817.device
+7.675s dev-disk-by\x2did-nvme\x2deui.e8238fa6bf530001001b448b4f98768a.device
+2.647s sys-devices-pci0000:00-0000:00:08.1-0000:08:00.0-drm-card2-card2\x2deDP\x2d1-amdgpu_bl2.device
+2.089s libvirtd.service
+1.351s initrd-switch-root.service
+ 806ms boot.mount
+ 703ms home-manager-rolando.service
+ 689ms upower.service
+ 638ms NetworkManager.service
+ 476ms user@1000.service
+ 381ms systemd-udev-trigger.service
+ 379ms btrbk-home.service
+ 342ms firewall.service
+ 245ms systemd-modules-load.service
+ 239ms display-manager.service
+ 183ms user@175.service
+ 168ms polkit.service
+ 164ms libvirtd-config.service
+ 143ms suid-sgid-wrappers.service
+ 139ms systemd-journal-flush.service
+ 133ms rtkit-daemon.service
+ 128ms NetworkManager-dispatcher.service
+ 123ms wpa_supplicant.service
+ 121ms systemd-tmpfiles-clean.service
+ 100ms systemd-logind.service
+  95ms systemd-journald.service
+  90ms systemd-udevd.service
+  84ms dev-zram0.swap
+  77ms smartd.service
+  76ms plymouth-start.service
+  76ms bluetooth.service
+  75ms systemd-remount-fs.service
+  66ms systemd-resolved.service
+  65ms modprobe@fuse.service
+  64ms systemd-backlight@backlight:amdgpu_bl2.service
+  62ms systemd-hostnamed.service
+  59ms systemd-fsck@dev-disk-by\x2dpartlabel-ESP.service
+  58ms systemd-oomd.service
+  58ms logrotate.service
+  57ms systemd-tmpfiles-setup-dev-early.service
+  54ms dbus-broker.service
+  49ms systemd-journalctl.socket
+  49ms nscd.service
+  41ms logrotate-checkconf.service
+  40ms linger-users.service
+  39ms post-boot.service
+  38ms dev-hugepages.mount
+  36ms dev-mqueue.mount
+  35ms sys-kernel-debug.mount
+  34ms systemd-tmpfiles-setup.service
+  34ms sys-kernel-tracing.mount
+  34ms systemd-vconsole-setup.service
+  33ms plymouth-quit-wait.service
+  33ms kmod-static-nodes.service
+  33ms systemd-timesyncd.service
+  32ms systemd-zram-setup@zram0.service
+  32ms modprobe@configfs.service
+  32ms plymouth-quit.service
+  32ms user-runtime-dir@175.service
+  32ms plymouth-read-write.service
+  28ms systemd-sysctl.service
+  28ms sys-fs-fuse-connections.mount
+  25ms systemd-machined.service
+  22ms sys-kernel-config.mount
+  21ms systemd-boot-random-seed.service
+  19ms libvirt-guests.service
+  17ms systemd-random-seed.service
+  17ms systemd-update-utmp.service
+  15ms systemd-user-sessions.service
+  15ms podman.socket
+  15ms user-runtime-dir@1000.service
+  12ms \x2esnapshots.mount
+  10ms btrfs.mount
+  10ms systemd-tmpfiles-setup-dev.service
+   7ms home.mount
+   6ms run-wrappers.mount
+   1ms polkit-agent-helper.socket
+ 873us systemd-repart.socket
+ 488us systemd-bootctl.socket
+ 482us systemd-coredump.socket
+ 431us systemd-mute-console.socket
+ 393us systemd-ask-password.socket
+ 315us systemd-factory-reset.socket
+ 283us systemd-creds.socket
+ 135us nix-daemon.socket
+  69us systemd-machined.socket
+  64us systemd-journald.socket
+  59us systemd-journald-dev-log.socket
+  57us dbus.socket
+  52us systemd-udevd-varlink.socket
+  51us systemd-oomd.socket
+  47us systemd-importd.socket
+  45us systemd-resolved-monitor.socket
+  37us libvirtd.socket
+  35us systemd-resolved-varlink.socket
+  32us systemd-hostnamed.socket
+  26us virtlockd.socket
+  21us libvirtd-admin.socket
+  21us libvirtd-ro.socket
+  19us systemd-journald-audit.socket
+  18us systemd-udevd-kernel.socket
+  18us virtlogd.socket

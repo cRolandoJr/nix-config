@@ -18,7 +18,6 @@
     ../../modules/btrbk.nix
     ../../modules/smartd.nix
     ../../modules/k3s.nix
-    ../../modules/ollama.nix
     ../../modules/studio.nix
     ../../modules/hardening.nix
   ];

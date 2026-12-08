@@ -1,0 +1,20 @@
+{
+  "started": "2026-12-07T17:46:04.318307-03:00",
+  "commands": {
+    "unidades_sistema": 0,
+    "unidades_usuario": 0,
+    "archivos_unidad_sistema": 0,
+    "archivos_unidad_usuario": 0,
+    "timers_sistema": 0,
+    "sockets_sistema": 0,
+    "sockets_usuario": 0,
+    "arranque_tiempo": 0,
+    "arranque_blame": 0,
+    "arranque_critico": 0
+  },
+  "duration_s": 30.376,
+  "seen_before": 366,
+  "seen_after": 368,
+  "matched": 366,
+  "ended": "2026-12-07T17:46:37.558201-03:00"
+}

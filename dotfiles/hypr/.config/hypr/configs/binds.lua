@@ -275,11 +275,17 @@ end, { description = "Grabar pantalla: iniciar o detener (HyprCapture)" })
 -- Si hay otro monitor conectado al cerrar la tapa, deshabilita eDP-1; al abrirla lo restaura.
 hl.bind(
 	"switch:on:Lid Switch",
-	hl.dsp.exec_cmd([[sh -c '[ "$(hyprctl monitors | grep -c "^Monitor ")" -gt 1 ] && hyprctl keyword monitor "eDP-1,disable"']]),
+	function()
+		if #hl.get_monitors() > 1 then
+			hl.monitor({ output = "eDP-1", disabled = true })
+		end
+	end,
 	{ locked = true, description = "Clamshell: apagar eDP-1 al cerrar tapa si hay monitor externo" }
 )
 hl.bind(
 	"switch:off:Lid Switch",
-	hl.dsp.exec_cmd([[hyprctl keyword monitor "eDP-1,1920x1080@144,0x0,1"]]),
+	function()
+		hl.monitor({ output = "eDP-1", mode = "1920x1080@144", position = "0x0", scale = 1, disabled = false })
+	end,
 	{ locked = true, description = "Clamshell: reactivar eDP-1 al abrir tapa" }
 )

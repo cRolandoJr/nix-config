@@ -1,0 +1,21 @@
+The time when unit became active or started is printed after the "@" character.
+The time the unit took to start is printed after the "+" character.
+
+graphical.target @5.861s
+└─multi-user.target @5.861s
+  └─libvirt-guests.service @5.841s +19ms
+    └─libvirtd.service @3.750s +2.089s
+      └─network.target @3.748s
+        └─NetworkManager.service @3.110s +638ms
+          └─basic.target @3.105s
+            └─dbus-broker.service @3.050s +54ms
+              └─dbus.socket @3.034s +57us
+                └─sysinit.target @3.033s
+                  └─systemd-update-utmp.service @3.016s +17ms
+                    └─systemd-tmpfiles-setup.service @2.980s +34ms
+                      └─local-fs.target @2.975s
+                        └─run-user-175.mount @5.572s
+                          └─swap.target @1.641s
+                            └─dev-zram0.swap @1.542s +84ms
+                              └─systemd-zram-setup@zram0.service @1.507s +32ms
+                                └─dev-zram0.device @1.493s

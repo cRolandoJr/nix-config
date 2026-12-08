@@ -1,0 +1,15 @@
+--- a/dotfiles/eww/.config/eww/monitor/metrics.py
++++ b/dotfiles/eww/.config/eww/monitor/metrics.py
+@@ -23,7 +23,11 @@
+ for card in P("/sys/class/drm").glob("card[0-9]*"):
+  dev=card/"device"; ident=read(dev/"device")
+  if ident in gpus:
+-  key=gpus[ident][1]; busy=read(dev/"gpu_busy_percent"); values[key+"_temp"]=temp(dev); values[key+"_load"]=(busy+"%") if busy is not None else "—"
++  key=gpus[ident][1]
++  if key=="dgpu":
++   values[key+"_temp"]="—"; values[key+"_load"]="—"
++   continue
++  busy=read(dev/"gpu_busy_percent"); values[key+"_temp"]=temp(dev); values[key+"_load"]=(busy+"%") if busy is not None else "—"
+ ssd="—"
+ for h in P("/sys/class/hwmon").glob("hwmon*"):
+  if read(h/"name")=="nvme":

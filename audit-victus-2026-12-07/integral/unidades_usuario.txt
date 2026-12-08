@@ -1,0 +1,223 @@
+UNIT                                                                                                                                LOAD      ACTIVE   SUB       DESCRIPTION
+dev-disk-by\x2ddesignator-esp.device                                                                                                loaded    active   plugged   WD_BLACK SN850X 1000GB BOOT
+dev-disk-by\x2ddiskseq-1.device                                                                                                     loaded    active   plugged   WD_BLACK SN850X 1000GB
+dev-disk-by\x2ddiskseq-1\x2dpart1.device                                                                                            loaded    active   plugged   WD_BLACK SN850X 1000GB BOOT
+dev-disk-by\x2ddiskseq-1\x2dpart2.device                                                                                            loaded    active   plugged   WD_BLACK SN850X 1000GB primary
+dev-disk-by\x2ddiskseq-2.device                                                                                                     loaded    active   plugged   /dev/disk/by-diskseq/2
+dev-disk-by\x2ddiskseq-3.device                                                                                                     loaded    active   plugged   /dev/disk/by-diskseq/3
+dev-disk-by\x2did-dm\x2dname\x2dcryptroot.device                                                                                    loaded    active   plugged   /dev/disk/by-id/dm-name-cryptroot
+dev-disk-by\x2did-dm\x2duuid\x2dCRYPT\x2dLUKS2\x2d6956c3725707492190b0ce7484f16e07\x2dcryptroot.device                              loaded    active   plugged   /dev/disk/by-id/dm-uuid-CRYPT-LUKS2-6956c3725707492190b0ce7484f16e07-cryptroot
+dev-disk-by\x2did-nvme\x2deui.e8238fa6bf530001001b448b4f98768a.device                                                               loaded    active   plugged   WD_BLACK SN850X 1000GB
+dev-disk-by\x2did-nvme\x2deui.e8238fa6bf530001001b448b4f98768a\x2dpart1.device                                                      loaded    active   plugged   WD_BLACK SN850X 1000GB BOOT
+dev-disk-by\x2did-nvme\x2deui.e8238fa6bf530001001b448b4f98768a\x2dpart2.device                                                      loaded    active   plugged   WD_BLACK SN850X 1000GB primary
+dev-disk-by\x2did-nvme\x2dWD_BLACK_SN850X_1000GB_25410G805817.device                                                                loaded    active   plugged   WD_BLACK SN850X 1000GB
+dev-disk-by\x2did-nvme\x2dWD_BLACK_SN850X_1000GB_25410G805817\x2dpart1.device                                                       loaded    active   plugged   WD_BLACK SN850X 1000GB BOOT
+dev-disk-by\x2did-nvme\x2dWD_BLACK_SN850X_1000GB_25410G805817\x2dpart2.device                                                       loaded    active   plugged   WD_BLACK SN850X 1000GB primary
+dev-disk-by\x2did-nvme\x2dWD_BLACK_SN850X_1000GB_25410G805817_1.device                                                              loaded    active   plugged   WD_BLACK SN850X 1000GB
+dev-disk-by\x2did-nvme\x2dWD_BLACK_SN850X_1000GB_25410G805817_1\x2dpart1.device                                                     loaded    active   plugged   WD_BLACK SN850X 1000GB BOOT
+dev-disk-by\x2did-nvme\x2dWD_BLACK_SN850X_1000GB_25410G805817_1\x2dpart2.device                                                     loaded    active   plugged   WD_BLACK SN850X 1000GB primary
+dev-disk-by\x2dlabel-BOOT.device                                                                                                    loaded    active   plugged   WD_BLACK SN850X 1000GB BOOT
+dev-disk-by\x2dlabel-NIXOS.device                                                                                                   loaded    active   plugged   /dev/disk/by-label/NIXOS
+dev-disk-by\x2dlabel-zram0.device                                                                                                   loaded    active   plugged   /dev/disk/by-label/zram0
+dev-disk-by\x2dpartlabel-ESP.device                                                                                                 loaded    active   plugged   WD_BLACK SN850X 1000GB BOOT
+dev-disk-by\x2dpartlabel-primary.device                                                                                             loaded    active   plugged   WD_BLACK SN850X 1000GB primary
+dev-disk-by\x2dpartuuid-0a2566ad\x2d447f\x2d4def\x2d9865\x2d019de8511bd7.device                                                     loaded    active   plugged   WD_BLACK SN850X 1000GB BOOT
+dev-disk-by\x2dpartuuid-d76fca4e\x2d1a88\x2d40ba\x2d9599\x2d651a68590b1b.device                                                     loaded    active   plugged   WD_BLACK SN850X 1000GB primary
+dev-disk-by\x2dpath-pci\x2d0000:07:00.0\x2dnvme\x2d1.device                                                                         loaded    active   plugged   WD_BLACK SN850X 1000GB
+dev-disk-by\x2dpath-pci\x2d0000:07:00.0\x2dnvme\x2d1\x2dpart-by\x2dlabel-BOOT.device                                                loaded    active   plugged   WD_BLACK SN850X 1000GB BOOT
+dev-disk-by\x2dpath-pci\x2d0000:07:00.0\x2dnvme\x2d1\x2dpart-by\x2dpartlabel-ESP.device                                             loaded    active   plugged   WD_BLACK SN850X 1000GB BOOT
+dev-disk-by\x2dpath-pci\x2d0000:07:00.0\x2dnvme\x2d1\x2dpart-by\x2dpartlabel-primary.device                                         loaded    active   plugged   WD_BLACK SN850X 1000GB primary
+dev-disk-by\x2dpath-pci\x2d0000:07:00.0\x2dnvme\x2d1\x2dpart-by\x2dpartnum-1.device                                                 loaded    active   plugged   WD_BLACK SN850X 1000GB BOOT
+dev-disk-by\x2dpath-pci\x2d0000:07:00.0\x2dnvme\x2d1\x2dpart-by\x2dpartnum-2.device                                                 loaded    active   plugged   WD_BLACK SN850X 1000GB primary
+dev-disk-by\x2dpath-pci\x2d0000:07:00.0\x2dnvme\x2d1\x2dpart-by\x2dpartuuid-0a2566ad\x2d447f\x2d4def\x2d9865\x2d019de8511bd7.device loaded    active   plugged   WD_BLACK SN850X 1000GB BOOT
+dev-disk-by\x2dpath-pci\x2d0000:07:00.0\x2dnvme\x2d1\x2dpart-by\x2dpartuuid-d76fca4e\x2d1a88\x2d40ba\x2d9599\x2d651a68590b1b.device loaded    active   plugged   WD_BLACK SN850X 1000GB primary
+dev-disk-by\x2dpath-pci\x2d0000:07:00.0\x2dnvme\x2d1\x2dpart-by\x2duuid-6956c372\x2d5707\x2d4921\x2d90b0\x2dce7484f16e07.device     loaded    active   plugged   WD_BLACK SN850X 1000GB primary
+dev-disk-by\x2dpath-pci\x2d0000:07:00.0\x2dnvme\x2d1\x2dpart-by\x2duuid-AA36\x2d39F6.device                                         loaded    active   plugged   WD_BLACK SN850X 1000GB BOOT
+dev-disk-by\x2dpath-pci\x2d0000:07:00.0\x2dnvme\x2d1\x2dpart1.device                                                                loaded    active   plugged   WD_BLACK SN850X 1000GB BOOT
+dev-disk-by\x2dpath-pci\x2d0000:07:00.0\x2dnvme\x2d1\x2dpart2.device                                                                loaded    active   plugged   WD_BLACK SN850X 1000GB primary
+dev-disk-by\x2duuid-03b39d3b\x2dc7bd\x2d41b3\x2d9e33\x2dd447511fc12b.device                                                         loaded    active   plugged   /dev/disk/by-uuid/03b39d3b-c7bd-41b3-9e33-d447511fc12b
+dev-disk-by\x2duuid-6956c372\x2d5707\x2d4921\x2d90b0\x2dce7484f16e07.device                                                         loaded    active   plugged   WD_BLACK SN850X 1000GB primary
+dev-disk-by\x2duuid-AA36\x2d39F6.device                                                                                             loaded    active   plugged   WD_BLACK SN850X 1000GB BOOT
+dev-disk-by\x2duuid-f77086a1\x2d5731\x2d4cbb\x2da84a\x2d570a1bb6e3ae.device                                                         loaded    active   plugged   /dev/disk/by-uuid/f77086a1-5731-4cbb-a84a-570a1bb6e3ae
+dev-dm\x2d0.device                                                                                                                  loaded    active   plugged   /dev/dm-0
+dev-input-mice.device                                                                                                               loaded    active   plugged   /dev/input/mice
+dev-mapper-cryptroot.device                                                                                                         loaded    active   plugged   /dev/mapper/cryptroot
+dev-net-tun.device                                                                                                                  loaded    active   plugged   /dev/net/tun
+dev-nvme0n1.device                                                                                                                  loaded    active   plugged   WD_BLACK SN850X 1000GB
+dev-nvme0n1p1.device                                                                                                                loaded    active   plugged   WD_BLACK SN850X 1000GB BOOT
+dev-nvme0n1p2.device                                                                                                                loaded    active   plugged   WD_BLACK SN850X 1000GB primary
+dev-rfkill.device                                                                                                                   loaded    active   plugged   /dev/rfkill
+dev-snd-by\x2dpath-pci\x2d0000:03:00.1.device                                                                                       loaded    active   plugged   /dev/snd/by-path/pci-0000:03:00.1
+dev-snd-by\x2dpath-pci\x2d0000:08:00.1.device                                                                                       loaded    active   plugged   /dev/snd/by-path/pci-0000:08:00.1
+dev-snd-by\x2dpath-pci\x2d0000:08:00.5\x2dplatform\x2dacp_yc_mach.0.device                                                          loaded    active   plugged   /dev/snd/by-path/pci-0000:08:00.5-platform-acp_yc_mach.0
+dev-snd-by\x2dpath-pci\x2d0000:08:00.6.device                                                                                       loaded    active   plugged   /dev/snd/by-path/pci-0000:08:00.6
+dev-snd-controlC0.device                                                                                                            loaded    active   plugged   /dev/snd/controlC0
+dev-snd-controlC1.device                                                                                                            loaded    active   plugged   /dev/snd/controlC1
+dev-snd-controlC2.device                                                                                                            loaded    active   plugged   /dev/snd/controlC2
+dev-snd-controlC3.device                                                                                                            loaded    active   plugged   /dev/snd/controlC3
+dev-tpm0.device                                                                                                                     loaded    active   plugged   /dev/tpm0
+dev-tpmrm0.device                                                                                                                   loaded    active   plugged   /dev/tpmrm0
+dev-ttyS0.device                                                                                                                    loaded    active   plugged   /dev/ttyS0
+dev-ttyS1.device                                                                                                                    loaded    active   plugged   /dev/ttyS1
+dev-ttyS2.device                                                                                                                    loaded    active   plugged   /dev/ttyS2
+dev-ttyS3.device                                                                                                                    loaded    active   plugged   /dev/ttyS3
+dev-zram0.device                                                                                                                    loaded    active   plugged   /dev/zram0
+sys-devices-pci0000:00-0000:00:01.1-0000:01:00.0-0000:02:00.0-0000:03:00.1-sound-card0-controlC0.device                             loaded    active   plugged   /sys/devices/pci0000:00/0000:00:01.1/0000:01:00.0/0000:02:00.0/0000:03:00.1/sound/card0/controlC0
+sys-devices-pci0000:00-0000:00:02.1-0000:04:00.0-net-eno1.device                                                                    loaded    active   plugged   RTL8111/8168/8211/8411 PCI Express Gigabit Ethernet Controller
+sys-devices-pci0000:00-0000:00:02.2-0000:05:00.0-net-wlo1.device                                                                    loaded    active   plugged   RTL8852BE PCIe 802.11ax Wireless Network Controller
+sys-devices-pci0000:00-0000:00:02.4-0000:07:00.0-nvme-nvme0-nvme0n1-nvme0n1p1.device                                                loaded    active   plugged   WD_BLACK SN850X 1000GB BOOT
+sys-devices-pci0000:00-0000:00:02.4-0000:07:00.0-nvme-nvme0-nvme0n1-nvme0n1p2.device                                                loaded    active   plugged   WD_BLACK SN850X 1000GB primary
+sys-devices-pci0000:00-0000:00:02.4-0000:07:00.0-nvme-nvme0-nvme0n1.device                                                          loaded    active   plugged   WD_BLACK SN850X 1000GB
+sys-devices-pci0000:00-0000:00:08.1-0000:08:00.0-drm-card2-card2\x2deDP\x2d1-amdgpu_bl2.device                                      loaded    active   plugged   /sys/devices/pci0000:00/0000:00:08.1/0000:08:00.0/drm/card2/card2-eDP-1/amdgpu_bl2
+sys-devices-pci0000:00-0000:00:08.1-0000:08:00.1-sound-card1-controlC1.device                                                       loaded    active   plugged   /sys/devices/pci0000:00/0000:00:08.1/0000:08:00.1/sound/card1/controlC1
+sys-devices-pci0000:00-0000:00:08.1-0000:08:00.3-usb1-1\x2d4-1\x2d4:1.0-bluetooth-hci0.device                                       loaded    active   plugged   /sys/devices/pci0000:00/0000:00:08.1/0000:08:00.3/usb1/1-4/1-4:1.0/bluetooth/hci0
+sys-devices-pci0000:00-0000:00:08.1-0000:08:00.5-acp_yc_mach.0-sound-card3-controlC3.device                                         loaded    active   plugged   /sys/devices/pci0000:00/0000:00:08.1/0000:08:00.5/acp_yc_mach.0/sound/card3/controlC3
+sys-devices-pci0000:00-0000:00:08.1-0000:08:00.6-sound-card2-controlC2.device                                                       loaded    active   plugged   /sys/devices/pci0000:00/0000:00:08.1/0000:08:00.6/sound/card2/controlC2
+sys-devices-platform-MSFT0101:00-tpm-tpm0.device                                                                                    loaded    active   plugged   /sys/devices/platform/MSFT0101:00/tpm/tpm0
+sys-devices-platform-MSFT0101:00-tpmrm-tpmrm0.device                                                                                loaded    active   plugged   /sys/devices/platform/MSFT0101:00/tpmrm/tpmrm0
+sys-devices-platform-serial8250-serial8250:0-serial8250:0.0-tty-ttyS0.device                                                        loaded    active   plugged   /sys/devices/platform/serial8250/serial8250:0/serial8250:0.0/tty/ttyS0
+sys-devices-platform-serial8250-serial8250:0-serial8250:0.1-tty-ttyS1.device                                                        loaded    active   plugged   /sys/devices/platform/serial8250/serial8250:0/serial8250:0.1/tty/ttyS1
+sys-devices-platform-serial8250-serial8250:0-serial8250:0.2-tty-ttyS2.device                                                        loaded    active   plugged   /sys/devices/platform/serial8250/serial8250:0/serial8250:0.2/tty/ttyS2
+sys-devices-platform-serial8250-serial8250:0-serial8250:0.3-tty-ttyS3.device                                                        loaded    active   plugged   /sys/devices/platform/serial8250/serial8250:0/serial8250:0.3/tty/ttyS3
+sys-devices-virtual-block-dm\x2d0.device                                                                                            loaded    active   plugged   /sys/devices/virtual/block/dm-0
+sys-devices-virtual-block-zram0.device                                                                                              loaded    active   plugged   /sys/devices/virtual/block/zram0
+sys-devices-virtual-dmi-id.device                                                                                                   loaded    active   plugged   Victus by HP Gaming Laptop 15-fb2xxx
+sys-devices-virtual-input-mice.device                                                                                               loaded    active   plugged   /sys/devices/virtual/input/mice
+sys-devices-virtual-misc-rfkill.device                                                                                              loaded    active   plugged   /sys/devices/virtual/misc/rfkill
+sys-devices-virtual-misc-tun.device                                                                                                 loaded    active   plugged   /sys/devices/virtual/misc/tun
+sys-devices-virtual-net-virbr0.device                                                                                               loaded    active   plugged   /sys/devices/virtual/net/virbr0
+sys-module-configfs.device                                                                                                          loaded    active   plugged   /sys/module/configfs
+sys-module-fuse.device                                                                                                              loaded    active   plugged   /sys/module/fuse
+sys-module-tun.device                                                                                                               loaded    active   plugged   /sys/module/tun
+sys-subsystem-bluetooth-devices-hci0.device                                                                                         loaded    active   plugged   /sys/subsystem/bluetooth/devices/hci0
+sys-subsystem-net-devices-eno1.device                                                                                               loaded    active   plugged   RTL8111/8168/8211/8411 PCI Express Gigabit Ethernet Controller
+sys-subsystem-net-devices-virbr0.device                                                                                             loaded    active   plugged   /sys/subsystem/net/devices/virbr0
+sys-subsystem-net-devices-wlo1.device                                                                                               loaded    active   plugged   RTL8852BE PCIe 802.11ax Wireless Network Controller
+-.mount                                                                                                                             loaded    active   mounted   Root Mount
+\x2esnapshots.mount                                                                                                                 loaded    active   mounted   /.snapshots
+boot.mount                                                                                                                          loaded    active   mounted   /boot
+btrfs.mount                                                                                                                         loaded    active   mounted   /btrfs
+dev-hugepages.mount                                                                                                                 loaded    active   mounted   /dev/hugepages
+dev-mqueue.mount                                                                                                                    loaded    active   mounted   /dev/mqueue
+home.mount                                                                                                                          loaded    active   mounted   /home
+nix-store.mount                                                                                                                     loaded    active   mounted   /nix/store
+nix.mount                                                                                                                           loaded    active   mounted   /nix
+run-credentials-libvirtd.service.mount                                                                                              loaded    active   mounted   /run/credentials/libvirtd.service
+run-credentials-systemd\x2djournald.service.mount                                                                                   loaded    active   mounted   /run/credentials/systemd-journald.service
+run-credentials-systemd\x2dresolved.service.mount                                                                                   loaded    active   mounted   /run/credentials/systemd-resolved.service
+run-keys.mount                                                                                                                      loaded    active   mounted   /run/keys
+run-user-1000.mount                                                                                                                 loaded    active   mounted   /run/user/1000
+run-user-175.mount                                                                                                                  loaded    active   mounted   /run/user/175
+run-wrappers.mount                                                                                                                  loaded    active   mounted   /run/wrappers
+sys-fs-fuse-connections.mount                                                                                                       loaded    active   mounted   /sys/fs/fuse/connections
+sys-kernel-config.mount                                                                                                             loaded    active   mounted   /sys/kernel/config
+sys-kernel-debug.mount                                                                                                              loaded    active   mounted   /sys/kernel/debug
+sys-kernel-tracing.mount                                                                                                            loaded    active   mounted   /sys/kernel/tracing
+var-log.mount                                                                                                                       loaded    active   mounted   /var/log
+app-Hyprland-eww-c17f3dba.scope                                                                                                     loaded    active   running   eww
+app-Hyprland-foot-1721e594.scope                                                                                                    loaded    active   running   foot
+app-Hyprland-hypridle-7c886eab.scope                                                                                                loaded    active   running   hypridle
+app-Hyprland-rofi-cf14f02e.scope                                                                                                    loaded    active   running   rofi
+app-Hyprland-swayosd\x2dserver-387e13d8.scope                                                                                       loaded    active   running   swayosd-server
+app-Hyprland-wl\x2dpaste-12284365.scope                                                                                             loaded    active   running   wl-paste
+app-Hyprland-wl\x2dpaste-ad456f01.scope                                                                                             loaded    active   running   wl-paste
+app-org.chromium.Chromium-2202.scope                                                                                                loaded    active   running   app-org.chromium.Chromium-2202.scope
+init.scope                                                                                                                          loaded    active   running   System and Service Manager
+app-blueman@autostart.service                                                                                                       loaded    active   running   Blueman Applet
+app-gnome\x2dkeyring\x2dpkcs11@autostart.service                                                                                    loaded    inactive dead      Certificate and Key Storage
+app-gnome\x2dkeyring\x2dsecrets@autostart.service                                                                                   loaded    inactive dead      Secret Storage Service
+app-org.kde.kdeconnect.daemon@autostart.service                                                                                     loaded    active   running   KDE Connect
+dbus-broker.service                                                                                                                 loaded    active   running   D-Bus User Message Bus
+gpg-agent.service                                                                                                                   loaded    inactive dead      GnuPG cryptographic agent and passphrase cache
+hyprpolkitagent.service                                                                                                             loaded    active   running   Hyprland Polkit Authentication Agent
+hyprsunset.service                                                                                                                  loaded    active   running   hyprsunset - Hyprland's blue-light filter
+mako.service                                                                                                                        loaded    active   running   Lightweight Wayland notification daemon
+nixos-activation.service                                                                                                            loaded    active   exited    Run user-specific NixOS activation
+notify-layout.service                                                                                                               loaded    active   running   Hyprland keyboard layout change notifier
+obex.service                                                                                                                        loaded    active   running   Bluetooth OBEX service
+pedco-bot-notify.service                                                                                                            loaded    inactive dead      Pedco Bot — ronda de avisos (oneshot)
+pedco-bot.service                                                                                                                   loaded    active   running   Pedco Bot (daemon Telegram)
+pipewire-media-session.service                                                                                                      not-found inactive dead      pipewire-media-session.service
+pipewire-pulse.service                                                                                                              loaded    active   running   PipeWire PulseAudio
+pipewire-session-manager.service                                                                                                    not-found inactive dead      pipewire-session-manager.service
+pipewire.service                                                                                                                    loaded    active   running   PipeWire Multimedia Service
+podman.service                                                                                                                      loaded    inactive dead      Podman API Service
+poweralertd.service                                                                                                                 loaded    active   running   UPower-powered power alerter
+pulseaudio.service                                                                                                                  not-found inactive dead      pulseaudio.service
+ruta-nix-manana.service                                                                                                             loaded    inactive dead      Ruta Nix — aviso de la mañana (tarea y checkpoint)
+ruta-nix-noche.service                                                                                                              loaded    inactive dead      Ruta Nix — aviso de la noche (¿checkpoint cumplido?)
+ryogami-surface.service                                                                                                             loaded    active   running   Ryogami — superficie que pinta el wallpaper
+ryogami.service                                                                                                                     loaded    active   running   Ryogami — daemon de wallpaper
+sops-nix.service                                                                                                                    loaded    inactive dead      sops-nix activation
+speech-dispatcher.service                                                                                                           loaded    inactive dead      Common interface to speech synthesizers
+ssh-agent.service                                                                                                                   loaded    active   running   SSH Agent
+systembus-notify.service                                                                                                            loaded    active   running   system bus notification daemon
+systemd-importd.service                                                                                                             loaded    inactive dead      Disk Image Download Service
+systemd-machined.service                                                                                                            loaded    inactive dead      Virtual Machine and Container Registration Service
+systemd-tmpfiles-clean.service                                                                                                      loaded    inactive dead      Cleanup of User's Temporary Files and Directories
+systemd-tmpfiles-setup.service                                                                                                      loaded    active   exited    Create User Files and Directories
+victus-monitor.service                                                                                                              loaded    active   running   Monitor del sistema — historial local
+waybar.service                                                                                                                      loaded    active   running   Highly customizable Wayland bar for Sway and Wlroots based compositors.
+wayland-session-bindpid@1603.service                                                                                                loaded    active   running   Bind graphical session to PID 1603
+wayland-session-waitenv.service                                                                                                     loaded    inactive dead      Wait for WAYLAND_DISPLAY and other variables
+wayland-wm-env@hyprland.desktop.service                                                                                             loaded    active   exited    Environment preloader for Hyprland, An intelligent dynamic tiling Wayland compositor
+wayland-wm@hyprland.desktop.service                                                                                                 loaded    active   running   Main service for Hyprland, An intelligent dynamic tiling Wayland compositor
+wireplumber.service                                                                                                                 loaded    active   running   Multimedia Service Session Manager
+xdg-desktop-portal-gtk.service                                                                                                      loaded    active   running   Portal service (GTK/GNOME implementation)
+xdg-desktop-portal-hyprland.service                                                                                                 loaded    active   running   Portal service (Hyprland implementation)
+xdg-desktop-portal.service                                                                                                          loaded    active   running   Portal service
+xdg-permission-store.service                                                                                                        loaded    active   running   sandboxed app permission store
+-.slice                                                                                                                             loaded    active   active    Root Slice
+app-graphical.slice                                                                                                                 loaded    active   active    User Graphical Application Slice
+app.slice                                                                                                                           loaded    active   active    User Application Slice
+background.slice                                                                                                                    loaded    active   active    User Background Tasks Slice
+machine.slice                                                                                                                       loaded    inactive dead      Virtual Machine and Container Slice
+session.slice                                                                                                                       loaded    active   active    User Core Session Slice
+dbus.socket                                                                                                                         loaded    active   running   D-Bus User Message Bus Socket
+gpg-agent.socket                                                                                                                    loaded    active   listening GnuPG cryptographic agent and passphrase cache
+pipewire-pulse.socket                                                                                                               loaded    active   running   PipeWire PulseAudio
+pipewire.socket                                                                                                                     loaded    active   running   PipeWire Multimedia System Sockets
+podman.socket                                                                                                                       loaded    active   listening Podman API Socket
+pulseaudio.socket                                                                                                                   not-found inactive dead      pulseaudio.socket
+speech-dispatcher.socket                                                                                                            loaded    active   listening Speech Dispatcher Socket
+systemd-ask-password.socket                                                                                                         loaded    active   listening Query the User Interactively for a Password
+systemd-importd.socket                                                                                                              loaded    active   listening Disk Image Download Service Socket
+systemd-journalctl.socket                                                                                                           loaded    active   listening Journal Log Access Socket
+systemd-machined.socket                                                                                                             loaded    active   listening Virtual Machine and Container Registration Service Socket
+systemd-storage-fs.socket                                                                                                           loaded    active   listening Simple File System Backed Storage Provider
+dev-disk-by\x2ddiskseq-3.swap                                                                                                       loaded    active   active    /dev/disk/by-diskseq/3
+dev-disk-by\x2dlabel-zram0.swap                                                                                                     loaded    active   active    /dev/disk/by-label/zram0
+dev-disk-by\x2duuid-03b39d3b\x2dc7bd\x2d41b3\x2d9e33\x2dd447511fc12b.swap                                                           loaded    active   active    /dev/disk/by-uuid/03b39d3b-c7bd-41b3-9e33-d447511fc12b
+dev-zram0.swap                                                                                                                      loaded    active   active    /dev/zram0
+basic.target                                                                                                                        loaded    active   active    Basic System
+blockdev@dev-mapper-cryptroot.target                                                                                                not-found inactive dead      blockdev@dev-mapper-cryptroot.target
+blockdev@dev-nvme0n1p1.target                                                                                                       not-found inactive dead      blockdev@dev-nvme0n1p1.target
+blockdev@dev-zram0.target                                                                                                           not-found inactive dead      blockdev@dev-zram0.target
+bluetooth.target                                                                                                                    loaded    inactive dead      Bluetooth
+default.target                                                                                                                      loaded    active   active    Main User Target
+graphical-session-pre.target                                                                                                        loaded    active   active    Session services which should run early before the graphical session is brought up
+graphical-session.target                                                                                                            loaded    active   active    Current graphical user session
+network-online.target                                                                                                               not-found inactive dead      network-online.target
+paths.target                                                                                                                        loaded    active   active    Paths
+shutdown.target                                                                                                                     loaded    inactive dead      Shutdown
+sockets.target                                                                                                                      loaded    active   active    Sockets
+sound.target                                                                                                                        loaded    active   active    Sound Card
+timers.target                                                                                                                       loaded    active   active    Timers
+tray.target                                                                                                                         loaded    inactive dead      Home Manager System Tray
+wayland-session-envelope@hyprland.desktop.target                                                                                    loaded    active   active    Session envelope of hyprland.desktop Wayland compositor
+wayland-session-pre@hyprland.desktop.target                                                                                         loaded    active   active    Preparation for session of hyprland.desktop Wayland compositor
+wayland-session-shutdown.target                                                                                                     loaded    inactive dead      Shutdown graphical session units
+wayland-session-xdg-autostart@hyprland.desktop.target                                                                               loaded    active   active    XDG Autostart for session of hyprland.desktop Wayland compositor
+wayland-session@hyprland.desktop.target                                                                                             loaded    active   active    Session of hyprland.desktop Wayland compositor
+xdg-desktop-autostart.target                                                                                                        loaded    active   active    Startup of XDG autostart applications
+pedco-bot-notify.timer                                                                                                              loaded    active   waiting   Pedco Bot — avisos 8:00 y 20:00 (con catch-up)
+ruta-nix-manana.timer                                                                                                               loaded    active   waiting   Ruta Nix — 09:00 (con catch-up)
+ruta-nix-noche.timer                                                                                                                loaded    active   waiting   Ruta Nix — 20:00 (con catch-up)
+systemd-tmpfiles-clean.timer                                                                                                        loaded    active   waiting   Daily Cleanup of User's Temporary Directories
+
+Legend: LOAD   → Reflects whether the unit definition was properly loaded.
+        ACTIVE → The high-level unit activation state, i.e. generalization of SUB.
+        SUB    → The low-level unit activation state, values depend on unit type.
+
+215 loaded units listed.
+To show all installed unit files use 'systemctl list-unit-files'.

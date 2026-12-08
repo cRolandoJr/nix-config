@@ -1,0 +1,9 @@
+NEXT                                  LEFT LAST                             PASSED UNIT                         ACTIVATES
+Mon 2026-12-07 18:00:00 -03          13min Mon 2026-12-07 17:00:01 -03   46min ago btrbk-home.timer             btrbk-home.service
+Mon 2026-12-07 18:00:00 -03          13min Mon 2026-12-07 17:00:01 -03   46min ago logrotate.timer              logrotate.service
+Tue 2026-12-08 16:45:25 -03            22h Mon 2026-12-07 16:45:25 -03 1h 0min ago systemd-tmpfiles-clean.timer systemd-tmpfiles-clean.service
+Mon 2026-12-14 00:00:00 -03         6 days Mon 2026-12-07 12:12:08 -03           - nix-gc.timer                 nix-gc.service
+Mon 2026-12-14 00:56:33 -03         6 days Mon 2026-12-07 14:21:54 -03           - fstrim.timer                 fstrim.service
+Fri 2027-01-01 00:00:00 -03 3 weeks 3 days Tue 2026-12-01 10:24:34 -03           - btrfs-scrub@-.timer          btrfs-scrub@-.service
+
+6 timers listed.

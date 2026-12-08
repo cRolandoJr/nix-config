@@ -1,0 +1,17 @@
+[
+  {
+    "phase": "A1",
+    "seconds": 1.133,
+    "reason": "worker_error",
+    "workers": 12,
+    "workers_reported": 0,
+    "iterations": 0,
+    "reported_nice": [],
+    "temp_max_c": null,
+    "power_mean_w": null,
+    "probe_p50_ms": null,
+    "probe_p95_ms": null,
+    "probe_p99_ms": null,
+    "probe_max_ms": null
+  }
+]

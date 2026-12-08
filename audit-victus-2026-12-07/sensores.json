@@ -1,0 +1,18 @@
+[
+  {
+    "timestamp": "2026-12-07T16:52:59.828027-03:00",
+    "sensor": "busy",
+    "before": "suspended",
+    "value_or_error": "OSError: errno 16",
+    "after": "suspended",
+    "power_state_after": "D3cold"
+  },
+  {
+    "timestamp": "2026-12-07T16:53:14.829589-03:00",
+    "sensor": "temp",
+    "before": "suspended",
+    "value_or_error": "OSError: errno 16",
+    "after": "suspended",
+    "power_state_after": "D3cold"
+  }
+]

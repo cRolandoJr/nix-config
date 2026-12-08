@@ -1,0 +1,366 @@
+UNIT                                                                                                                                LOAD      ACTIVE   SUB       DESCRIPTION
+dev-disk-by\x2ddesignator-esp.device                                                                                                loaded    active   plugged   WD_BLACK SN850X 1000GB BOOT
+dev-disk-by\x2ddiskseq-1.device                                                                                                     loaded    active   plugged   WD_BLACK SN850X 1000GB
+dev-disk-by\x2ddiskseq-1\x2dpart1.device                                                                                            loaded    active   plugged   WD_BLACK SN850X 1000GB BOOT
+dev-disk-by\x2ddiskseq-1\x2dpart2.device                                                                                            loaded    active   plugged   WD_BLACK SN850X 1000GB primary
+dev-disk-by\x2ddiskseq-2.device                                                                                                     loaded    active   plugged   /dev/disk/by-diskseq/2
+dev-disk-by\x2ddiskseq-3.device                                                                                                     loaded    active   plugged   /dev/disk/by-diskseq/3
+dev-disk-by\x2did-dm\x2dname\x2dcryptroot.device                                                                                    loaded    active   plugged   /dev/disk/by-id/dm-name-cryptroot
+dev-disk-by\x2did-dm\x2duuid\x2dCRYPT\x2dLUKS2\x2d6956c3725707492190b0ce7484f16e07\x2dcryptroot.device                              loaded    active   plugged   /dev/disk/by-id/dm-uuid-CRYPT-LUKS2-6956c3725707492190b0ce7484f16e07-cryptroot
+dev-disk-by\x2did-nvme\x2deui.e8238fa6bf530001001b448b4f98768a.device                                                               loaded    active   plugged   WD_BLACK SN850X 1000GB
+dev-disk-by\x2did-nvme\x2deui.e8238fa6bf530001001b448b4f98768a\x2dpart1.device                                                      loaded    active   plugged   WD_BLACK SN850X 1000GB BOOT
+dev-disk-by\x2did-nvme\x2deui.e8238fa6bf530001001b448b4f98768a\x2dpart2.device                                                      loaded    active   plugged   WD_BLACK SN850X 1000GB primary
+dev-disk-by\x2did-nvme\x2dWD_BLACK_SN850X_1000GB_25410G805817.device                                                                loaded    active   plugged   WD_BLACK SN850X 1000GB
+dev-disk-by\x2did-nvme\x2dWD_BLACK_SN850X_1000GB_25410G805817\x2dpart1.device                                                       loaded    active   plugged   WD_BLACK SN850X 1000GB BOOT
+dev-disk-by\x2did-nvme\x2dWD_BLACK_SN850X_1000GB_25410G805817\x2dpart2.device                                                       loaded    active   plugged   WD_BLACK SN850X 1000GB primary
+dev-disk-by\x2did-nvme\x2dWD_BLACK_SN850X_1000GB_25410G805817_1.device                                                              loaded    active   plugged   WD_BLACK SN850X 1000GB
+dev-disk-by\x2did-nvme\x2dWD_BLACK_SN850X_1000GB_25410G805817_1\x2dpart1.device                                                     loaded    active   plugged   WD_BLACK SN850X 1000GB BOOT
+dev-disk-by\x2did-nvme\x2dWD_BLACK_SN850X_1000GB_25410G805817_1\x2dpart2.device                                                     loaded    active   plugged   WD_BLACK SN850X 1000GB primary
+dev-disk-by\x2dlabel-BOOT.device                                                                                                    loaded    active   plugged   WD_BLACK SN850X 1000GB BOOT
+dev-disk-by\x2dlabel-NIXOS.device                                                                                                   loaded    active   plugged   /dev/disk/by-label/NIXOS
+dev-disk-by\x2dlabel-zram0.device                                                                                                   loaded    active   plugged   /dev/disk/by-label/zram0
+dev-disk-by\x2dpartlabel-ESP.device                                                                                                 loaded    active   plugged   WD_BLACK SN850X 1000GB BOOT
+dev-disk-by\x2dpartlabel-primary.device                                                                                             loaded    active   plugged   WD_BLACK SN850X 1000GB primary
+dev-disk-by\x2dpartuuid-0a2566ad\x2d447f\x2d4def\x2d9865\x2d019de8511bd7.device                                                     loaded    active   plugged   WD_BLACK SN850X 1000GB BOOT
+dev-disk-by\x2dpartuuid-d76fca4e\x2d1a88\x2d40ba\x2d9599\x2d651a68590b1b.device                                                     loaded    active   plugged   WD_BLACK SN850X 1000GB primary
+dev-disk-by\x2dpath-pci\x2d0000:07:00.0\x2dnvme\x2d1.device                                                                         loaded    active   plugged   WD_BLACK SN850X 1000GB
+dev-disk-by\x2dpath-pci\x2d0000:07:00.0\x2dnvme\x2d1\x2dpart-by\x2dlabel-BOOT.device                                                loaded    active   plugged   WD_BLACK SN850X 1000GB BOOT
+dev-disk-by\x2dpath-pci\x2d0000:07:00.0\x2dnvme\x2d1\x2dpart-by\x2dpartlabel-ESP.device                                             loaded    active   plugged   WD_BLACK SN850X 1000GB BOOT
+dev-disk-by\x2dpath-pci\x2d0000:07:00.0\x2dnvme\x2d1\x2dpart-by\x2dpartlabel-primary.device                                         loaded    active   plugged   WD_BLACK SN850X 1000GB primary
+dev-disk-by\x2dpath-pci\x2d0000:07:00.0\x2dnvme\x2d1\x2dpart-by\x2dpartnum-1.device                                                 loaded    active   plugged   WD_BLACK SN850X 1000GB BOOT
+dev-disk-by\x2dpath-pci\x2d0000:07:00.0\x2dnvme\x2d1\x2dpart-by\x2dpartnum-2.device                                                 loaded    active   plugged   WD_BLACK SN850X 1000GB primary
+dev-disk-by\x2dpath-pci\x2d0000:07:00.0\x2dnvme\x2d1\x2dpart-by\x2dpartuuid-0a2566ad\x2d447f\x2d4def\x2d9865\x2d019de8511bd7.device loaded    active   plugged   WD_BLACK SN850X 1000GB BOOT
+dev-disk-by\x2dpath-pci\x2d0000:07:00.0\x2dnvme\x2d1\x2dpart-by\x2dpartuuid-d76fca4e\x2d1a88\x2d40ba\x2d9599\x2d651a68590b1b.device loaded    active   plugged   WD_BLACK SN850X 1000GB primary
+dev-disk-by\x2dpath-pci\x2d0000:07:00.0\x2dnvme\x2d1\x2dpart-by\x2duuid-6956c372\x2d5707\x2d4921\x2d90b0\x2dce7484f16e07.device     loaded    active   plugged   WD_BLACK SN850X 1000GB primary
+dev-disk-by\x2dpath-pci\x2d0000:07:00.0\x2dnvme\x2d1\x2dpart-by\x2duuid-AA36\x2d39F6.device                                         loaded    active   plugged   WD_BLACK SN850X 1000GB BOOT
+dev-disk-by\x2dpath-pci\x2d0000:07:00.0\x2dnvme\x2d1\x2dpart1.device                                                                loaded    active   plugged   WD_BLACK SN850X 1000GB BOOT
+dev-disk-by\x2dpath-pci\x2d0000:07:00.0\x2dnvme\x2d1\x2dpart2.device                                                                loaded    active   plugged   WD_BLACK SN850X 1000GB primary
+dev-disk-by\x2duuid-03b39d3b\x2dc7bd\x2d41b3\x2d9e33\x2dd447511fc12b.device                                                         loaded    active   plugged   /dev/disk/by-uuid/03b39d3b-c7bd-41b3-9e33-d447511fc12b
+dev-disk-by\x2duuid-6956c372\x2d5707\x2d4921\x2d90b0\x2dce7484f16e07.device                                                         loaded    active   plugged   WD_BLACK SN850X 1000GB primary
+dev-disk-by\x2duuid-AA36\x2d39F6.device                                                                                             loaded    active   plugged   WD_BLACK SN850X 1000GB BOOT
+dev-disk-by\x2duuid-f77086a1\x2d5731\x2d4cbb\x2da84a\x2d570a1bb6e3ae.device                                                         loaded    active   plugged   /dev/disk/by-uuid/f77086a1-5731-4cbb-a84a-570a1bb6e3ae
+dev-dm\x2d0.device                                                                                                                  loaded    active   plugged   /dev/dm-0
+dev-input-mice.device                                                                                                               loaded    active   plugged   /dev/input/mice
+dev-mapper-cryptroot.device                                                                                                         loaded    active   plugged   /dev/mapper/cryptroot
+dev-net-tun.device                                                                                                                  loaded    active   plugged   /dev/net/tun
+dev-nvme0n1.device                                                                                                                  loaded    active   plugged   WD_BLACK SN850X 1000GB
+dev-nvme0n1p1.device                                                                                                                loaded    active   plugged   WD_BLACK SN850X 1000GB BOOT
+dev-nvme0n1p2.device                                                                                                                loaded    active   plugged   WD_BLACK SN850X 1000GB primary
+dev-rfkill.device                                                                                                                   loaded    active   plugged   /dev/rfkill
+dev-snd-by\x2dpath-pci\x2d0000:03:00.1.device                                                                                       loaded    active   plugged   /dev/snd/by-path/pci-0000:03:00.1
+dev-snd-by\x2dpath-pci\x2d0000:08:00.1.device                                                                                       loaded    active   plugged   /dev/snd/by-path/pci-0000:08:00.1
+dev-snd-by\x2dpath-pci\x2d0000:08:00.5\x2dplatform\x2dacp_yc_mach.0.device                                                          loaded    active   plugged   /dev/snd/by-path/pci-0000:08:00.5-platform-acp_yc_mach.0
+dev-snd-by\x2dpath-pci\x2d0000:08:00.6.device                                                                                       loaded    active   plugged   /dev/snd/by-path/pci-0000:08:00.6
+dev-snd-controlC0.device                                                                                                            loaded    active   plugged   /dev/snd/controlC0
+dev-snd-controlC1.device                                                                                                            loaded    active   plugged   /dev/snd/controlC1
+dev-snd-controlC2.device                                                                                                            loaded    active   plugged   /dev/snd/controlC2
+dev-snd-controlC3.device                                                                                                            loaded    active   plugged   /dev/snd/controlC3
+dev-tpm0.device                                                                                                                     loaded    active   plugged   /dev/tpm0
+dev-tpmrm0.device                                                                                                                   loaded    active   plugged   /dev/tpmrm0
+dev-ttyS0.device                                                                                                                    loaded    active   plugged   /dev/ttyS0
+dev-ttyS1.device                                                                                                                    loaded    active   plugged   /dev/ttyS1
+dev-ttyS2.device                                                                                                                    loaded    active   plugged   /dev/ttyS2
+dev-ttyS3.device                                                                                                                    loaded    active   plugged   /dev/ttyS3
+dev-zram0.device                                                                                                                    loaded    active   plugged   /dev/zram0
+sys-devices-pci0000:00-0000:00:01.1-0000:01:00.0-0000:02:00.0-0000:03:00.1-sound-card0-controlC0.device                             loaded    active   plugged   /sys/devices/pci0000:00/0000:00:01.1/0000:01:00.0/0000:02:00.0/0000:03:00.1/sound/card0/controlC0
+sys-devices-pci0000:00-0000:00:02.1-0000:04:00.0-net-eno1.device                                                                    loaded    active   plugged   RTL8111/8168/8211/8411 PCI Express Gigabit Ethernet Controller
+sys-devices-pci0000:00-0000:00:02.2-0000:05:00.0-net-wlo1.device                                                                    loaded    active   plugged   RTL8852BE PCIe 802.11ax Wireless Network Controller
+sys-devices-pci0000:00-0000:00:02.4-0000:07:00.0-nvme-nvme0-nvme0n1-nvme0n1p1.device                                                loaded    active   plugged   WD_BLACK SN850X 1000GB BOOT
+sys-devices-pci0000:00-0000:00:02.4-0000:07:00.0-nvme-nvme0-nvme0n1-nvme0n1p2.device                                                loaded    active   plugged   WD_BLACK SN850X 1000GB primary
+sys-devices-pci0000:00-0000:00:02.4-0000:07:00.0-nvme-nvme0-nvme0n1.device                                                          loaded    active   plugged   WD_BLACK SN850X 1000GB
+sys-devices-pci0000:00-0000:00:08.1-0000:08:00.0-drm-card2-card2\x2deDP\x2d1-amdgpu_bl2.device                                      loaded    active   plugged   /sys/devices/pci0000:00/0000:00:08.1/0000:08:00.0/drm/card2/card2-eDP-1/amdgpu_bl2
+sys-devices-pci0000:00-0000:00:08.1-0000:08:00.1-sound-card1-controlC1.device                                                       loaded    active   plugged   /sys/devices/pci0000:00/0000:00:08.1/0000:08:00.1/sound/card1/controlC1
+sys-devices-pci0000:00-0000:00:08.1-0000:08:00.3-usb1-1\x2d4-1\x2d4:1.0-bluetooth-hci0.device                                       loaded    active   plugged   /sys/devices/pci0000:00/0000:00:08.1/0000:08:00.3/usb1/1-4/1-4:1.0/bluetooth/hci0
+sys-devices-pci0000:00-0000:00:08.1-0000:08:00.5-acp_yc_mach.0-sound-card3-controlC3.device                                         loaded    active   plugged   /sys/devices/pci0000:00/0000:00:08.1/0000:08:00.5/acp_yc_mach.0/sound/card3/controlC3
+sys-devices-pci0000:00-0000:00:08.1-0000:08:00.6-sound-card2-controlC2.device                                                       loaded    active   plugged   /sys/devices/pci0000:00/0000:00:08.1/0000:08:00.6/sound/card2/controlC2
+sys-devices-platform-MSFT0101:00-tpm-tpm0.device                                                                                    loaded    active   plugged   /sys/devices/platform/MSFT0101:00/tpm/tpm0
+sys-devices-platform-MSFT0101:00-tpmrm-tpmrm0.device                                                                                loaded    active   plugged   /sys/devices/platform/MSFT0101:00/tpmrm/tpmrm0
+sys-devices-platform-serial8250-serial8250:0-serial8250:0.0-tty-ttyS0.device                                                        loaded    active   plugged   /sys/devices/platform/serial8250/serial8250:0/serial8250:0.0/tty/ttyS0
+sys-devices-platform-serial8250-serial8250:0-serial8250:0.1-tty-ttyS1.device                                                        loaded    active   plugged   /sys/devices/platform/serial8250/serial8250:0/serial8250:0.1/tty/ttyS1
+sys-devices-platform-serial8250-serial8250:0-serial8250:0.2-tty-ttyS2.device                                                        loaded    active   plugged   /sys/devices/platform/serial8250/serial8250:0/serial8250:0.2/tty/ttyS2
+sys-devices-platform-serial8250-serial8250:0-serial8250:0.3-tty-ttyS3.device                                                        loaded    active   plugged   /sys/devices/platform/serial8250/serial8250:0/serial8250:0.3/tty/ttyS3
+sys-devices-virtual-block-dm\x2d0.device                                                                                            loaded    active   plugged   /sys/devices/virtual/block/dm-0
+sys-devices-virtual-block-zram0.device                                                                                              loaded    active   plugged   /sys/devices/virtual/block/zram0
+sys-devices-virtual-dmi-id.device                                                                                                   loaded    active   plugged   Victus by HP Gaming Laptop 15-fb2xxx
+sys-devices-virtual-input-mice.device                                                                                               loaded    active   plugged   /sys/devices/virtual/input/mice
+sys-devices-virtual-misc-rfkill.device                                                                                              loaded    active   plugged   /sys/devices/virtual/misc/rfkill
+sys-devices-virtual-misc-tun.device                                                                                                 loaded    active   plugged   /sys/devices/virtual/misc/tun
+sys-devices-virtual-net-virbr0.device                                                                                               loaded    active   plugged   /sys/devices/virtual/net/virbr0
+sys-module-configfs.device                                                                                                          loaded    active   plugged   /sys/module/configfs
+sys-module-fuse.device                                                                                                              loaded    active   plugged   /sys/module/fuse
+sys-module-tun.device                                                                                                               loaded    active   plugged   /sys/module/tun
+sys-subsystem-bluetooth-devices-hci0.device                                                                                         loaded    active   plugged   /sys/subsystem/bluetooth/devices/hci0
+sys-subsystem-net-devices-eno1.device                                                                                               loaded    active   plugged   RTL8111/8168/8211/8411 PCI Express Gigabit Ethernet Controller
+sys-subsystem-net-devices-virbr0.device                                                                                             loaded    active   plugged   /sys/subsystem/net/devices/virbr0
+sys-subsystem-net-devices-wlo1.device                                                                                               loaded    active   plugged   RTL8852BE PCIe 802.11ax Wireless Network Controller
+-.mount                                                                                                                             loaded    active   mounted   Root Mount
+\x2esnapshots.mount                                                                                                                 loaded    active   mounted   /.snapshots
+boot.mount                                                                                                                          loaded    active   mounted   /boot
+btrfs.mount                                                                                                                         loaded    active   mounted   /btrfs
+dev-hugepages.mount                                                                                                                 loaded    active   mounted   Huge Pages File System
+dev-mqueue.mount                                                                                                                    loaded    active   mounted   POSIX Message Queue File System
+home.mount                                                                                                                          loaded    active   mounted   /home
+nix-store.mount                                                                                                                     loaded    active   mounted   /nix/store
+nix.mount                                                                                                                           loaded    active   mounted   /nix
+run-initramfs.mount                                                                                                                 loaded    inactive dead      /run/initramfs
+run-keys.mount                                                                                                                      loaded    active   mounted   /run/keys
+run-user-1000.mount                                                                                                                 loaded    active   mounted   /run/user/1000
+run-user-175.mount                                                                                                                  loaded    active   mounted   /run/user/175
+run-wrappers.mount                                                                                                                  loaded    active   mounted   /run/wrappers
+sys-fs-fuse-connections.mount                                                                                                       loaded    active   mounted   FUSE Control File System
+sys-kernel-config.mount                                                                                                             loaded    active   mounted   Kernel Configuration File System
+sys-kernel-debug.mount                                                                                                              loaded    active   mounted   Kernel Debug File System
+sys-kernel-tracing.mount                                                                                                            loaded    active   mounted   Kernel Trace File System
+tmp.mount                                                                                                                           not-found inactive dead      tmp.mount
+var-log.mount                                                                                                                       loaded    active   mounted   /var/log
+systemd-ask-password-console.path                                                                                                   loaded    inactive dead      Dispatch Password Requests to Console Directory Watch
+systemd-ask-password-plymouth.path                                                                                                  loaded    active   running   Forward Password Requests to Plymouth Directory Watch
+systemd-ask-password-wall.path                                                                                                      loaded    active   waiting   Forward Password Requests to Wall Directory Watch
+init.scope                                                                                                                          loaded    active   running   System and Service Manager
+session-3.scope                                                                                                                     loaded    active   running   Session 3 of User rolando
+session-c1.scope                                                                                                                    loaded    active   abandoned Session c1 of User sddm
+acpid.service                                                                                                                       not-found inactive dead      acpid.service
+ananicy-cpp.service                                                                                                                 loaded    active   running   Ananicy-Cpp - ANother Auto NICe daemon in C++
+apparmor.service                                                                                                                    not-found inactive dead      apparmor.service
+auditd.service                                                                                                                      not-found inactive dead      auditd.service
+bluetooth.service                                                                                                                   loaded    active   running   Bluetooth service
+btrbk-home.service                                                                                                                  loaded    inactive dead      Takes BTRFS snapshots and maintains retention policies.
+btrfs-scrub@-.service                                                                                                               loaded    inactive dead      btrfs scrub on /
+dbus-broker.service                                                                                                                 loaded    active   running   D-Bus System Message Bus
+display-manager.service                                                                                                             loaded    active   running   Display Manager
+emergency.service                                                                                                                   loaded    inactive dead      Emergency Shell
+firewall.service                                                                                                                    loaded    active   exited    Firewall
+fstrim.service                                                                                                                      loaded    inactive dead      Discard unused blocks on filesystems from /etc/fstab
+generate-shutdown-ramfs.service                                                                                                     loaded    inactive dead      Generate shutdown ramfs
+getty@tty1.service                                                                                                                  loaded    inactive dead      Getty on tty1
+home-manager-rolando.service                                                                                                        loaded    active   exited    Home Manager environment for rolando
+initrd-switch-root.service                                                                                                          not-found inactive dead      initrd-switch-root.service
+iscsid.service                                                                                                                      not-found inactive dead      iscsid.service
+kmod-static-nodes.service                                                                                                           loaded    active   exited    Create List of Static Device Nodes
+lactd.service                                                                                                                       loaded    active   running   LACT GPU Control Daemon
+lastlog2-import.service                                                                                                             loaded    inactive dead      Import lastlog data into lastlog2 database
+libvirt-guests.service                                                                                                              loaded    active   exited    libvirt guests suspend/resume service
+libvirtd-config.service                                                                                                             loaded    inactive dead      Libvirt Virtual Machine Management Daemon - configuration
+libvirtd.service                                                                                                                    loaded    active   running   libvirt legacy monolithic daemon
+linger-users.service                                                                                                                loaded    inactive dead      linger-users.service
+logrotate-checkconf.service                                                                                                         loaded    active   exited    Logrotate configuration check
+logrotate.service                                                                                                                   loaded    inactive dead      Logrotate Service
+modprobe@configfs.service                                                                                                           loaded    inactive dead      Load Kernel Module configfs
+modprobe@drm.service                                                                                                                loaded    inactive dead      Load Kernel Module drm
+modprobe@efi_pstore.service                                                                                                         loaded    inactive dead      Load Kernel Module efi_pstore
+modprobe@fuse.service                                                                                                               loaded    inactive dead      Load Kernel Module fuse
+NetworkManager-dispatcher.service                                                                                                   loaded    inactive dead      Network Manager Script Dispatcher Service
+NetworkManager.service                                                                                                              loaded    active   running   Network Manager
+nix-daemon.service                                                                                                                  loaded    active   running   Nix Daemon
+nix-gc.service                                                                                                                      loaded    inactive dead      Nix Garbage Collector
+nscd.service                                                                                                                        loaded    active   running   Name Service Cache Daemon (nsncd)
+openvswitch.service                                                                                                                 not-found inactive dead      openvswitch.service
+plymouth-halt.service                                                                                                               loaded    inactive dead      Show Plymouth Halt Screen
+plymouth-kexec.service                                                                                                              loaded    inactive dead      Show Plymouth Reboot with kexec Screen
+plymouth-poweroff.service                                                                                                           loaded    inactive dead      Show Plymouth Power Off Screen
+plymouth-quit-wait.service                                                                                                          loaded    active   exited    Hold until boot process finishes up
+plymouth-quit.service                                                                                                               loaded    active   exited    Terminate Plymouth Boot Screen
+plymouth-read-write.service                                                                                                         loaded    active   exited    Tell Plymouth To Write Out Runtime Data
+plymouth-reboot.service                                                                                                             loaded    inactive dead      Show Plymouth Reboot Screen
+plymouth-start.service                                                                                                              loaded    active   exited    Show Plymouth Boot Screen
+podman.service                                                                                                                      loaded    inactive dead      Podman API Service
+polkit.service                                                                                                                      loaded    active   running   Authorization Manager
+post-boot.service                                                                                                                   loaded    active   exited    Post-Boot Actions
+prepare-kexec.service                                                                                                               loaded    inactive dead      Preparation for kexec
+rc-local.service                                                                                                                    not-found inactive dead      rc-local.service
+reload-systemd-vconsole-setup.service                                                                                               loaded    active   exited    Reset console on configuration changes
+rescue.service                                                                                                                      loaded    inactive dead      Rescue Shell
+rtkit-daemon.service                                                                                                                loaded    active   running   RealtimeKit Scheduling Policy Service
+smartd.service                                                                                                                      loaded    active   running   S.M.A.R.T. Daemon
+suid-sgid-wrappers.service                                                                                                          loaded    inactive dead      Create SUID/SGID Wrappers
+syslog.service                                                                                                                      not-found inactive dead      syslog.service
+systemd-ask-password-console.service                                                                                                loaded    inactive dead      Dispatch Password Requests to Console
+systemd-ask-password-plymouth.service                                                                                               loaded    active   running   Forward Password Requests to Plymouth
+systemd-ask-password-wall.service                                                                                                   loaded    inactive dead      Forward Password Requests to Wall
+systemd-backlight@backlight:amdgpu_bl2.service                                                                                      loaded    active   exited    Load/Save Screen Backlight Brightness of backlight:amdgpu_bl2
+systemd-boot-random-seed.service                                                                                                    loaded    active   exited    Update Boot Loader Random Seed
+systemd-fsck-root.service                                                                                                           loaded    inactive dead      File System Check on Root Device
+systemd-fsck@dev-disk-by\x2dpartlabel-ESP.service                                                                                   loaded    active   exited    File System Check on /dev/disk/by-partlabel/ESP
+systemd-halt.service                                                                                                                loaded    inactive dead      System Halt
+systemd-hibernate-clear.service                                                                                                     loaded    inactive dead      Clear Stale Hibernate Storage Info
+systemd-hostnamed.service                                                                                                           loaded    inactive dead      Hostname Service
+systemd-hwdb-update.service                                                                                                         not-found inactive dead      systemd-hwdb-update.service
+systemd-importd.service                                                                                                             loaded    inactive dead      Disk Image Download Service
+systemd-journal-catalog-update.service                                                                                              loaded    inactive dead      Rebuild Journal Catalog
+systemd-journal-flush.service                                                                                                       loaded    active   exited    Flush Journal to Persistent Storage
+systemd-journald.service                                                                                                            loaded    active   running   Journal Service
+systemd-kexec.service                                                                                                               loaded    inactive dead      Reboot via kexec
+systemd-logind.service                                                                                                              loaded    active   running   User Login Management
+systemd-machine-id-commit.service                                                                                                   loaded    inactive dead      Save Transient machine-id to Disk
+systemd-machined.service                                                                                                            loaded    active   running   Virtual Machine and Container Registration Service
+systemd-modules-load.service                                                                                                        loaded    active   exited    Load Kernel Modules
+systemd-oomd.service                                                                                                                loaded    active   running   Userspace Out-Of-Memory (OOM) Killer
+systemd-pcrlogin@1000.service                                                                                                       loaded    inactive dead      TPM NvPCR Measurement of User Record for UID 1000
+systemd-pcrlogin@175.service                                                                                                        loaded    inactive dead      TPM NvPCR Measurement of User Record for UID 175
+systemd-pcrnvdone.service                                                                                                           not-found inactive dead      systemd-pcrnvdone.service
+systemd-pcrosseparator.service                                                                                                      not-found inactive dead      systemd-pcrosseparator.service
+systemd-pcrphase-initrd.service                                                                                                     not-found inactive dead      systemd-pcrphase-initrd.service
+systemd-poweroff.service                                                                                                            loaded    inactive dead      System Power Off
+systemd-pstore.service                                                                                                              loaded    inactive dead      Platform Persistent Storage Archival
+systemd-quotacheck-root.service                                                                                                     not-found inactive dead      systemd-quotacheck-root.service
+systemd-quotacheck.service                                                                                                          not-found inactive dead      systemd-quotacheck.service
+systemd-random-seed.service                                                                                                         loaded    active   exited    Load/Save OS Random Seed
+systemd-reboot.service                                                                                                              loaded    inactive dead      System Reboot
+systemd-remount-fs.service                                                                                                          loaded    active   exited    Remount Root and Kernel File Systems
+systemd-resolved.service                                                                                                            loaded    active   running   Network Name Resolution
+systemd-soft-reboot.service                                                                                                         loaded    inactive dead      Reboot System Userspace
+systemd-sysctl.service                                                                                                              loaded    active   exited    Apply Kernel Variables
+systemd-sysusers.service                                                                                                            not-found inactive dead      systemd-sysusers.service
+systemd-timesyncd.service                                                                                                           loaded    active   running   Network Time Synchronization
+systemd-tmpfiles-clean.service                                                                                                      loaded    inactive dead      Cleanup of Temporary Directories
+systemd-tmpfiles-setup-dev-early.service                                                                                            loaded    active   exited    Create Static Device Nodes in /dev gracefully
+systemd-tmpfiles-setup-dev.service                                                                                                  loaded    active   exited    Create Static Device Nodes in /dev
+systemd-tmpfiles-setup.service                                                                                                      loaded    active   exited    Create System Files and Directories
+systemd-tpm2-setup-early.service                                                                                                    loaded    inactive dead      Early TPM SRK Setup
+systemd-tpm2-setup.service                                                                                                          loaded    inactive dead      TPM SRK Setup
+systemd-udev-load-credentials.service                                                                                               not-found inactive dead      systemd-udev-load-credentials.service
+systemd-udev-trigger.service                                                                                                        loaded    active   exited    Coldplug All udev Devices
+systemd-udevd.service                                                                                                               loaded    active   running   Rule-based Manager for Device Events and Files
+systemd-update-done.service                                                                                                         loaded    inactive dead      Update is Completed
+systemd-update-utmp.service                                                                                                         loaded    active   exited    Record System Boot/Shutdown in UTMP
+systemd-user-sessions.service                                                                                                       loaded    active   exited    Permit User Sessions
+systemd-vconsole-setup.service                                                                                                      loaded    active   exited    Virtual Console Setup
+systemd-zram-setup@zram0.service                                                                                                    loaded    active   exited    Create swap on /dev/zram0
+upower.service                                                                                                                      loaded    active   running   Daemon for power management
+user-runtime-dir@1000.service                                                                                                       loaded    active   exited    User Runtime Directory /run/user/1000
+user-runtime-dir@175.service                                                                                                        loaded    active   exited    User Runtime Directory /run/user/175
+user@1000.service                                                                                                                   loaded    active   running   User Manager for UID 1000
+user@175.service                                                                                                                    loaded    active   running   User Manager for UID 175
+virt-secret-init-encryption.service                                                                                                 loaded    inactive dead      virt-secret-init-encryption.service
+virtlockd.service                                                                                                                   loaded    inactive dead      Virtual machine lock manager
+virtlogd.service                                                                                                                    loaded    inactive dead      Virtual machine log manager
+virtlxcd.service                                                                                                                    loaded    inactive dead      libvirt LXC daemon
+virtqemud.service                                                                                                                   loaded    inactive dead      libvirt QEMU daemon
+virtsecretd.service                                                                                                                 loaded    inactive dead      libvirt secret daemon
+virtvboxd.service                                                                                                                   loaded    inactive dead      libvirt VirtualBox daemon
+virtxend.service                                                                                                                    loaded    inactive dead      libvirt Xen daemon
+wpa_supplicant.service                                                                                                              loaded    active   running   WPA Supplicant instance
+xencommons.service                                                                                                                  not-found inactive dead      xencommons.service
+xendomains.service                                                                                                                  not-found inactive dead      xendomains.service
+-.slice                                                                                                                             loaded    active   active    Root Slice
+machine.slice                                                                                                                       loaded    active   active    Virtual Machine and Container Slice
+system-btrfs\x2dscrub.slice                                                                                                         loaded    inactive dead      Slice /system/btrfs-scrub
+system-getty.slice                                                                                                                  loaded    inactive dead      Slice /system/getty
+system-modprobe.slice                                                                                                               loaded    active   active    Slice /system/modprobe
+system-systemd\x2dbacklight.slice                                                                                                   loaded    active   active    Slice /system/systemd-backlight
+system-systemd\x2dcryptsetup.slice                                                                                                  loaded    active   active    Slice /system/systemd-cryptsetup
+system-systemd\x2dfsck.slice                                                                                                        loaded    active   active    Slice /system/systemd-fsck
+system-systemd\x2dpcrlogin.slice                                                                                                    loaded    inactive dead      Slice /system/systemd-pcrlogin
+system-systemd\x2dzram\x2dsetup.slice                                                                                               loaded    active   active    Slice /system/systemd-zram-setup
+system.slice                                                                                                                        loaded    active   active    System Slice
+user-1000.slice                                                                                                                     loaded    active   active    Slice /user/1000
+user-175.slice                                                                                                                      loaded    active   active    Slice /user/175
+user.slice                                                                                                                          loaded    active   active    User and Session Slice
+dbus.socket                                                                                                                         loaded    active   running   D-Bus System Message Bus Socket
+libvirtd-admin.socket                                                                                                               loaded    active   running   libvirt legacy monolithic daemon admin socket
+libvirtd-ro.socket                                                                                                                  loaded    active   running   libvirt legacy monolithic daemon read-only socket
+libvirtd.socket                                                                                                                     loaded    active   running   libvirt legacy monolithic daemon socket
+nix-daemon.socket                                                                                                                   loaded    active   running   Nix Daemon Socket
+podman.socket                                                                                                                       loaded    active   listening Podman API Socket
+polkit-agent-helper.socket                                                                                                          loaded    active   listening Authorization Manager Agent Helper
+syslog.socket                                                                                                                       loaded    inactive dead      Syslog Socket
+systemd-ask-password.socket                                                                                                         loaded    active   listening Query the User Interactively for a Password
+systemd-bootctl.socket                                                                                                              loaded    active   listening Boot Loader Control Service Socket
+systemd-coredump.socket                                                                                                             loaded    active   listening Process Core Dump Socket
+systemd-creds.socket                                                                                                                loaded    active   listening Credential Encryption/Decryption
+systemd-factory-reset.socket                                                                                                        loaded    active   listening Factory Reset Management
+systemd-hostnamed.socket                                                                                                            loaded    active   listening Hostname Service Socket
+systemd-importd.socket                                                                                                              loaded    active   listening Disk Image Download Service Socket
+systemd-journalctl.socket                                                                                                           loaded    active   listening Journal Log Access Socket
+systemd-journald-audit.socket                                                                                                       loaded    active   running   Journal Audit Socket
+systemd-journald-dev-log.socket                                                                                                     loaded    active   running   Journal Socket (/dev/log)
+systemd-journald.socket                                                                                                             loaded    active   running   Journal Sockets
+systemd-machined.socket                                                                                                             loaded    active   running   Virtual Machine and Container Registration Service Socket
+systemd-mute-console.socket                                                                                                         loaded    active   listening Console Output Muting Service Socket
+systemd-oomd.socket                                                                                                                 loaded    active   running   Userspace Out-Of-Memory (OOM) Killer Socket
+systemd-pcrextend.socket                                                                                                            loaded    inactive dead      TPM PCR Measurements
+systemd-pcrlock.socket                                                                                                              loaded    inactive dead      Make TPM PCR Policy
+systemd-repart.socket                                                                                                               loaded    active   listening Disk Repartitioning Service Socket
+systemd-resolved-monitor.socket                                                                                                     loaded    active   running   Resolve Monitor Varlink Socket
+systemd-resolved-varlink.socket                                                                                                     loaded    active   running   Resolve Service Varlink Socket
+systemd-rfkill.socket                                                                                                               masked    inactive dead      systemd-rfkill.socket
+systemd-udevd-kernel.socket                                                                                                         loaded    active   running   udev Kernel Socket
+systemd-udevd-varlink.socket                                                                                                        loaded    active   running   udev Varlink Socket
+virtlockd.socket                                                                                                                    loaded    active   listening Virtual machine lock manager socket
+virtlogd.socket                                                                                                                     loaded    active   listening Virtual machine log manager socket
+virtlxcd-admin.socket                                                                                                               loaded    inactive dead      libvirt LXC daemon admin socket
+virtlxcd-ro.socket                                                                                                                  loaded    inactive dead      libvirt LXC daemon read-only socket
+virtlxcd.socket                                                                                                                     loaded    inactive dead      libvirt LXC daemon socket
+virtqemud-admin.socket                                                                                                              loaded    inactive dead      libvirt QEMU daemon admin socket
+virtqemud-ro.socket                                                                                                                 loaded    inactive dead      libvirt QEMU daemon read-only socket
+virtqemud.socket                                                                                                                    loaded    inactive dead      libvirt QEMU daemon socket
+virtsecretd-admin.socket                                                                                                            loaded    inactive dead      libvirt secret daemon admin socket
+virtsecretd-ro.socket                                                                                                               loaded    inactive dead      libvirt secret daemon read-only socket
+virtsecretd.socket                                                                                                                  loaded    inactive dead      libvirt secret daemon socket
+virtvboxd-admin.socket                                                                                                              loaded    inactive dead      libvirt VirtualBox daemon admin socket
+virtvboxd-ro.socket                                                                                                                 loaded    inactive dead      libvirt VirtualBox daemon read-only socket
+virtvboxd.socket                                                                                                                    loaded    inactive dead      libvirt VirtualBox daemon socket
+virtvzd.socket                                                                                                                      not-found inactive dead      virtvzd.socket
+virtxend-admin.socket                                                                                                               loaded    inactive dead      libvirt Xen daemon admin socket
+virtxend-ro.socket                                                                                                                  loaded    inactive dead      libvirt Xen daemon read-only socket
+virtxend.socket                                                                                                                     loaded    inactive dead      libvirt Xen daemon socket
+dev-disk-by\x2ddiskseq-3.swap                                                                                                       loaded    active   active    /dev/disk/by-diskseq/3
+dev-disk-by\x2dlabel-zram0.swap                                                                                                     loaded    active   active    /dev/disk/by-label/zram0
+dev-disk-by\x2duuid-03b39d3b\x2dc7bd\x2d41b3\x2d9e33\x2dd447511fc12b.swap                                                           loaded    active   active    /dev/disk/by-uuid/03b39d3b-c7bd-41b3-9e33-d447511fc12b
+dev-zram0.swap                                                                                                                      loaded    active   active    Compressed Swap on /dev/zram0
+basic.target                                                                                                                        loaded    active   active    Basic System
+blockdev@dev-disk-by\x2dpartlabel-ESP.target                                                                                        not-found inactive dead      blockdev@dev-disk-by\x2dpartlabel-ESP.target
+blockdev@dev-mapper-cryptroot.target                                                                                                not-found inactive dead      blockdev@dev-mapper-cryptroot.target
+blockdev@dev-nvme0n1p1.target                                                                                                       not-found inactive dead      blockdev@dev-nvme0n1p1.target
+blockdev@dev-zram0.target                                                                                                           not-found inactive dead      blockdev@dev-zram0.target
+bluetooth.target                                                                                                                    loaded    active   active    Bluetooth Support
+cryptsetup.target                                                                                                                   loaded    active   active    Local Encrypted Volumes
+emergency.target                                                                                                                    loaded    inactive dead      Emergency Mode
+final.target                                                                                                                        loaded    inactive dead      Late Shutdown Services
+first-boot-complete.target                                                                                                          loaded    inactive dead      First Boot Complete
+getty-pre.target                                                                                                                    loaded    inactive dead      Preparation for Logins
+getty.target                                                                                                                        loaded    active   active    Login Prompts
+graphical.target                                                                                                                    loaded    active   active    Graphical Interface
+halt.target                                                                                                                         loaded    inactive dead      System Halt
+initrd-switch-root.target                                                                                                           not-found inactive dead      initrd-switch-root.target
+kexec.target                                                                                                                        loaded    inactive dead      Reboot via kexec
+local-fs-pre.target                                                                                                                 loaded    active   active    Preparation for Local File Systems
+local-fs.target                                                                                                                     loaded    active   active    Local File Systems
+machines.target                                                                                                                     loaded    active   active    Virtual Machines and Containers
+multi-user.target                                                                                                                   loaded    active   active    Multi-User System
+network-pre.target                                                                                                                  loaded    active   active    Preparation for Network
+network.target                                                                                                                      loaded    active   active    Network
+nss-lookup.target                                                                                                                   loaded    active   active    Host and Network Name Lookups
+nss-user-lookup.target                                                                                                              loaded    active   active    User and Group Name Lookups
+paths.target                                                                                                                        loaded    active   active    Path Units
+poweroff.target                                                                                                                     loaded    inactive dead      System Power Off
+reboot.target                                                                                                                       loaded    inactive dead      System Reboot
+remote-fs-pre.target                                                                                                                loaded    inactive dead      Preparation for Remote File Systems
+remote-fs.target                                                                                                                    loaded    active   active    Remote File Systems
+rescue.target                                                                                                                       loaded    inactive dead      Rescue Mode
+shutdown.target                                                                                                                     loaded    inactive dead      System Shutdown
+slices.target                                                                                                                       loaded    active   active    Slice Units
+sockets.target                                                                                                                      loaded    active   active    Socket Units
+soft-reboot.target                                                                                                                  loaded    inactive dead      Reboot System Userspace
+sound.target                                                                                                                        loaded    active   active    Sound Card
+swap.target                                                                                                                         loaded    active   active    Swaps
+sysinit.target                                                                                                                      loaded    active   active    System Initialization
+time-set.target                                                                                                                     loaded    active   active    System Time Set
+time-sync.target                                                                                                                    loaded    inactive dead      System Time Synchronized
+timers.target                                                                                                                       loaded    active   active    Timer Units
+tpm2.target                                                                                                                         loaded    active   active    Trusted Platform Module
+umount.target                                                                                                                       loaded    inactive dead      Unmount All Filesystems
+virt-guest-shutdown.target                                                                                                          loaded    active   active    libvirt guests shutdown target
+btrbk-home.timer                                                                                                                    loaded    active   waiting   Timer to take BTRFS snapshots and maintain retention policies.
+btrfs-scrub@-.timer                                                                                                                 loaded    active   waiting   Regular btrfs scrub on /
+fstrim.timer                                                                                                                        loaded    active   waiting   Discard unused filesystem blocks once a week
+logrotate.timer                                                                                                                     loaded    active   waiting   logrotate.timer
+nix-gc.timer                                                                                                                        loaded    active   waiting   nix-gc.timer
+systemd-tmpfiles-clean.timer                                                                                                        loaded    active   waiting   Daily Cleanup of Temporary Directories
+
+Legend: LOAD   → Reflects whether the unit definition was properly loaded.
+        ACTIVE → The high-level unit activation state, i.e. generalization of SUB.
+        SUB    → The low-level unit activation state, values depend on unit type.
+
+358 loaded units listed.
+To show all installed unit files use 'systemctl list-unit-files'.

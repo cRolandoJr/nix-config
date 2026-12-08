@@ -1,0 +1,1032 @@
+{
+  "timestamp": "2026-12-07T18:12:22.954107-03:00",
+  "evaluations": {
+    "sistema": {
+      "exit": 0,
+      "seconds": 8.72,
+      "packages": [
+        {
+          "drv": "/nix/store/ypa5n7xlikd3awr4x251rfn73cw9iw8h-kdenlive-26.08.3.drv",
+          "name": "kdenlive-26.08.3"
+        },
+        {
+          "drv": "/nix/store/fndrq1zpk9ll54ljxi40l53zmm1sv2sx-ffmpeg-9.0.2.drv",
+          "name": "ffmpeg-9.0.2"
+        },
+        {
+          "drv": "/nix/store/ix17g7brkckhgaph9jfv6lryfi13xmjb-asciinema-3.2.1.drv",
+          "name": "asciinema-3.2.1"
+        },
+        {
+          "drv": "/nix/store/yz8cd7zm3v9ik4zwv9jhlmjmcbq06ncb-ollama-0.40.16.drv",
+          "name": "ollama-0.40.16"
+        },
+        {
+          "drv": "/nix/store/ism1aqjlsh3s2cqz5aykjyxih5cdcg38-mangohud-0.8.4.drv",
+          "name": "mangohud-0.8.4"
+        },
+        {
+          "drv": "/nix/store/kk0c6m3gbivxa2zg4pvmxy7big2pki3x-protonup-qt-2.16.0.drv",
+          "name": "protonup-qt-2.16.0"
+        },
+        {
+          "drv": "/nix/store/s2sikvg2w4zrx1l7vzhgl45bncsar5iv-wine-wow64-11.0.drv",
+          "name": "wine-wow64-11.0"
+        },
+        {
+          "drv": "/nix/store/wc27dsl237i8cpip4lcsnlk1pdip0w96-winetricks-20260125.drv",
+          "name": "winetricks-20260125"
+        },
+        {
+          "drv": "/nix/store/iniwlph3q7a9xlm4biydb79lkbvsf2md-virt-viewer-11.0.drv",
+          "name": "virt-viewer-11.0"
+        },
+        {
+          "drv": "/nix/store/cbp3aafq90vibfy7gkg7vd8zapg4hgss-spice-0.16.0.drv",
+          "name": "spice-0.16.0"
+        },
+        {
+          "drv": "/nix/store/rw2dvk8jigsjdr96n666vzw0zicbnh7n-spice-gtk-0.43.drv",
+          "name": "spice-gtk-0.43"
+        },
+        {
+          "drv": "/nix/store/i6pqpb9g7jihrwzi449g4sg8s93y0gnb-spice-protocol-0.14.5.drv",
+          "name": "spice-protocol-0.14.5"
+        },
+        {
+          "drv": "/nix/store/l3j104lcfa2hnxgwpw2x7hzkjp2ca2c8-virtio-win-0.1.302-1.drv",
+          "name": "virtio-win-0.1.302-1"
+        },
+        {
+          "drv": "/nix/store/9bx7r2vkyaa6qd9jn6pxidy6h86s78xw-win-spice-0.21.drv",
+          "name": "win-spice-0.21"
+        },
+        {
+          "drv": "/nix/store/hfviv6jg569i08s397jc1gwbz9ihhlvq-radeontop-1.4.drv",
+          "name": "radeontop-1.4"
+        },
+        {
+          "drv": "/nix/store/ny0k2bzc07jswd4d1bf37ijvlvki7xbq-vulkan-tools-1.4.363.0.drv",
+          "name": "vulkan-tools-1.4.363.0"
+        },
+        {
+          "drv": "/nix/store/378iyl6lxbs1w3r186fadyhql6zszpg8-mesa-demos-9.0.0.drv",
+          "name": "mesa-demos-9.0.0"
+        },
+        {
+          "drv": "/nix/store/r6g8f8jpz5nf30ky4cmx2h5bgzg345p2-libva-utils-2.24.0.drv",
+          "name": "libva-utils-2.24.0"
+        },
+        {
+          "drv": "/nix/store/xfslmxic1c0z1qpi0snspmjsnmlrr2x1-hyprpolkitagent-0.2.0.drv",
+          "name": "hyprpolkitagent-0.2.0"
+        },
+        {
+          "drv": "/nix/store/971jd0f9vprm8p480vdsip559834vk4s-qalculate-gtk-5.13.0.drv",
+          "name": "qalculate-gtk-5.13.0"
+        },
+        {
+          "drv": "/nix/store/kc76xzx8pl5jv9s1p5dhlw7kiv995ivp-gparted-1.8.1.drv",
+          "name": "gparted-1.8.1"
+        },
+        {
+          "drv": "/nix/store/s7rnx9dlmy0995fbf7rwyzm0jsk41sdn-baobab-50.0.drv",
+          "name": "baobab-50.0"
+        },
+        {
+          "drv": "/nix/store/wy98q62y2zsqzr6p7fjvxywp1f3wmf8y-zathura-with-plugins-2026.10.23.drv",
+          "name": "zathura-with-plugins-2026.10.23"
+        },
+        {
+          "drv": "/nix/store/z8arrfrdj359rc29w2ik5rmsspalgczz-kdeconnect-kde-26.08.3.drv",
+          "name": "kdeconnect-kde-26.08.3"
+        },
+        {
+          "drv": "/nix/store/81x6f3fwpyr28m2dbkhmcp9vs8mgn97a-sddm-astronaut-0-unstable-2026-09-18.drv",
+          "name": "sddm-astronaut-0-unstable-2026-09-18"
+        },
+        {
+          "drv": "/nix/store/zk45cbvnqcd15s38zq0aa35nvyk1x3bk-pavucontrol-6.2.drv",
+          "name": "pavucontrol-6.2"
+        },
+        {
+          "drv": "/nix/store/gfrra83mc4zbbyvyqfha0fxz2w722m77-playerctl-2.4.1.drv",
+          "name": "playerctl-2.4.1"
+        },
+        {
+          "drv": "/nix/store/i44f91sysrhbz6xha2cqgmh73arfkd23-pamixer-1.6.drv",
+          "name": "pamixer-1.6"
+        },
+        {
+          "drv": "/nix/store/rpdph3lkmadlwl9df829fx1g3ji6b3j8-vim-9.2.1252.drv",
+          "name": "vim-9.2.1252"
+        },
+        {
+          "drv": "/nix/store/zkss4wqiq2vxvf1hdd0l66qfbgri0np7-nano-9.3.drv",
+          "name": "nano-9.3"
+        },
+        {
+          "drv": "/nix/store/cfgwdl4al3s9jn1x1yb40qbyhvpnjzm6-git-2.56.0.drv",
+          "name": "git-2.56.0"
+        },
+        {
+          "drv": "/nix/store/9yvxlcf6yphxmckjgyq2pj3g7y1l6cbd-wget-1.25.0.drv",
+          "name": "wget-1.25.0"
+        },
+        {
+          "drv": "/nix/store/xm5cwbym8gxrmw4pfcm2x17g7gx8ljc6-curl-8.23.0.drv",
+          "name": "curl-8.23.0"
+        },
+        {
+          "drv": "/nix/store/l87x7270znbswrvx84prvr07843kb2c5-htop-3.5.3.drv",
+          "name": "htop-3.5.3"
+        },
+        {
+          "drv": "/nix/store/2h1ivbr99x65m32hmva55w3fsmgmfhhv-btop-1.4.8.drv",
+          "name": "btop-1.4.8"
+        },
+        {
+          "drv": "/nix/store/wryn1sh4hn7ba1m17i3xdcbhmm45bhhd-tree-2.3.2.drv",
+          "name": "tree-2.3.2"
+        },
+        {
+          "drv": "/nix/store/qdw7az1r488mnnrrlzp33a7fnbsn0ic9-file-5.48.drv",
+          "name": "file-5.48"
+        },
+        {
+          "drv": "/nix/store/72b0ba1q37jsczk6nn95jk8yjxabzbxi-unzip-6.0.drv",
+          "name": "unzip-6.0"
+        },
+        {
+          "drv": "/nix/store/ls72aa78vpyp2rn1acfz2w6icc71jz43-zip-3.0.drv",
+          "name": "zip-3.0"
+        },
+        {
+          "drv": "/nix/store/8sz9405pby9fzla19ih3zxvv45lbi34s-p7zip-17.06.drv",
+          "name": "p7zip-17.06"
+        },
+        {
+          "drv": "/nix/store/8ydjymrq0hlzxz7c1h1r1qsa19iw8js6-jq-1.8.2.drv",
+          "name": "jq-1.8.2"
+        },
+        {
+          "drv": "/nix/store/y6i1azw9yzhjzw70g90yf1kbxp3sb9qr-yq-go-4.54.1.drv",
+          "name": "yq-go-4.54.1"
+        },
+        {
+          "drv": "/nix/store/bav7h58i5mn0vf1ixsa3djyd8qlpjkhl-tmux-3.8.drv",
+          "name": "tmux-3.8"
+        },
+        {
+          "drv": "/nix/store/8b1nh0iwscsl3725al0kn6jylvsaphrs-gnupg-2.4.9.drv",
+          "name": "gnupg-2.4.9"
+        },
+        {
+          "drv": "/nix/store/4rkkpflz4ika67q4xbj2rbiviq3bw17c-pinentry-qt-1.3.2.drv",
+          "name": "pinentry-qt-1.3.2"
+        },
+        {
+          "drv": "/nix/store/q1gnbll63jva548811nyxvr7dq30sn5v-pciutils-3.15.0.drv",
+          "name": "pciutils-3.15.0"
+        },
+        {
+          "drv": "/nix/store/gvb7qlv3fh8adc4c6gxzx6wrhkkpkry1-usbutils-019.drv",
+          "name": "usbutils-019"
+        },
+        {
+          "drv": "/nix/store/ribdspyy18xi6a78jvavisj9yzkaqk4q-lshw-02.20.drv",
+          "name": "lshw-02.20"
+        },
+        {
+          "drv": "/nix/store/xf9lbfmphf9jm8gjixj6l6b42c64zaba-smartmontools-7.5.drv",
+          "name": "smartmontools-7.5"
+        },
+        {
+          "drv": "/nix/store/67y3p14s8ga2yrkgnih96l56drfp2n4z-btrfs-progs-7.3.drv",
+          "name": "btrfs-progs-7.3"
+        },
+        {
+          "drv": "/nix/store/vsv19szqvdf22ynv1x9gaildr6xfx3lr-cryptsetup-2.8.8.drv",
+          "name": "cryptsetup-2.8.8"
+        },
+        {
+          "drv": "/nix/store/7psr3615l8kwapk6idqzs07icdx3qkc0-nmap-7.991.drv",
+          "name": "nmap-7.991"
+        },
+        {
+          "drv": "/nix/store/g5wbiyl4g9cak9fdzv7gszlk5bfc5wrs-inetutils-2.7.drv",
+          "name": "inetutils-2.7"
+        },
+        {
+          "drv": "/nix/store/gl1y8nxyf1m95p2imid90hfps06m2ji9-bind-9.20.30.drv",
+          "name": "bind-9.20.30"
+        },
+        {
+          "drv": "/nix/store/mhhxxdp0r4pzgk6nsxzrwy9l7jwn9zd2-traceroute-2.1.6.drv",
+          "name": "traceroute-2.1.6"
+        },
+        {
+          "drv": "/nix/store/2gynvzcj645phjhwd51p4j70044gfxrw-nix-tree-0.8.0.drv",
+          "name": "nix-tree-0.8.0"
+        },
+        {
+          "drv": "/nix/store/ls3rjm0zdhwi2ws5dxn0jnib6k2ngxb3-nh-4.5.0.drv",
+          "name": "nh-4.5.0"
+        },
+        {
+          "drv": "/nix/store/hjgihcx142hvc05xlng46hay6k22smbl-nixfmt-1.5.0.drv",
+          "name": "nixfmt-1.5.0"
+        },
+        {
+          "drv": "/nix/store/yww5d97dsrbpxyzkbjkzf9amh2f0aw0k-k3s-1.36.6+k3s1.drv",
+          "name": "k3s-1.36.6+k3s1"
+        },
+        {
+          "drv": "/nix/store/439yl6jfyk65jx2ahdvgkh4m1s2p2rki-nixos-version.drv",
+          "name": "nixos-version"
+        },
+        {
+          "drv": "/nix/store/3b62zmw55ypvhmk86wyglgkz8hj7plsa-nixos-rebuild-ng-26.11.drv",
+          "name": "nixos-rebuild-ng-26.11"
+        },
+        {
+          "drv": "/nix/store/d105zjsngl2yhqaihv736j016fwisvqd-nixos-option-26.11.drv",
+          "name": "nixos-option-26.11"
+        },
+        {
+          "drv": "/nix/store/7hrrwd48j5lxafhx78rzqc1cxbpnfb61-nixos-install.drv",
+          "name": "nixos-install"
+        },
+        {
+          "drv": "/nix/store/yjzld9462m09w1p479pn20wknqgx5fww-nixos-generate-config.drv",
+          "name": "nixos-generate-config"
+        },
+        {
+          "drv": "/nix/store/hrcqci73kl3fvcbl2vcfzvc2ja2hl4s1-nixos-enter.drv",
+          "name": "nixos-enter"
+        },
+        {
+          "drv": "/nix/store/g688av28140xpfr08f9hh0rjwrbw1fmh-nixos-build-vms.drv",
+          "name": "nixos-build-vms"
+        },
+        {
+          "drv": "/nix/store/rw2dvk8jigsjdr96n666vzw0zicbnh7n-spice-gtk-0.43.drv",
+          "name": "spice-gtk-0.43"
+        },
+        {
+          "drv": "/nix/store/d8qx014l3lai3im0373gwrc18nnf9ra9-podman-6.1.4.drv",
+          "name": "podman-6.1.4"
+        },
+        {
+          "drv": "/nix/store/5navrwpv82fz2wp31yfslgizw2h4sv4d-podman-docker-compat-6.1.4.drv",
+          "name": "podman-docker-compat-6.1.4"
+        },
+        {
+          "drv": "/nix/store/7j8ph64byr25g58kc59n7fhaz5k7qkxi-libressl-4.3.2.drv",
+          "name": "libressl-4.3.2"
+        },
+        {
+          "drv": "/nix/store/jfssnf5hh0d1g07qj68kq6lifb7mdq08-iptables-1.8.13.drv",
+          "name": "iptables-1.8.13"
+        },
+        {
+          "drv": "/nix/store/vqz5l75imqk1sfhrn2d2gnw9svv49nv4-libvirt-12.8.0.drv",
+          "name": "libvirt-12.8.0"
+        },
+        {
+          "drv": "/nix/store/72hvf3fr8c60qfi4ny9wb6k3dqck9ldn-qemu-host-cpu-only-11.1.2.drv",
+          "name": "qemu-host-cpu-only-11.1.2"
+        },
+        {
+          "drv": "/nix/store/ggbg8idy38b3jmwhz8shaji1097am9bk-lvm2-2.03.41.drv",
+          "name": "lvm2-2.03.41"
+        },
+        {
+          "drv": "/nix/store/a5nxic5c8gnvrrnyhn35g8vhj0yxkkwz-dosfstools-4.2.drv",
+          "name": "dosfstools-4.2"
+        },
+        {
+          "drv": "/nix/store/hncszz0b6z6pc44g9fwl52wmmm04jkav-mtools-4.0.50.drv",
+          "name": "mtools-4.0.50"
+        },
+        {
+          "drv": "/nix/store/67y3p14s8ga2yrkgnih96l56drfp2n4z-btrfs-progs-7.3.drv",
+          "name": "btrfs-progs-7.3"
+        },
+        {
+          "drv": "/nix/store/a5nxic5c8gnvrrnyhn35g8vhj0yxkkwz-dosfstools-4.2.drv",
+          "name": "dosfstools-4.2"
+        },
+        {
+          "drv": "/nix/store/2ny76aaf9v6iz2vcz54ard4hppnvrfdc-bcache-tools-1.1.drv",
+          "name": "bcache-tools-1.1"
+        },
+        {
+          "drv": "/nix/store/xh6mmvf22yj11kw4z2qmwsbwgag2an84-systemd-262.drv",
+          "name": "systemd-262"
+        },
+        {
+          "drv": "/nix/store/j38xp6a4ihk5bamxzsm45czc6vm7yq6z-plymouth-26.134.222.drv",
+          "name": "plymouth-26.134.222"
+        },
+        {
+          "drv": "/nix/store/am0l8glph9glbh8lij2ja8gmvwh0ky9a-kmod-31.drv",
+          "name": "kmod-31"
+        },
+        {
+          "drv": "/nix/store/vsv19szqvdf22ynv1x9gaildr6xfx3lr-cryptsetup-2.8.8.drv",
+          "name": "cryptsetup-2.8.8"
+        },
+        {
+          "drv": "/nix/store/w41yxjcl41yfrzcmdyplp2i4d0alnlzf-kexec-tools-2.0.32.drv",
+          "name": "kexec-tools-2.0.32"
+        },
+        {
+          "drv": "/nix/store/c96vr8wlj4dm1akrca208hbav039k2fh-xorg-server-21.1.25.drv",
+          "name": "xorg-server-21.1.25"
+        },
+        {
+          "drv": "/nix/store/rma5c2ysz8djqqsfqfl4vw6ry1j0nsfq-xrandr-1.5.4.drv",
+          "name": "xrandr-1.5.4"
+        },
+        {
+          "drv": "/nix/store/gdil7c3lv7vnnm1xhdwgwvmw5nyar7z6-xrdb-1.2.3.drv",
+          "name": "xrdb-1.2.3"
+        },
+        {
+          "drv": "/nix/store/4niqpd52b9mrvfw35fdhlwj34b00df1x-setxkbmap-1.3.4.drv",
+          "name": "setxkbmap-1.3.4"
+        },
+        {
+          "drv": "/nix/store/qjjysm0wqzi62q0ymk29mv5qph482gc5-iceauth-1.0.11.drv",
+          "name": "iceauth-1.0.11"
+        },
+        {
+          "drv": "/nix/store/wa1ca22r1zm8gcbghygzsmhfzwfhx88g-xlsclients-1.1.6.drv",
+          "name": "xlsclients-1.1.6"
+        },
+        {
+          "drv": "/nix/store/sm6zvxv4730rdy7ca4bc4ikk21mz5ry4-xset-1.2.6.drv",
+          "name": "xset-1.2.6"
+        },
+        {
+          "drv": "/nix/store/2r19drgcgqdq68s3hi34w2yfxpnsvb0l-xsetroot-1.1.4.drv",
+          "name": "xsetroot-1.1.4"
+        },
+        {
+          "drv": "/nix/store/70dk3mh8wahfph3jff3igb5bsj07yn1w-xinput-1.6.4.drv",
+          "name": "xinput-1.6.4"
+        },
+        {
+          "drv": "/nix/store/h8bd3v6ygp3kinz0bx9ri7bnni9rjnls-xprop-1.2.8.drv",
+          "name": "xprop-1.2.8"
+        },
+        {
+          "drv": "/nix/store/wz5hgrgscv4r63rib60jqwvdninp9jsv-xauth-1.1.5.drv",
+          "name": "xauth-1.1.5"
+        },
+        {
+          "drv": "/nix/store/6aws6i0ibnl6d1n6ylyjd8djibr8l0s6-xterm-412.drv",
+          "name": "xterm-412"
+        },
+        {
+          "drv": "/nix/store/9ng6c07pba0jswfpxjjjk2wgn1pwxqdv-xf86-input-evdev-2.11.0.drv",
+          "name": "xf86-input-evdev-2.11.0"
+        },
+        {
+          "drv": "/nix/store/gnhvm025aphrkvlzihqvm2jhc8ilp1b5-dbus-1.16.2.drv",
+          "name": "dbus-1.16.2"
+        },
+        {
+          "drv": "/nix/store/alg2k31m3spccicy9zl420rsjdqbq1lz-dbus-broker-37.drv",
+          "name": "dbus-broker-37"
+        },
+        {
+          "drv": "/nix/store/91n0s1ibjfryjx0lmmsc78ifi5ffwv3v-wpa_supplicant-2.12.drv",
+          "name": "wpa_supplicant-2.12"
+        },
+        {
+          "drv": "/nix/store/gfgml74cq2sawi49sbafds2cklpi2n23-networkmanager-1.58.1.drv",
+          "name": "networkmanager-1.58.1"
+        },
+        {
+          "drv": "/nix/store/a8rkxncfz25fvnv8k7q80zr7gs15y3w0-NetworkManager-openvpn-1.12.5.drv",
+          "name": "NetworkManager-openvpn-1.12.5"
+        },
+        {
+          "drv": "/nix/store/45h82a4v014pajb82mhbm51zvpafm2ij-modemmanager-1.24.2.drv",
+          "name": "modemmanager-1.24.2"
+        },
+        {
+          "drv": "/nix/store/jfssnf5hh0d1g07qj68kq6lifb7mdq08-iptables-1.8.13.drv",
+          "name": "iptables-1.8.13"
+        },
+        {
+          "drv": "/nix/store/x5ci5p9hwfkjvs6b63lkmw0hhvks5hhv-nixos-firewall-tool-26.11.drv",
+          "name": "nixos-firewall-tool-26.11"
+        },
+        {
+          "drv": "/nix/store/yz8cd7zm3v9ik4zwv9jhlmjmcbq06ncb-ollama-0.40.16.drv",
+          "name": "ollama-0.40.16"
+        },
+        {
+          "drv": "/nix/store/afww90nc1ks8pfcjg7v3an86mq47h9vm-nixos-icons-0-unstable-2025-06-28.drv",
+          "name": "nixos-icons-0-unstable-2025-06-28"
+        },
+        {
+          "drv": "/nix/store/g68p9pf2cwf8xhjxdamqghdajfb8i31g-xdg-utils-1.2.1.drv",
+          "name": "xdg-utils-1.2.1"
+        },
+        {
+          "drv": "/nix/store/q8l233w2pgv9bdf4ngfxr9fyvskfyk0q-ananicy-cpp-1.2.0.drv",
+          "name": "ananicy-cpp-1.2.0"
+        },
+        {
+          "drv": "/nix/store/i6rpany7wqjyr3p0r0nn3inmagmcz1jb-upower-1.91.5.drv",
+          "name": "upower-1.91.5"
+        },
+        {
+          "drv": "/nix/store/8vv66ja677hf3zqd0fpm0a6n7mn8q4b8-xf86-input-libinput-1.5.0.drv",
+          "name": "xf86-input-libinput-1.5.0"
+        },
+        {
+          "drv": "/nix/store/8k32a511bgjfnarfiqdck513klfxsx3m-lact-0.10.1.drv",
+          "name": "lact-0.10.1"
+        },
+        {
+          "drv": "/nix/store/hlaf4wcifdqmc3p9klrn1pbdh0kymih7-bluez-5.87.drv",
+          "name": "bluez-5.87"
+        },
+        {
+          "drv": "/nix/store/4a25wq0lfqr3n4b5hv11wzmb3aizi9nw-sddm-wrapped.drv",
+          "name": "sddm-wrapped"
+        },
+        {
+          "drv": "/nix/store/4fm1q4y6j385cf2d6zwgwy3icci2488z-wireplumber-0.5.19.drv",
+          "name": "wireplumber-0.5.19"
+        },
+        {
+          "drv": "/nix/store/7rcj68jh02gdw4bj9c0khhlkwkj1mmy2-pipewire-1.6.11.drv",
+          "name": "pipewire-1.6.11"
+        },
+        {
+          "drv": "/nix/store/9p2ykylgncbkwmah7vja4xq8di5jwkbi-gnome-keyring-50.0.drv",
+          "name": "gnome-keyring-50.0"
+        },
+        {
+          "drv": "/nix/store/m48zmwh5clajn0ppi5q3wxr123vcvv6q-blueman-2.4.6.drv",
+          "name": "blueman-2.4.6"
+        },
+        {
+          "drv": "/nix/store/g13nv8lgb0di2yb3f7xd03v7xasxmy5m-btrbk-0.32.7.drv",
+          "name": "btrbk-0.32.7"
+        },
+        {
+          "drv": "/nix/store/vws6mq987kfwf4sbs41m3l8alhnrc4ip-speech-dispatcher-0.12.1.drv",
+          "name": "speech-dispatcher-0.12.1"
+        },
+        {
+          "drv": "/nix/store/grdq9rqhd36hbskadg1rfxvgvkg0nf25-sudo-1.9.17p2.drv",
+          "name": "sudo-1.9.17p2"
+        },
+        {
+          "drv": "/nix/store/rwkpmk0hllh2vrh8vxf7mbfw0immkw4y-rtkit-0.14.drv",
+          "name": "rtkit-0.14"
+        },
+        {
+          "drv": "/nix/store/gb30wjpqxy2a7vrbxpdbyfikrshmbcr7-polkit-127.drv",
+          "name": "polkit-127"
+        },
+        {
+          "drv": "/nix/store/gb30wjpqxy2a7vrbxpdbyfikrshmbcr7-polkit-127.drv",
+          "name": "polkit-127"
+        },
+        {
+          "drv": "/nix/store/zma369fp5dnnkxg0flfypxqi1wpxvcbb-linux-pam-1.7.2.drv",
+          "name": "linux-pam-1.7.2"
+        },
+        {
+          "drv": "/nix/store/rfcji3zw9qh44wbcqpa5wxyy4pc6h48g-zsh-5.9.2.drv",
+          "name": "zsh-5.9.2"
+        },
+        {
+          "drv": "/nix/store/72icfxqcx06xabnf69cjxdgbd2agsk77-nix-zsh-completions-0.5.1-unstable-2025-12-12.drv",
+          "name": "nix-zsh-completions-0.5.1-unstable-2025-12-12"
+        },
+        {
+          "drv": "/nix/store/h673xvj3a712q13lpif17pks4rv64kpm-xwayland-24.1.15.drv",
+          "name": "xwayland-24.1.15"
+        },
+        {
+          "drv": "/nix/store/wkigpdrhqjid0rkijdw9pl0caxl8ykfs-uwsm-0.27.2.drv",
+          "name": "uwsm-0.27.2"
+        },
+        {
+          "drv": "/nix/store/52yz6f36hn6ashyin0zsr0d3kmv16ya1-hyprland-0.57.2.drv",
+          "name": "hyprland-0.57.2"
+        },
+        {
+          "drv": "/nix/store/iz81z0988hh46rwh38x5ad8lh8hgwj5p-virt-manager-5.1.0.drv",
+          "name": "virt-manager-5.1.0"
+        },
+        {
+          "drv": "/nix/store/6yjzbzhawww82y7rqfadkij06fyrhklm-steam-1.0.0.87.drv",
+          "name": "steam-1.0.0.87"
+        },
+        {
+          "drv": "/nix/store/s1a9lzk0cr255q5yfl5hk031lvcl13k0-steam-run-1.0.0.87.drv",
+          "name": "steam-run-1.0.0.87"
+        },
+        {
+          "drv": "/nix/store/m1dj4qgp67nmgcis4hd45z3qa6hs7dsi-steam-gamescope.drv",
+          "name": "steam-gamescope"
+        },
+        {
+          "drv": "/nix/store/avdc7w5g6wb6rwl3qidqssapzbg4bazq-shadow-4.20.3.drv",
+          "name": "shadow-4.20.3"
+        },
+        {
+          "drv": "/nix/store/kflvs7jxvlz0ipa80jxkn0dpgngnn53s-bash-interactive-5.3p20.drv",
+          "name": "bash-interactive-5.3p20"
+        },
+        {
+          "drv": "/nix/store/q3yyw3nwbzk6y8m2gzd28y5x708b5jab-wrapped-obs-studio-32.2.2.drv",
+          "name": "wrapped-obs-studio-32.2.2"
+        },
+        {
+          "drv": "/nix/store/hlai9bz2dhjl10aqq5hs0ipnxv5yihnf-ld-library-path.drv",
+          "name": "ld-library-path"
+        },
+        {
+          "drv": "/nix/store/zkss4wqiq2vxvf1hdd0l66qfbgri0np7-nano-9.3.drv",
+          "name": "nano-9.3"
+        },
+        {
+          "drv": "/nix/store/p1dajk3zcbwzxvjzskmbycimg3mw3c71-less-710.drv",
+          "name": "less-710"
+        },
+        {
+          "drv": "/nix/store/8b1nh0iwscsl3725al0kn6jylvsaphrs-gnupg-2.4.9.drv",
+          "name": "gnupg-2.4.9"
+        },
+        {
+          "drv": "/nix/store/cmw5haj9kp0xwvw5f93lk0vsnsj97jwh-gamemode-1.8.2.drv",
+          "name": "gamemode-1.8.2"
+        },
+        {
+          "drv": "/nix/store/k1f1yyfzq0iw4c8rkbfrddnrvm3rmbd5-fuse-3.18.2.drv",
+          "name": "fuse-3.18.2"
+        },
+        {
+          "drv": "/nix/store/aqqmsj0vkw52g03znqi05w3lpjdhrslb-dconf-51.0.drv",
+          "name": "dconf-51.0"
+        },
+        {
+          "drv": "/nix/store/vv2yfl2hvya6dnflas57v2gp2c4w2y96-man-db-2.13.1.drv",
+          "name": "man-db-2.13.1"
+        },
+        {
+          "drv": "/nix/store/1n4hf39rvsznq9c239mfinnmln076b64-texinfo-interactive-7.3.drv",
+          "name": "texinfo-interactive-7.3"
+        },
+        {
+          "drv": "/nix/store/1shfs5ijw90r76kda7mm97p5zxd3q69x-nixos-configuration-reference-manpage.drv",
+          "name": "nixos-configuration-reference-manpage"
+        },
+        {
+          "drv": "/nix/store/2pppmsjnw5yqsbxqn6nzca5fspds1zv7-nixos-manual-html.drv",
+          "name": "nixos-manual-html"
+        },
+        {
+          "drv": "/nix/store/sz044m7328iss41gqfps6gh9qid4yiqs-nixos-help.drv",
+          "name": "nixos-help"
+        },
+        {
+          "drv": "/nix/store/disbf9f045sxk7x3lzx03sfwavbdyw54-sound-theme-freedesktop-0.8.drv",
+          "name": "sound-theme-freedesktop-0.8"
+        },
+        {
+          "drv": "/nix/store/xncrn2961aaw8w7km5rx4gf4494m7285-xdg-desktop-portal-1.22.1.drv",
+          "name": "xdg-desktop-portal-1.22.1"
+        },
+        {
+          "drv": "/nix/store/g68p9pf2cwf8xhjxdamqghdajfb8i31g-xdg-utils-1.2.1.drv",
+          "name": "xdg-utils-1.2.1"
+        },
+        {
+          "drv": "/nix/store/8n7jafrws734ysxi5jh7p5sybql3w4fd-xdg-desktop-portal-hyprland-1.5.0.drv",
+          "name": "xdg-desktop-portal-hyprland-1.5.0"
+        },
+        {
+          "drv": "/nix/store/v5dgfrcmdrwzjcd78a1ai0qmh0302q29-xdg-desktop-portal-gtk-1.15.3.drv",
+          "name": "xdg-desktop-portal-gtk-1.15.3"
+        },
+        {
+          "drv": "/nix/store/9p2ykylgncbkwmah7vja4xq8di5jwkbi-gnome-keyring-50.0.drv",
+          "name": "gnome-keyring-50.0"
+        },
+        {
+          "drv": "/nix/store/8n7jafrws734ysxi5jh7p5sybql3w4fd-xdg-desktop-portal-hyprland-1.5.0.drv",
+          "name": "xdg-desktop-portal-hyprland-1.5.0"
+        },
+        {
+          "drv": "/nix/store/v5dgfrcmdrwzjcd78a1ai0qmh0302q29-xdg-desktop-portal-gtk-1.15.3.drv",
+          "name": "xdg-desktop-portal-gtk-1.15.3"
+        },
+        {
+          "drv": "/nix/store/52yz6f36hn6ashyin0zsr0d3kmv16ya1-hyprland-0.57.2.drv",
+          "name": "hyprland-0.57.2"
+        },
+        {
+          "drv": "/nix/store/04xn9vkr6i716487rwp6piw620fg8pyf-shared-mime-info-2.5.1.drv",
+          "name": "shared-mime-info-2.5.1"
+        },
+        {
+          "drv": "/nix/store/n30b56v5bd0yzrnvnn5qhnm35n640k0z-hicolor-icon-theme-0.18.drv",
+          "name": "hicolor-icon-theme-0.18"
+        },
+        {
+          "drv": "/nix/store/avdc7w5g6wb6rwl3qidqssapzbg4bazq-shadow-4.20.3.drv",
+          "name": "shadow-4.20.3"
+        },
+        {
+          "drv": "/nix/store/avdc7w5g6wb6rwl3qidqssapzbg4bazq-shadow-4.20.3.drv",
+          "name": "shadow-4.20.3"
+        },
+        {
+          "drv": "/nix/store/avdc7w5g6wb6rwl3qidqssapzbg4bazq-shadow-4.20.3.drv",
+          "name": "shadow-4.20.3"
+        },
+        {
+          "drv": "/nix/store/avdc7w5g6wb6rwl3qidqssapzbg4bazq-shadow-4.20.3.drv",
+          "name": "shadow-4.20.3"
+        },
+        {
+          "drv": "/nix/store/avdc7w5g6wb6rwl3qidqssapzbg4bazq-shadow-4.20.3.drv",
+          "name": "shadow-4.20.3"
+        },
+        {
+          "drv": "/nix/store/avdc7w5g6wb6rwl3qidqssapzbg4bazq-shadow-4.20.3.drv",
+          "name": "shadow-4.20.3"
+        },
+        {
+          "drv": "/nix/store/avdc7w5g6wb6rwl3qidqssapzbg4bazq-shadow-4.20.3.drv",
+          "name": "shadow-4.20.3"
+        },
+        {
+          "drv": "/nix/store/avdc7w5g6wb6rwl3qidqssapzbg4bazq-shadow-4.20.3.drv",
+          "name": "shadow-4.20.3"
+        },
+        {
+          "drv": "/nix/store/avdc7w5g6wb6rwl3qidqssapzbg4bazq-shadow-4.20.3.drv",
+          "name": "shadow-4.20.3"
+        },
+        {
+          "drv": "/nix/store/avdc7w5g6wb6rwl3qidqssapzbg4bazq-shadow-4.20.3.drv",
+          "name": "shadow-4.20.3"
+        },
+        {
+          "drv": "/nix/store/avdc7w5g6wb6rwl3qidqssapzbg4bazq-shadow-4.20.3.drv",
+          "name": "shadow-4.20.3"
+        },
+        {
+          "drv": "/nix/store/avdc7w5g6wb6rwl3qidqssapzbg4bazq-shadow-4.20.3.drv",
+          "name": "shadow-4.20.3"
+        },
+        {
+          "drv": "/nix/store/avdc7w5g6wb6rwl3qidqssapzbg4bazq-shadow-4.20.3.drv",
+          "name": "shadow-4.20.3"
+        },
+        {
+          "drv": "/nix/store/avdc7w5g6wb6rwl3qidqssapzbg4bazq-shadow-4.20.3.drv",
+          "name": "shadow-4.20.3"
+        },
+        {
+          "drv": "/nix/store/avdc7w5g6wb6rwl3qidqssapzbg4bazq-shadow-4.20.3.drv",
+          "name": "shadow-4.20.3"
+        },
+        {
+          "drv": "/nix/store/avdc7w5g6wb6rwl3qidqssapzbg4bazq-shadow-4.20.3.drv",
+          "name": "shadow-4.20.3"
+        },
+        {
+          "drv": "/nix/store/avdc7w5g6wb6rwl3qidqssapzbg4bazq-shadow-4.20.3.drv",
+          "name": "shadow-4.20.3"
+        },
+        {
+          "drv": "/nix/store/avdc7w5g6wb6rwl3qidqssapzbg4bazq-shadow-4.20.3.drv",
+          "name": "shadow-4.20.3"
+        },
+        {
+          "drv": "/nix/store/avdc7w5g6wb6rwl3qidqssapzbg4bazq-shadow-4.20.3.drv",
+          "name": "shadow-4.20.3"
+        },
+        {
+          "drv": "/nix/store/avdc7w5g6wb6rwl3qidqssapzbg4bazq-shadow-4.20.3.drv",
+          "name": "shadow-4.20.3"
+        },
+        {
+          "drv": "/nix/store/avdc7w5g6wb6rwl3qidqssapzbg4bazq-shadow-4.20.3.drv",
+          "name": "shadow-4.20.3"
+        },
+        {
+          "drv": "/nix/store/avdc7w5g6wb6rwl3qidqssapzbg4bazq-shadow-4.20.3.drv",
+          "name": "shadow-4.20.3"
+        },
+        {
+          "drv": "/nix/store/avdc7w5g6wb6rwl3qidqssapzbg4bazq-shadow-4.20.3.drv",
+          "name": "shadow-4.20.3"
+        },
+        {
+          "drv": "/nix/store/avdc7w5g6wb6rwl3qidqssapzbg4bazq-shadow-4.20.3.drv",
+          "name": "shadow-4.20.3"
+        },
+        {
+          "drv": "/nix/store/avdc7w5g6wb6rwl3qidqssapzbg4bazq-shadow-4.20.3.drv",
+          "name": "shadow-4.20.3"
+        },
+        {
+          "drv": "/nix/store/avdc7w5g6wb6rwl3qidqssapzbg4bazq-shadow-4.20.3.drv",
+          "name": "shadow-4.20.3"
+        },
+        {
+          "drv": "/nix/store/avdc7w5g6wb6rwl3qidqssapzbg4bazq-shadow-4.20.3.drv",
+          "name": "shadow-4.20.3"
+        },
+        {
+          "drv": "/nix/store/avdc7w5g6wb6rwl3qidqssapzbg4bazq-shadow-4.20.3.drv",
+          "name": "shadow-4.20.3"
+        },
+        {
+          "drv": "/nix/store/avdc7w5g6wb6rwl3qidqssapzbg4bazq-shadow-4.20.3.drv",
+          "name": "shadow-4.20.3"
+        },
+        {
+          "drv": "/nix/store/avdc7w5g6wb6rwl3qidqssapzbg4bazq-shadow-4.20.3.drv",
+          "name": "shadow-4.20.3"
+        },
+        {
+          "drv": "/nix/store/avdc7w5g6wb6rwl3qidqssapzbg4bazq-shadow-4.20.3.drv",
+          "name": "shadow-4.20.3"
+        },
+        {
+          "drv": "/nix/store/avdc7w5g6wb6rwl3qidqssapzbg4bazq-shadow-4.20.3.drv",
+          "name": "shadow-4.20.3"
+        },
+        {
+          "drv": "/nix/store/avdc7w5g6wb6rwl3qidqssapzbg4bazq-shadow-4.20.3.drv",
+          "name": "shadow-4.20.3"
+        },
+        {
+          "drv": "/nix/store/avdc7w5g6wb6rwl3qidqssapzbg4bazq-shadow-4.20.3.drv",
+          "name": "shadow-4.20.3"
+        },
+        {
+          "drv": "/nix/store/avdc7w5g6wb6rwl3qidqssapzbg4bazq-shadow-4.20.3.drv",
+          "name": "shadow-4.20.3"
+        },
+        {
+          "drv": "/nix/store/avdc7w5g6wb6rwl3qidqssapzbg4bazq-shadow-4.20.3.drv",
+          "name": "shadow-4.20.3"
+        },
+        {
+          "drv": "/nix/store/avdc7w5g6wb6rwl3qidqssapzbg4bazq-shadow-4.20.3.drv",
+          "name": "shadow-4.20.3"
+        },
+        {
+          "drv": "/nix/store/avdc7w5g6wb6rwl3qidqssapzbg4bazq-shadow-4.20.3.drv",
+          "name": "shadow-4.20.3"
+        },
+        {
+          "drv": "/nix/store/avdc7w5g6wb6rwl3qidqssapzbg4bazq-shadow-4.20.3.drv",
+          "name": "shadow-4.20.3"
+        },
+        {
+          "drv": "/nix/store/rfcji3zw9qh44wbcqpa5wxyy4pc6h48g-zsh-5.9.2.drv",
+          "name": "zsh-5.9.2"
+        },
+        {
+          "drv": "/nix/store/kflvs7jxvlz0ipa80jxkn0dpgngnn53s-bash-interactive-5.3p20.drv",
+          "name": "bash-interactive-5.3p20"
+        },
+        {
+          "drv": "/nix/store/avdc7w5g6wb6rwl3qidqssapzbg4bazq-shadow-4.20.3.drv",
+          "name": "shadow-4.20.3"
+        },
+        {
+          "drv": "/nix/store/avdc7w5g6wb6rwl3qidqssapzbg4bazq-shadow-4.20.3.drv",
+          "name": "shadow-4.20.3"
+        },
+        {
+          "drv": "/nix/store/avdc7w5g6wb6rwl3qidqssapzbg4bazq-shadow-4.20.3.drv",
+          "name": "shadow-4.20.3"
+        },
+        {
+          "drv": "/nix/store/avdc7w5g6wb6rwl3qidqssapzbg4bazq-shadow-4.20.3.drv",
+          "name": "shadow-4.20.3"
+        },
+        {
+          "drv": "/nix/store/avdc7w5g6wb6rwl3qidqssapzbg4bazq-shadow-4.20.3.drv",
+          "name": "shadow-4.20.3"
+        },
+        {
+          "drv": "/nix/store/avdc7w5g6wb6rwl3qidqssapzbg4bazq-shadow-4.20.3.drv",
+          "name": "shadow-4.20.3"
+        },
+        {
+          "drv": "/nix/store/avdc7w5g6wb6rwl3qidqssapzbg4bazq-shadow-4.20.3.drv",
+          "name": "shadow-4.20.3"
+        },
+        {
+          "drv": "/nix/store/avdc7w5g6wb6rwl3qidqssapzbg4bazq-shadow-4.20.3.drv",
+          "name": "shadow-4.20.3"
+        },
+        {
+          "drv": "/nix/store/avdc7w5g6wb6rwl3qidqssapzbg4bazq-shadow-4.20.3.drv",
+          "name": "shadow-4.20.3"
+        },
+        {
+          "drv": "/nix/store/s76z5qf8wvlvkizd2rlgg1l0nd550cka-bind-9.20.30.drv",
+          "name": "bind-9.20.30"
+        },
+        {
+          "drv": "/nix/store/idqjjx2qbf52xijizv87wmdcwxjpkim8-hostname-hostname-debian-3.25.drv",
+          "name": "hostname-hostname-debian-3.25"
+        },
+        {
+          "drv": "/nix/store/k96za8nykfhf886gzyyfcfdsany49gdz-iproute2-7.2.0.drv",
+          "name": "iproute2-7.2.0"
+        },
+        {
+          "drv": "/nix/store/85daqjcm1a4mz92aygkfwhgss8fvirxc-iputils-20250605.drv",
+          "name": "iputils-20250605"
+        },
+        {
+          "drv": "/nix/store/96f1vkmnfm5zd8gli12w37h8i1ppx9wm-openssh-10.6p1.drv",
+          "name": "openssh-10.6p1"
+        },
+        {
+          "drv": "/nix/store/ml99y3vlz7na1zjsz6q9wpmmxhwkc6n7-acl-2.4.0.drv",
+          "name": "acl-2.4.0"
+        },
+        {
+          "drv": "/nix/store/l5bndnv638nkdj7a12ap7z4l8nqvmzpv-attr-2.6.0.drv",
+          "name": "attr-2.6.0"
+        },
+        {
+          "drv": "/nix/store/kflvs7jxvlz0ipa80jxkn0dpgngnn53s-bash-interactive-5.3p20.drv",
+          "name": "bash-interactive-5.3p20"
+        },
+        {
+          "drv": "/nix/store/zc4jbwj9834kvi74d0g7sz03h0lnsvh0-bzip2-1.0.8.drv",
+          "name": "bzip2-1.0.8"
+        },
+        {
+          "drv": "/nix/store/5l306h265am854p8sng17zz8jcafxayr-coreutils-full-9.12.drv",
+          "name": "coreutils-full-9.12"
+        },
+        {
+          "drv": "/nix/store/jsxjxxwm2h9cwdfnjigz8ilwlxgx8vnj-cpio-2.15.drv",
+          "name": "cpio-2.15"
+        },
+        {
+          "drv": "/nix/store/xm5cwbym8gxrmw4pfcm2x17g7gx8ljc6-curl-8.23.0.drv",
+          "name": "curl-8.23.0"
+        },
+        {
+          "drv": "/nix/store/a6cygjkdyggnvkl5r625j830p7rlmfga-diffutils-3.12.drv",
+          "name": "diffutils-3.12"
+        },
+        {
+          "drv": "/nix/store/zpilsxlbhj1lkljylifmhch5l61hlkhp-findutils-4.11.0.drv",
+          "name": "findutils-4.11.0"
+        },
+        {
+          "drv": "/nix/store/wm7l232in0jm3zjxdhcp0i6h3af2aa24-gawk-5.4.1.drv",
+          "name": "gawk-5.4.1"
+        },
+        {
+          "drv": "/nix/store/3bxgs166yrllfwkzg849x7niwbxw3ndx-getent-glibc-2.44-57.drv",
+          "name": "getent-glibc-2.44-57"
+        },
+        {
+          "drv": "/nix/store/z7rcxhhd9pddvxh94b26n8vg43ck5rd0-getconf-glibc-2.44-57.drv",
+          "name": "getconf-glibc-2.44-57"
+        },
+        {
+          "drv": "/nix/store/sxsxbww7qwmfqbg7b497gyhg5r2q465p-gnugrep-3.12.drv",
+          "name": "gnugrep-3.12"
+        },
+        {
+          "drv": "/nix/store/2bnvcrm1qvx1pk95s75mfg46xdr07mfb-patch-2.8.1.drv",
+          "name": "patch-2.8.1"
+        },
+        {
+          "drv": "/nix/store/1sdavh3a06cxw2fcn7z6d7i83nhrcb3n-gnused-4.10.drv",
+          "name": "gnused-4.10"
+        },
+        {
+          "drv": "/nix/store/819rjwa8y8wlggml4v2mzfby0r3ciyn9-gnutar-1.35.drv",
+          "name": "gnutar-1.35"
+        },
+        {
+          "drv": "/nix/store/g3j72ybsszf3ykbykvqcvk1zclzqs57q-gzip-1.15.drv",
+          "name": "gzip-1.15"
+        },
+        {
+          "drv": "/nix/store/imndpx613lwn8x382y1vvxwmvd46avr5-xz-5.8.4.drv",
+          "name": "xz-5.8.4"
+        },
+        {
+          "drv": "/nix/store/p1dajk3zcbwzxvjzskmbycimg3mw3c71-less-710.drv",
+          "name": "less-710"
+        },
+        {
+          "drv": "/nix/store/rkrz1j36snhzw6hzd28p8ggfg666pxkq-libcap-2.78.drv",
+          "name": "libcap-2.78"
+        },
+        {
+          "drv": "/nix/store/6w6pp1x6vljfixxncxk7fcf7qg1lzbi8-ncurses-6.6.drv",
+          "name": "ncurses-6.6"
+        },
+        {
+          "drv": "/nix/store/7j8ph64byr25g58kc59n7fhaz5k7qkxi-libressl-4.3.2.drv",
+          "name": "libressl-4.3.2"
+        },
+        {
+          "drv": "/nix/store/rjlz34iwjdqh862vbnyl20yfspvy3dnd-mkpasswd-5.6.6.drv",
+          "name": "mkpasswd-5.6.6"
+        },
+        {
+          "drv": "/nix/store/550nvkpdqc2nzjsdwl6g4h44jv4q58hv-procps-4.0.7.drv",
+          "name": "procps-4.0.7"
+        },
+        {
+          "drv": "/nix/store/avdc7w5g6wb6rwl3qidqssapzbg4bazq-shadow-4.20.3.drv",
+          "name": "shadow-4.20.3"
+        },
+        {
+          "drv": "/nix/store/8fd9vlr1mhchb18why6z58vmjspp77xd-time-1.10.drv",
+          "name": "time-1.10"
+        },
+        {
+          "drv": "/nix/store/kk0yc4wa05jm6133w3d4b423pxr3gyi6-util-linux-2.42.4.drv",
+          "name": "util-linux-2.42.4"
+        },
+        {
+          "drv": "/nix/store/jn3avmsrqn6v19nai04a3j5fiiwg9d44-which-2.25.drv",
+          "name": "which-2.25"
+        },
+        {
+          "drv": "/nix/store/sh7jlphlx7cvpcv3015kgn6k4jf7wqmy-zstd-1.5.7.drv",
+          "name": "zstd-1.5.7"
+        },
+        {
+          "drv": "/nix/store/chx9ymlffkmlk4jqpvkvyjhgrkskrcax-glibc-2.44-57.drv",
+          "name": "glibc-2.44-57"
+        },
+        {
+          "drv": "/nix/store/j5z3x411sqcjpwq4bgw4vxm19sm93lx8-perl-5.42.3.drv",
+          "name": "perl-5.42.3"
+        },
+        {
+          "drv": "/nix/store/p1xzjds5ybccabwdwwi54wcd7z7chd57-rsync-3.5.0.drv",
+          "name": "rsync-3.5.0"
+        },
+        {
+          "drv": "/nix/store/329xpl3awn7pcnpnfiyl3rpvaixk4lgm-strace-7.3.drv",
+          "name": "strace-7.3"
+        },
+        {
+          "drv": "/nix/store/fwsvlx4qgwxsf4bmmcbfmnzxk36irv9g-nix-2.35.6.drv",
+          "name": "nix-2.35.6"
+        },
+        {
+          "drv": "/nix/store/bm5fk049nczy0vi3wn7y69vj5d9f1v3p-nix-info.drv",
+          "name": "nix-info"
+        },
+        {
+          "drv": "/nix/store/wl2q6vaj6q1h57i1snfab22c7w0kmj9c-nix-bash-completions-0.6.8.drv",
+          "name": "nix-bash-completions-0.6.8"
+        },
+        {
+          "drv": "/nix/store/jdqjn7x8jfy4hgqjsn7h3g6v2r93y622-glibc-locales-2.44-57.drv",
+          "name": "glibc-locales-2.44-57"
+        },
+        {
+          "drv": "/nix/store/3j4q2flcqs0sf9h7gmxb4fgg3kx7l64x-fontconfig-2.18.3.drv",
+          "name": "fontconfig-2.18.3"
+        },
+        {
+          "drv": "/nix/store/13l06q7szzfnsgjryas5068haqgwp4c1-kbd-2.9.0.drv",
+          "name": "kbd-2.9.0"
+        }
+      ]
+    },
+    "home": {
+      "exit": 1,
+      "seconds": 15.527,
+      "error": "building '/nix/store/2s5wx49znk1dfrm4j3vi5hdwbibyqmb3-Python-3.14.6.tar.xz.drv'...\nbuilding '/nix/store/6a6diq15i1w6piy38bf29s6y8sjfsxa5-bash-5.3.tar.gz.drv'...\nbuilding '/nix/store/cblshqv4b81g5gxis3zpb4inagkaffi1-binutils-2.46.0.tar.xz.drv'...\nbuilding '/nix/store/kxh2m956988rmzxrm8kcgddd8l1l755c-binutils-2.47.tar.xz.drv'...\nbuilding '/nix/store/0p6bbqs599hggq6xvxn67x91pxszgqil-bison-3.8.2.tar.xz.drv'...\nbuilding '/nix/store/19vlv640sa5fr6cpnr14s166v9vd2p9m-bzip2-1.0.8.tar.gz.drv'...\nbuilding "
+    }
+  }
+}

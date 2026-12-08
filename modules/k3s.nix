@@ -2,19 +2,24 @@
   config,
   pkgs,
   lib,
+  username,
   ...
 }:
 
-# k3s single-node. kubeconfig: /etc/rancher/k3s/k3s.yaml (mode 644). CLI tools en home/user.nix.
+# k3s single-node. CLI tools y ruta del kubeconfig en home/user.nix.
 
 {
+  users.groups.k3s-admin = { };
+  users.users.${username}.extraGroups = [ "k3s-admin" ];
+
   services.k3s = {
     enable = true;
 
     role = "server";
-    # 644: k3s escribe 0600 root:root por default; el user necesita leerlo sin sudo.
+    # Solo root y el grupo autorizado pueden leer el kubeconfig administrativo.
     extraFlags = [
-      "--write-kubeconfig-mode=644"
+      "--write-kubeconfig-mode=640"
+      "--write-kubeconfig-group=k3s-admin"
     ];
   };
 
