@@ -53,7 +53,7 @@
     },
     {
       "type": "kernel",
-      "key": "{$4}│ 󰣇{$1} kernel",
+      "key": "{$4}│ 󰌢{$1} kernel",
       "format": "{$2}{release}{$1}",
     },
     {
@@ -80,6 +80,12 @@
       "type": "command",
       "key": "{$4}╰ 󰅐{$1} uptime",
       "text": "awk '{s=int($1); d=int(s/86400); h=int((s%86400)/3600); m=int((s%3600)/60); if(d>0) printf \"%dd %dh %dm\", d, h, m; else if(h>0) printf \"%dh %dm\", h, m; else printf \"%dm\", m}' /proc/uptime",
+      "format": "{$2}{}{$1}",
+    },
+    {
+      "type": "command",
+      "key": "{$4}│ 󰃭{$1} since",
+      "text": "date -d \"$(stat -c %w /etc/NIXOS)\" +%d-%m-%Y",
       "format": "{$2}{}{$1}",
     },
 
