@@ -1,4 +1,7 @@
 [opener]
+gallery = [
+  { run = 'mpv --image-display-duration=inf --autocreate-playlist=filter --directory-filter-types=image --directory-mode=ignore --no-osc --input-conf="$HOME/.config/yazi/gallery-input.conf" -- %s', desc = "Galería de imágenes", block = true, for = "linux" },
+]
 pdf = [
   { run = 'pdfcraft %s', desc = "Pdfcraft", orphan = true, for = "linux" },
 ]
@@ -6,5 +9,6 @@ pdf = [
 # prepend_rules se evalúa antes del catch-all del default.
 [open]
 prepend_rules = [
+  { mime = "image/*", use = [ "gallery", "open", "reveal" ] },
   { mime = "application/pdf", use = [ "pdf", "open", "reveal" ] },
 ]
