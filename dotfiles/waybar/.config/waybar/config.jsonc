@@ -33,7 +33,7 @@
     "scrolllock": false,
     "format": "{icon}",
     "format-icons": {
-      "locked": "<span size='12pt'>󰎠</span> NUM",
+      "locked": "NUM",
       "unlocked": "",
     },
   },
