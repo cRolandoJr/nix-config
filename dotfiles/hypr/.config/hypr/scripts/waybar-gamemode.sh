@@ -4,7 +4,6 @@
 UNITS=(k3s.service)
 SYSTEMCTL=/run/current-system/sw/bin/systemctl
 ICON="<span size='12pt'>󱃾</span>"
-ICON_OFF="$ICON /"
 
 # `is-active` devuelve "inactive" tanto si el unit está parado como si NO EXISTE,
 # así que no alcanza para decidir. `is-enabled` sí distingue (da "not-found").
@@ -33,10 +32,10 @@ emit() {
       printf '{"text":"%s","class":"running","tooltip":"k3s activo\\nClick para detenerlo"}\n' "$ICON"
       ;;
     stopped)
-      printf '{"text":"%s","class":"stopped","tooltip":"k3s detenido\\nClick para iniciarlo"}\n' "$ICON_OFF"
+      printf '{"text":"%s","class":"stopped","tooltip":"k3s detenido\\nClick para iniciarlo"}\n' "$ICON"
       ;;
     absent)
-      printf '{"text":"%s","class":"absent","tooltip":"k3s no está declarado en esta config\\nNada que togglear"}\n' "$ICON_OFF"
+      printf '{"text":"%s","class":"absent","tooltip":"k3s no está declarado en esta config\\nNada que togglear"}\n' "$ICON"
       ;;
   esac
 }

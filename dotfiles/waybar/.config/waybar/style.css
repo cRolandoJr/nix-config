@@ -291,9 +291,13 @@ window#waybar {
   color: @warn;
 }
 
-/* Perfil battery: k3s no existe, no hay nada que togglear */
+#custom-k3s.stopped,
 #custom-k3s.absent {
-  color: @fg-dim;
+  color: alpha(@fg-dim, 0.55);
+  background-image: linear-gradient(to bottom left, transparent 45%, @fg-dim 46%, @fg-dim 53%, transparent 54%);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 17px 17px;
 }
 
 /* Tooltip coherente */
