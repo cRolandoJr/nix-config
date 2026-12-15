@@ -11,10 +11,7 @@ local FM2 = app("foot yazi")
 local calendar = app("foot --app-id=foot_float ikhal")
 local fileManager = app("thunar")
 local browser = app("firefox")
-local menu = app(
-	"rofi -show combi -modes combi -combi-modes drun,window,calc "
-		.. "-theme ~/.config/rofi/launcher.rasi"
-)
+local menu = app("~/.config/rofi/launcher.sh")
 local clipboard = "~/.config/hypr/scripts/cliphist_fuzzel.sh"
 local wifi = "~/.config/rofi/wifi/wifi_manager.sh"
 

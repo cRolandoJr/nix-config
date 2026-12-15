@@ -1,19 +1,19 @@
-/* Historial de portapapeles · Deep Ocean */
+/* Historial de portapapeles · Grafito */
+@import "../graphite.rasi"
+
 * {
   background-color: transparent;
-  text-color: #cdd6f4;
+  text-color: @graphite-text;
   font: "JetBrainsMono Nerd Font 11";
 }
 
 window {
-  location: southeast;
+  location: center;
   anchor: center;
-  width: 840px;
-  height: 400px;
-  x-offset: -10px;
-  y-offset: -10px;
+  width: 980px;
+  height: 480px;
   border-radius: 12px;
-  background-color: #0a0e17ee;
+  background-color: @graphite-bg;
 }
 
 mainbox {
@@ -30,7 +30,7 @@ history-preview {
 
 icon-current-entry {
   expand: false;
-  size: 500px;
+  size: 560px;
   horizontal-align: 0.5;
   vertical-align: 0.5;
 }
@@ -38,15 +38,17 @@ icon-current-entry {
 inputbar {
   padding: 7px 9px;
   spacing: 9px;
+  background-color: @graphite-surface;
+  border-radius: 6px;
   children: [ "prompt", "entry", "textbox-hint" ];
 }
 
-textbox-hint { expand: false; str: "Alt+V · leer texto"; text-color: #8898b0; }
-prompt { text-color: #74a7ff; }
-entry { placeholder: "Buscar…"; placeholder-color: #8898b0; }
+textbox-hint { expand: false; str: "Alt+V · leer texto"; text-color: @graphite-muted; }
+prompt { text-color: @graphite-accent; }
+entry { placeholder: "Buscar…"; placeholder-color: @graphite-muted; }
 
 listview {
-  lines: 8;
+  lines: 10;
   fixed-height: true;
   spacing: 2px;
   scrollbar: true;
@@ -60,7 +62,7 @@ element {
 }
 
 element normal.normal, element alternate.normal { background-color: transparent; }
-element selected.normal { background-color: #1c3353; }
+element selected.normal { background-color: @graphite-selection; }
 element-text { vertical-align: 0.5; }
 element-icon { size: 32px; }
-scrollbar { width: 3px; handle-color: #344761; }
+scrollbar { width: 3px; handle-color: @graphite-edge; }

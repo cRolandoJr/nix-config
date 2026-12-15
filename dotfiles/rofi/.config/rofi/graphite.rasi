@@ -1,0 +1,16 @@
+* {
+    graphite-bg:        #0a0e17f2;
+    graphite-surface:   #1a2230;
+    graphite-selection: #25364c;
+    graphite-edge:      #344457;
+    graphite-text:      #e1e8f3;
+    graphite-muted:     #a4b6ce;
+    graphite-accent:    #93b6dc;
+    graphite-danger:    #f28b93;
+    graphite-ink:       #0a0e17;
+}
+
+window {
+    border: 1px;
+    border-color: @graphite-edge;
+}
