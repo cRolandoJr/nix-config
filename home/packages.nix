@@ -53,7 +53,6 @@ in
       })
 
       # Multimedia
-      vlc
       mpv
       spotify
       sox

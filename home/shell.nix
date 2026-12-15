@@ -8,6 +8,7 @@
 {
   programs.git = {
     enable = true;
+    package = null; # Git comes from the NixOS system profile.
     settings = {
       user.name = "Rolando Cobis";
       user.email = "cobiscalleja@gmail.com";
@@ -32,6 +33,7 @@
 
   programs.zsh = {
     enable = true;
+    package = null; # Use the same binary as the NixOS login shell.
     autosuggestion.enable = true;
     syntaxHighlighting.enable = true;
     enableCompletion = true;

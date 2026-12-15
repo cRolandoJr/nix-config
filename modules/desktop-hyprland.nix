@@ -99,10 +99,7 @@ in
 
   environment.systemPackages = with pkgs; [
     hyprpolkitagent
-    qalculate-gtk
-    gparted
     baobab
-    zathura
     kdePackages.kdeconnect-kde
 
     sddmAstronaut # también en sddm.extraPackages (ver let)

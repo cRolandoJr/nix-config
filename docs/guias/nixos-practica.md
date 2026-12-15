@@ -196,17 +196,14 @@ programs.hyprland = {
 
 ```nix
 environment.systemPackages = with pkgs; [
-  polkit_gnome
-  qalculate-gtk
-  gparted
+  hyprpolkitagent
   baobab
-  zathura
   kdePackages.kdeconnect-kde
   sddmAstronaut
 ];
 ```
 
-**Tip:** `polkit_gnome` está acá (no en home) porque su agent tiene que arrancar como servicio para todo el sistema y necesita estar visible globalmente.
+**Tip:** `hyprpolkitagent` se instala desde el módulo de sistema, donde también se habilita su servicio de usuario.
 
 ---
 
