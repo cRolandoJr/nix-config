@@ -4,15 +4,8 @@
 // ╚════════════════════════════════════════════════════════════════╝
 {
   "layer": "top",
-  "height": 28,
-  "margin-top": 2,
-  "margin-bottom": 0,
-  // margin-left/right: 7 → matchea hyprland gaps_out:7 de las ventanas.
-  // Los chips pegados al borde del bar quedan alineados con el borde de
-  // las ventanas tiled.
-  // OJO: no fijar "width" (waybar lo autocalcula como screen - margins).
-  "margin-left": 7,
-  "margin-right": 7,
+  "width": 1160,
+  "height": 27,
   "reload_on_change": true,
   "reload_style_on_change": true,
 
@@ -24,9 +17,9 @@
     "systemd-failed-units",
     "privacy",
     "custom/dnd",
-    "pulseaudio",
     "idle_inhibitor",
     "custom/k3s",
+    "pulseaudio",
     "temperature",
     "battery",
     "clock",
@@ -115,8 +108,7 @@
   // Sin persistent-workspaces: muestra solo los ocupados + el activo (dinámico).
   "hyprland/workspaces": {
     "on-click": "activate",
-    // {id} = número del ws. El CSS oculta el label en los inactivos (quedan
-    // dots) y solo lo revela en el activo.
+    // El CSS oculta la etiqueta y distingue el workspace activo por color.
     "format": "{id}",
   },
 
@@ -160,7 +152,7 @@
     "locale": "es_AR.UTF-8",
     "interval": 60,
     "timezone": "America/Argentina/Buenos_Aires",
-    "format": "<span size='12pt'>󰥔</span> {:%H:%M}",
+    "format": "{:%H:%M}",
     "on-click": "~/.config/hypr/scripts/hub-toggle.sh",
   },
 
@@ -180,10 +172,7 @@
     "tooltip-format-deactivated": "Idle normal",
   },
 
-  // Workspaces y teclado comparten isla; NixOS y mpris tienen la suya. mpris
-  // queda afuera a proposito: es el unico que aparece y desaparece, y dentro
-  // haria respirar la capsula entera cada vez que arranca o para la musica.
-  // Sin "drawer": es un contenedor, no un plegable.
+  // Workspaces e indicadores del teclado comparten un grupo horizontal.
   "group/sistema": {
     "orientation": "horizontal",
     "modules": [

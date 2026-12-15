@@ -4,8 +4,8 @@
 
 @define-color fg #cdd6f4;
 @define-color fg-dim rgba(122, 139, 168, 0.85);
-@define-color island-bg rgba(15, 22, 35, 0.90);
-@define-color bar-bg rgba(10, 14, 23, 0.00);
+@define-color bar-top rgba(36, 46, 61, 0.70);
+@define-color bar-bottom rgba(10, 15, 25, 0.70);
 @define-color border rgba(26, 39, 68, 0.90);
 
 /* Un solo acento: lo activo y lo enfocado. */
@@ -31,28 +31,20 @@
 }
 
 window#waybar {
-  background: @bar-bg;
+  background: linear-gradient(to bottom, @bar-top, @bar-bottom);
+  border: 1px solid rgba(205, 214, 244, 0.20);
+  border-top-color: rgba(205, 214, 244, 0.34);
+  border-bottom-color: rgba(8, 12, 20, 0.70);
+  border-radius: 18px;
   color: @fg;
 }
 
-/* ========= LEFT: ONE island container ========= */
-#sistema {
-  background: @island-bg;
-  margin: 2px 0;
-  /* pegado al borde izquierdo del bar */
-  padding: 0 8px;
-  /* sin vertical: sumaba 4px al alto del bar */
-  padding: 2px 8px;
-  /* iguala el padding vertical de #window y .modules-right */
-  min-height: 20px;
-  border-radius: 14px;
-  /* capsule completa (Variante A) */
-  border: 1px solid @border;
+.modules-left {
+  padding-left: 8px;
+}
 
-  /* Glow sutil: borde cyan superior-izquierdo, azul navy inferior-derecho */
-  box-shadow:
-    -1px -1px 0 0 @accent-dim,
-    1px 1px 0 0 rgba(37, 99, 235, 0.40);
+.modules-right {
+  padding-right: 8px;
 }
 
 /* Módulos internos: transparentes, sin margin, separadores sutiles. */
@@ -76,23 +68,21 @@ window#waybar {
   padding: 0;
 }
 
-/* Mismo motivo de especificidad. El tamaño de los dots NO lo fija este padding:
-   GTK estira los botones al alto del island, y lo que lo frena es el margin
-   vertical de `#workspaces button` (medido: 12x12 inactivo, 16 de alto activo). */
+/* El margen vertical de los botones controla el alto de los indicadores. */
 #sistema>widget>#workspaces {
   padding: 0 6px;
 }
 
-/* Logo NixOS — primer elemento del island */
+/* Logo NixOS */
 #custom-nixos {
   background: transparent;
   color: @accent;
-  margin: 0 10px 1px 0;
+  margin: 0 4px 1px 0;
   padding: 0 5px 0 2px;
   min-height: 20px;
   border: none;
   box-shadow: none;
-  font-size: 12px;
+  font-size: 16px;
   /* asimetrico: centra el glyph opticamente */
   transition: color 140ms ease;
 }
@@ -108,15 +98,14 @@ window#waybar {
 /* Dots de workspace */
 #workspaces button {
   all: unset;
-  margin: 5px 5px;
-  /* el vertical frena el estirado de GTK al alto del island */
+  margin: 6px 5px;
   min-width: 12px;
   min-height: 12px;
   border-radius: 999px;
   background: rgba(205, 214, 244, 0.15);
 }
 
-/* Label oculto por defecto → cada ws inactivo queda como dot */
+/* El indicador de cada workspace es el punto. */
 #workspaces button label {
   font-size: 0px;
 }
@@ -127,18 +116,6 @@ window#waybar {
 
 #workspaces button.active {
   background: @accent;
-  box-shadow: 0 0 10px @accent-glow;
-  min-height: 16px;
-  /* altura suficiente para que el número centre */
-  margin: 3px 5px;
-  padding: 0 8px;
-  /* sin min-width: el padding define el ancho y el dígito no se recorta */
-}
-
-/* Solo el activo muestra su número */
-#workspaces button.active label {
-  font-size: 11px;
-  color: #0a0e17;
 }
 
 #workspaces button.urgent {
@@ -146,48 +123,19 @@ window#waybar {
   box-shadow: 0 0 10px rgba(248, 113, 113, 0.50);
 }
 
-/* ========= CENTER: window title island ========= */
+/* Título de la ventana */
 #window {
-  background: @island-bg;
-  margin: 2px 0;
-  padding: 2px 16px;
-  min-height: 20px;
-  border-radius: 14px;
+  padding: 0 12px;
+  min-width: 120px;
   color: @fg;
-  border: 1px solid @border;
-
-  box-shadow:
-    -1px -1px 0 0 @accent-dim,
-    1px 1px 0 0 rgba(37, 99, 235, 0.40),
-    0px 0px 18px 0px rgba(0, 180, 216, 0.08);
 }
 
 /* Cuando no hay ventana activa */
 #window.empty {
-  background: transparent;
-  box-shadow: none;
-  border: none;
   padding: 0;
-  margin: 0;
 }
 
-/* ========= RIGHT: ONE island container ========= */
-.modules-right {
-  background: @island-bg;
-  margin: 2px 0;
-  /* pegado al borde derecho del bar */
-  padding: 2px 8px;
-  min-height: 20px;
-  border-radius: 14px;
-  /* capsule completa (Variante A) */
-  border: 1px solid @border;
-
-  box-shadow:
-    -1px -1px 0 0 @accent-dim,
-    1px 1px 0 0 rgba(37, 99, 235, 0.40);
-}
-
-/* Módulos internos: transparentes, sin margin, separadores sutiles. */
+/* El contorno exterior reúne todos los módulos en una sola isla. */
 .modules-right>widget>* {
   background: transparent;
   margin: 0;
@@ -196,8 +144,14 @@ window#waybar {
   box-shadow: none;
 }
 
-.modules-right>widget>*:not(:last-child) {
-  border-right: 1px solid rgba(205, 214, 244, 0.08);
+#mpris,
+.modules-right>widget>#clock,
+.modules-right>widget>#pulseaudio,
+.modules-right>widget>#battery {
+  margin: 1px 2px;
+  background: rgba(205, 214, 244, 0.07);
+  border: 1px solid rgba(205, 214, 244, 0.16);
+  border-radius: 12px;
 }
 
 
@@ -220,15 +174,10 @@ window#waybar {
   color: @fg-dim;
 }
 
-/* MPRIS: island propio al lado de workspaces (canción actual) */
+/* Canción actual */
 #mpris {
-  background: @island-bg;
   color: @fg;
-  margin: 2px 0 2px 6px;
   padding: 0 12px;
-  min-height: 20px;
-  border-radius: 14px;
-  border: 1px solid @border;
 }
 
 #mpris.playing {
@@ -261,13 +210,8 @@ window#waybar {
 
 /* Submap activo (resize / move) */
 #submap {
-  background: @island-bg;
   color: @warn;
-  margin: 2px 0 1px 8px;
-  padding: 0px 8px;
-  min-height: 20px;
-  border-radius: 14px;
-  border: 1px solid @warn;
+  padding: 0 8px;
 }
 
 /* Systray (blueman, telegram, kdeconnect…) */
@@ -297,8 +241,7 @@ window#waybar {
 
 /* Num lock: solo se ve encendido. El ancho lo pone el label .locked y no el
  * módulo, porque apagado el label no lleva esa clase; así no queda aire
- * (medido contra no tener el módulo: 0 px). El separador se fue al entrar al
- * island: quedaba pegado al borde de la capsula y se leia como doble linea. */
+ * (medido contra no tener el módulo: 0 px). */
 #keyboard-state {
   padding: 0;
   border-right: none;
@@ -340,7 +283,7 @@ window#waybar {
 
 /* Tooltip coherente */
 tooltip {
-  background: @island-bg;
+  background: rgba(15, 22, 35, 0.90);
   color: @fg;
   border-radius: 10px;
   border: 1px solid @border;

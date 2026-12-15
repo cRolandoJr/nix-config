@@ -59,7 +59,7 @@ for SNAP_PATH in /.snapshots/home/@home.*; do
   fi
 done
 
-TEXT="<span color='$ICON_COLOR' size='20pt'>$ICON</span>"
+TEXT="<span color='$ICON_COLOR'>$ICON</span>"
 TOOLTIP="NixOS $VER\nGen $GEN | Kernel $KERNEL\nFlake: $FLAKE_LABEL\nRebuild: $LAST\nSnapshot local: $SNAP_LAST\nbtrbk: $SNAP_RUN"
 
 printf '{"text":"%s","tooltip":"%s","class":"%s"}\n' "$TEXT" "$TOOLTIP" "$CLASS"
