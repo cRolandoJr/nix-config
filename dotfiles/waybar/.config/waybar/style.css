@@ -2,24 +2,19 @@
  * Reload: pkill -SIGUSR2 waybar
  * Los colores son los @define-color de abajo. */
 
-@define-color fg #cdd6f4;
-@define-color fg-dim rgba(122, 139, 168, 0.85);
+@define-color fg #e1e8f3;
+@define-color fg-dim #a4b6ce;
 @define-color bar-top rgba(36, 46, 61, 0.70);
 @define-color bar-bottom rgba(10, 15, 25, 0.70);
-@define-color border rgba(26, 39, 68, 0.90);
+@define-color border #283445;
 
 /* Un solo acento: lo activo y lo enfocado. */
-@define-color accent rgba(59, 130, 246, 0.90);
-@define-color accent-glow rgba(59, 130, 246, 0.40);
-@define-color accent-dim rgba(59, 130, 246, 0.18);
+@define-color accent #93b6dc;
+@define-color accent-glow alpha(@accent, 0.40);
+@define-color accent-dim alpha(@accent, 0.18);
 
-/* Excepcion deliberada al acento unico: el layout se lee de un vistazo. */
-@define-color lang-us rgba(0, 180, 216, 0.90);
-@define-color lang-es rgba(94, 234, 212, 0.85);
-
-@define-color crit rgba(248, 113, 113, 0.90);
-@define-color warn rgba(251, 146, 60, 0.90);
-@define-color ok rgba(45, 156, 111, 0.95);
+@define-color crit #f28b93;
+@define-color warn #dba7b1;
 
 * {
   border: none;
@@ -88,7 +83,15 @@ window#waybar {
 }
 
 #custom-nixos:hover {
-  color: #ffffff;
+  color: shade(@accent, 1.12);
+}
+
+#custom-nixos.dirty {
+  color: @crit;
+}
+
+#custom-nixos.dirty:hover {
+  color: shade(@crit, 1.12);
 }
 
 #workspaces {
@@ -120,7 +123,7 @@ window#waybar {
 
 #workspaces button.urgent {
   background: @crit;
-  box-shadow: 0 0 10px rgba(248, 113, 113, 0.50);
+  box-shadow: 0 0 10px alpha(@crit, 0.50);
 }
 
 /* Título de la ventana */
@@ -169,6 +172,18 @@ window#waybar {
   padding: 0 8px;
 }
 
+#battery.warning:not(.charging) {
+  color: @warn;
+}
+
+#battery.critical:not(.charging) {
+  color: @crit;
+}
+
+#network.disconnected {
+  color: @fg-dim;
+}
+
 /* Estados */
 #pulseaudio.muted {
   color: @fg-dim;
@@ -196,7 +211,7 @@ window#waybar {
 
 @keyframes blink {
   to {
-    color: rgba(248, 113, 113, 0.40);
+    color: alpha(@crit, 0.40);
   }
 }
 
@@ -248,7 +263,7 @@ window#waybar {
 }
 
 #keyboard-state label.locked {
-  color: @warn;
+  color: @fg-dim;
   padding: 0 8px;
 }
 

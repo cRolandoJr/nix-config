@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # waybar-nixos-status.sh — JSON output para custom/nixos.
-# Muestra:  <gen> 󰎃    (símbolo NixOS coloreado: rojo dirty / verde clean)
+# Muestra el copo de NixOS; Waybar le asigna color según la clase clean o dirty.
 # Tooltip:  versión, kernel, status del flake, fecha rebuild.
 
 set -euo pipefail
@@ -32,10 +32,8 @@ if [ -d "$FLAKE_DIR/.git" ]; then
 fi
 
 if [ "$DIRTY_COUNT" -eq 0 ]; then
-  ICON_COLOR="#3b82f6"   # azul NixOS oficial
   CLASS="clean"
 else
-  ICON_COLOR="#f87171"   # rojo Deep Ocean
   CLASS="dirty"
 fi
 
@@ -59,7 +57,7 @@ for SNAP_PATH in /.snapshots/home/@home.*; do
   fi
 done
 
-TEXT="<span color='$ICON_COLOR'>$ICON</span>"
+TEXT="$ICON"
 TOOLTIP="NixOS $VER\nGen $GEN | Kernel $KERNEL\nFlake: $FLAKE_LABEL\nRebuild: $LAST\nSnapshot local: $SNAP_LAST\nbtrbk: $SNAP_RUN"
 
 printf '{"text":"%s","tooltip":"%s","class":"%s"}\n' "$TEXT" "$TOOLTIP" "$CLASS"

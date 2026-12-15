@@ -4,38 +4,38 @@
 // Los ÚNICOS hex del archivo. Cambiar la paleta = cambiar solo esto.
 // El orden importa: SCSS exige declarar antes de usar, y todo lo de abajo
 // deriva de acá.
-$cyan:      #00b4d8;   // acento principal
-$blue:      #3b82f6;   // acento secundario (azul NixOS)
-$navy:      #1a2744;   // azul profundo de los bordes
+$steel:      #93b6dc;   // acento principal
+$blue:      #718dab;   // acento secundario
+$navy:      #283445;   // azul profundo de los bordes
 $ink:       #0a0e17;   // el fondo más oscuro
-$fg:        #cdd6f4;
-$fg-dim:    #7a8ba8;
-$ok:        #34d399;
-$warn:      #fb923c;
-$crit:      #f87171;
+$fg:        #e1e8f3;
+$fg-dim:    #a4b6ce;
+$ok:        #93b6dc;
+$warn:      #dba7b1;
+$crit:      #f28b93;
 $white:     #ffffff;   // hover de máximo contraste
 
 // ═══ 2. SUPERFICIES ══════════════════════════════════════════════════════════
 // Escala de elevación: cada nivel es un paso más claro que el anterior.
-// `mix($cyan, $ink, N%)` tiñe el negro con una pizca de cyan, así que la
+// `mix($steel, $ink, N%)` tiñe el negro con una pizca de azul acero, así que la
 // superficie sube de nivel SIN depender de transparencia — que es lo que hacía
 // que los botones se vieran grises.
 $bg:        $ink;
-$glass:     rgba(12, 18, 30, 0.94);   // el vidrio de las cards (sobre wallpaper)
-$glass-hi:  rgba(14, 22, 38, 0.96);   // vidrio del header, un pelo más opaco
-$surface:   #0f1623;                  // color propio, no derivado: se deja tal cual
-$surface-1: mix($cyan, $ink, 10%);    // controles en reposo  ← botones y filas
-$surface-2: mix($cyan, $ink, 16%);    // controles en hover
+$glass:     rgba(19, 25, 34, 0.94);   // el vidrio de las cards (sobre wallpaper)
+$glass-hi:  rgba(26, 34, 48, 0.96);   // vidrio del header, un pelo más opaco
+$surface:   #131922;                  // color propio, no derivado: se deja tal cual
+$surface-1: mix($steel, $ink, 16%);    // controles en reposo  ← botones y filas
+$surface-2: mix($steel, $ink, 24%);    // controles en hover
 
 // ═══ 3. DERIVADOS ════════════════════════════════════════════════════════════
 // Todo con rgba($token, N): un solo lugar define el color, la opacidad se
 // ajusta acá sin volver a escribir el hex en decimal.
 $border:    rgba($navy, 0.85);
-$border-hi: rgba($cyan, 0.35);
+$border-hi: rgba($steel, 0.35);
 
-$cyan-soft: rgba($cyan, 0.14);
-$cyan-dim:  rgba($cyan, 0.15);
-$cyan-glow: rgba($cyan, 0.30);
+$steel-soft: rgba($steel, 0.14);
+$steel-dim:  rgba($steel, 0.15);
+$steel-glow: rgba($steel, 0.30);
 
 $blue-dim:  rgba($blue, 0.20);
 $ok-dim:    rgba($ok,   0.20);
@@ -86,7 +86,7 @@ window {
   padding: 12px 14px;
 
   .header-avatar {
-    color: $cyan;
+    color: $steel;
     font-size: 22px;
     min-width: 28px;
   }
@@ -103,7 +103,7 @@ window {
     margin-right: 4px;
   }
   .notif-badge {
-    background-color: $cyan;
+    background-color: $steel;
     color: $bg;
     border-radius: 100px;
     font-size: 10px;
@@ -114,10 +114,10 @@ window {
   }
   .header-close {
   background-image: none;   // GTK pinta el gradiente del tema encima del background-color
-    background-color: $cyan-dim;
+    background-color: $steel-dim;
     border: 1px solid $border-hi;
     border-radius: 100px;
-    color: $cyan;
+    color: $steel;
     font-size: 12px;
     padding: 2px 10px;
     min-width: 28px;
@@ -125,7 +125,7 @@ window {
   }
   .header-close:hover {
   background-image: none;   // GTK pinta el gradiente del tema encima del background-color
-    background-color: $cyan-glow;
+    background-color: $steel-glow;
     color: $white;
   }
 }
@@ -137,7 +137,7 @@ window {
 }
 
 .card-title {
-  color: $cyan;
+  color: $steel;
   font-size: 11px;
   font-weight: bold;
   margin-bottom: 2px;
@@ -147,7 +147,7 @@ window {
   padding: 8px 0;
   margin-bottom: 4px;
 
-  .weather-icon { color: $cyan; font-size: 22px; }
+  .weather-icon { color: $steel; font-size: 22px; }
   .weather-temp { color: $fg; font-size: 18px; font-weight: bold; }
   .weather-desc { color: $fg; font-size: 15px; }
   .weather-city { color: $fg-dim; font-size: 13px; }
@@ -159,7 +159,7 @@ window {
   font-size: 15px;
 }
 .hub-calendar:selected {
-  background-color: $cyan;
+  background-color: $steel;
   color: $bg;
   border-radius: 8px;
   font-weight: bold;
@@ -168,7 +168,7 @@ window {
   color: rgba($fg, 0.18);
 }
 .hub-calendar.day-name {
-  color: $cyan;
+  color: $steel;
   font-weight: bold;
 }
 .hub-calendar.header {
@@ -176,10 +176,10 @@ window {
   font-weight: bold;
 }
 .hub-calendar.button {
-  color: $cyan;
+  color: $steel;
 }
 .hub-calendar.highlight {
-  background-color: $cyan-dim;
+  background-color: $steel-dim;
   border-radius: 6px;
 }
 
@@ -190,12 +190,12 @@ window {
 
 // El anillo de progreso que rodea la portada. Reemplaza a la barra recta.
 .media-ring {
-  color: $cyan;                          // el trazo cumplido
-  background-color: rgba($cyan, 0.18);   // el pendiente: navy al 55% no se veía
+  color: $steel;                          // el trazo cumplido
+  background-color: rgba($steel, 0.18);   // el pendiente: navy al 55% no se veía
 }
 
 .media-art-box {
-  background-color: $cyan-soft;
+  background-color: $steel-soft;
   border-radius: $rad-sm;
   min-width: 104px;
   min-height: 104px;
@@ -218,7 +218,7 @@ window {
   margin-top: 0;
 }
 .media-lyric-now {
-  color: $cyan;
+  color: $steel;
   font-size: 13px;
   font-style: italic;
 }
@@ -284,14 +284,14 @@ window {
   font-size: 16px;
 }
 .media-btn:hover label {
-  color: $cyan;
+  color: $steel;
 }
 
 // shuffle/repeat activos. Va DESPUÉS de `.media-btn label` a propósito: las dos
 // reglas tienen la misma especificidad (clase + elemento), así que gana la última
 // del archivo. Puesta antes, el gris de .media-btn label la pisaba.
 .media-btn-on label {
-  color: $cyan;
+  color: $steel;
 }
 
 // Volumen DEL PLAYER, más chico que los sliders del hub para que se lea como
@@ -314,7 +314,7 @@ window {
     min-height: 4px;
   }
   highlight {
-    background-color: $cyan;
+    background-color: $steel;
     background-image: none;
     border-radius: 100px;
     min-height: 4px;
@@ -336,7 +336,7 @@ window {
 }
 
 .media-btn-play label {
-  color: $cyan;
+  color: $steel;
   font-size: 20px;
 }
 .media-btn-play:hover label {
@@ -357,21 +357,21 @@ window {
   background-color: $surface-2;
 }
 .net-chip {
-  background-color: rgba($cyan, 0.22);
+  background-color: rgba($steel, 0.22);
   border-radius: 100px;
   min-width: 32px;
   min-height: 32px;
   padding: 6px;
 }
 .net-row.net-active .net-chip {
-  background-color: $cyan-glow;
+  background-color: $steel-glow;
 }
 .net-icon {
-  color: rgba($cyan, 0.85);
+  color: rgba($steel, 0.85);
   font-size: 14px;
 }
 .net-row.net-active .net-icon {
-  color: $cyan;
+  color: $steel;
 }
 .net-label {
   color: $fg;
@@ -390,7 +390,7 @@ window {
   font-size: 18px;
 }
 .net-row:hover .net-chevron {
-  color: $cyan;
+  color: $steel;
 }
 
 // ── Power card ────────────────────────────────────────────────────────────────
@@ -412,7 +412,7 @@ window {
   border-color: $border-hi;
 }
 .power-icon {
-  color: $cyan;
+  color: $steel;
   font-size: 18px;
 }
 .power-label {
@@ -450,7 +450,7 @@ window {
 }
 
 .slider-icon-modern {
-  color: $cyan;
+  color: $steel;
   font-size: 16px;
   min-width: 22px;
 }
@@ -462,7 +462,7 @@ window {
 }
 
 .slider-pct-modern {
-  color: $cyan;
+  color: $steel;
   font-size: 11px;
   font-weight: bold;
   min-width: 34px;
@@ -480,14 +480,14 @@ window {
 }
 // Brightness: cyan → blue
 .slider-brightness trough highlight {
-  background-color: $cyan;
+  background-color: $steel;
 }
 // Volume: blue → cyan (más fresco)
 .slider-volume trough highlight {
   background-color: $blue;
 }
 .hub-slider trough slider {
-  background-color: $cyan;
+  background-color: $steel;
   border-radius: 100px;
   min-width: 20px;
   min-height: 15px;
@@ -495,7 +495,7 @@ window {
   box-shadow: 0 1px 4px $shadow;
 }
 .hub-slider:hover trough slider {
-  background-color: $cyan;
+  background-color: $steel;
 }
 .slider-volume trough slider {
   background-color: $blue;
@@ -516,7 +516,7 @@ window {
 }
 .qtoggle.qtoggle-on {
   background-image: none;   // GTK pinta el gradiente del tema encima del background-color
-  background-color: $cyan-dim;
+  background-color: $steel-dim;
   border-color: $border-hi;
 }
 .qtoggle-icon {
@@ -530,7 +530,7 @@ window {
 }
 .qtoggle.qtoggle-on .qtoggle-icon,
 .qtoggle.qtoggle-on .qtoggle-label {
-  color: $cyan;
+  color: $steel;
 }
 
 // ── Tooltip ───────────────────────────────────────────────────────────────────
@@ -592,9 +592,9 @@ tooltip decoration {
 .eq-bar trough progress {
   background-color: transparent;
   // Desvanecido hacia arriba. Para volver al anterior (más tenue arriba):
-  //   rgba($cyan, 0.55) 0%, rgba($blue, 0.28) 45%, rgba($blue, 0.00) 100%
+  //   rgba($steel, 0.55) 0%, rgba($blue, 0.28) 45%, rgba($blue, 0.00) 100%
   background-image: linear-gradient(to top,
-                      rgba($cyan, 0.55) 0%,
+                      rgba($steel, 0.55) 0%,
                       rgba($blue, 0.40) 45%,
                       rgba($blue, 0.12) 100%);
   border: none;
@@ -604,8 +604,8 @@ tooltip decoration {
 
 // Resumen y acceso al monitor.
 .compact-stat { min-width: 70px; padding: 2px; }
-.compact-icon { color: $cyan; font-size: 27px; }
+.compact-icon { color: $steel; font-size: 27px; }
 .compact-value { color: $fg; font-size: 21px; font-weight: bold; }
 .compact-label { color: $fg-dim; font-size: 12px; }
-.monitor-button { background-image: none; background-color: $surface-1; border: 1px solid $border-hi; border-radius: $rad-sm; padding: 5px; color: $cyan; font-weight: bold; }
+.monitor-button { background-image: none; background-color: $surface-1; border: 1px solid $border-hi; border-radius: $rad-sm; padding: 5px; color: $steel; font-weight: bold; }
 .monitor-button:hover { background-color: $surface-2; color: $white; }
