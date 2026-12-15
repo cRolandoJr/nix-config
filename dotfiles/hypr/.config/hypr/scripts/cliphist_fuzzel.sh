@@ -1,136 +1,68 @@
-#!/usr/bin/env bash
-set -euo pipefail
+#!/bin/sh
+set -eu
 
-# --- CONFIG (ajusta rutas) ---
-CACHE_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/cliphist-rofi"
-mkdir -p "$CACHE_DIR"
-
-ROFI_THEME="${ROFI_THEME:-$HOME/.config/rofi/cliphist/style.rasi}"
-ROFI_PROMPT="${ROFI_PROMPT:-Clipboard}"
-
-THUMB_PX="${THUMB_PX:-520}"
-THUMB_GEOM="${THUMB_GEOM:-${THUMB_PX}x${THUMB_PX}}"
-
-MAX_ITEMS="${MAX_ITEMS:-250}"
-ONLY_IMAGES="${ONLY_IMAGES:-0}"   # 1 => solo imágenes
-
-# --- helpers ---
-have() { command -v "$1" >/dev/null 2>&1; }
-die() { echo "Error: $*" >&2; exit 1; }
-
-have_magick() { have magick; }
-have_convert() { have convert; }
-
-make_thumb() {
-  local in="$1"
-  local out="$2"
-
-  if have_magick; then
-    magick "$in" -auto-orient \
-      -resize "${THUMB_GEOM}^" \
-      -gravity center -extent "$THUMB_GEOM" \
-      -strip \
-      -unsharp 0x0.75+0.75+0.008 \
-      "png:$out"
-  elif have_convert; then
-    convert "$in" -auto-orient \
-      -resize "${THUMB_GEOM}^" \
-      -gravity center -extent "$THUMB_GEOM" \
-      -strip \
-      -unsharp 0x0.75+0.75+0.008 \
-      "png:$out"
-  else
-    return 1
-  fi
-}
-
-# Detecta entradas imagen de cliphist (tu formato actual)
-is_image_line() {
-  local line="$1"
-  [[ "$line" == *"[[ binary data"* ]] && return 0
-  [[ "$line" == *"image/"* ]] && return 0
-  return 1
-}
-
-# Build rofi entries (MISMO ORDEN que cliphist list)
-# Para imágenes: label limpio + icon + :::id
-# Para texto: id + texto
-build_menu() {
-  local count=0
-
-  cliphist list | while IFS= read -r line; do
-    ((count++)) || true
-    ((count > MAX_ITEMS)) && break
-
-    # cliphist list separa id y contenido con TAB (no espacio). Cortar en espacio rompía el id
-    # cuando el contenido no tenía espacio temprano (y el tr -cd 0-9 de abajo pegaba los dígitos
-    # del contenido al id → decode "not found" → no copiaba). Cortamos por TAB.
-    id="${line%%$'\t'*}"
-    rest="${line#*$'\t'}"
-
-    if is_image_line "$line"; then
-      thumb="${CACHE_DIR}/${id}.png"
-
-      if [[ ! -s "$thumb" ]]; then
-        tmp_in="${CACHE_DIR}/${id}.bin"
-        rm -f "$tmp_in" || true
-
-        if cliphist decode "$id" > "$tmp_in" 2>/dev/null; then
-          if ! make_thumb "$tmp_in" "$thumb" 2>/dev/null; then
-            rm -f "$thumb" || true
-          fi
-          rm -f "$tmp_in" || true
-        fi
-      fi
-
-      # Label limpio: no mostramos nada del contenido.
-      # Guardamos el id con separador para poder copiar luego.
-      label="  :::$id"
-
-      if [[ -s "$thumb" ]]; then
-        printf '%s\0icon\x1f%s\n' "$label" "$thumb"
-      else
-        printf '%s\n' "$label"
-      fi
-    else
-      [[ "$ONLY_IMAGES" == "1" ]] && continue
-
-      short="$rest"
-      short="${short//$'\t'/ }"
-      short="${short//$'\n'/ }"
-      if ((${#short} > 160)); then short="${short:0:160}…"; fi
-
-      # Texto: mantenemos visible el id al inicio
-      printf '%s %s\n' "$id" "$short"
-    fi
-  done
-}
-
-# deps
-have cliphist || die "Missing dependency: cliphist"
-have wl-copy  || die "Missing dependency: wl-copy"
-have rofi     || die "Missing dependency: rofi"
-
-sel="$(
-  build_menu | rofi -dmenu -i -show-icons -p "$ROFI_PROMPT" -theme "$ROFI_THEME"
-)" || true
-# Ojo: build_menu corta en MAX_ITEMS con un break → cliphist list recibe SIGPIPE y, con
-# 'set -o pipefail', la pipeline da != 0. Un '|| exit 0' salía ANTES del wl-copy (recall roto
-# con >250 entradas). '|| true' absorbe ese SIGPIPE; salimos solo si NO hubo selección real.
-[[ -n "$sel" ]] || exit 0
-
-# Extraer id:
-# - Imágenes: "  :::123" => 123
-# - Texto: "123 algo..." => 123
-id=""
-if [[ "$sel" == *":::"* ]]; then
-  id="${sel##*:::}"
-else
-  id="${sel%% *}"
+# Rofi solicita las imágenes al dibujar sus filas. GdkPixbuf las escala al
+# tamaño del tema. La caché privada desaparece al cerrar este menú.
+if [ "${1:-}" = "--thumbnail" ]; then
+    XDG_CACHE_HOME="$CLIPHIST_SOURCE_CACHE" cliphist decode "$2" > "$3"
+    exit
 fi
 
-# sanitize
-id="$(printf '%s' "$id" | tr -cd '0-9')"
-[[ -n "$id" ]] || exit 0
+work=$(mktemp -d "${XDG_RUNTIME_DIR:-/tmp}/cliphist-rofi.XXXXXXXX")
+trap 'rm -rf -- "$work"' EXIT
+trap 'exit 1' HUP INT TERM
+export CLIPHIST_SOURCE_CACHE="${XDG_CACHE_HOME:-$HOME/.cache}"
 
-cliphist decode "$id" | wl-copy
+cliphist list > "$work/history"
+gawk -v ids="$work/ids" -v limit="${MAX_ITEMS:-250}" -v images="${ONLY_IMAGES:-0}" '
+    NR > limit { exit }
+    {
+        tab = index($0, "\t")
+        id = substr($0, 1, tab - 1)
+        label = substr($0, tab + 1)
+        if (id !~ /^[0-9]+$/) next
+        if (match(label, /^\[\[ binary data [^]]* ([[:alnum:]]+) ([0-9]+)x([0-9]+) \]\]$/, img)) {
+            printf "Imagen %s · %s × %s%cicon%c%s\n", toupper(img[1]), img[2], img[3], 0, 31, "thumbnail://" id
+        } else {
+            if (images == 1) next
+            print label
+        }
+        print id > ids
+    }
+' "$work/history" > "$work/rows"
+
+theme=${ROFI_THEME:-"$HOME/.config/rofi/cliphist/style.rasi"}
+row=0
+filter=
+while :; do
+    status=0
+    selection=$(XDG_CACHE_HOME="$work" rofi -dmenu -i -show-icons -no-custom \
+        -format 'i f' -selected-row "$row" -filter "$filter" \
+        -p "${ROFI_PROMPT:-Portapapeles}" -theme "$theme" -kb-custom-1 Alt+v \
+        -preview-cmd "\"$0\" --thumbnail {input} {output}" < "$work/rows") || status=$?
+    case $status in
+        0|10) ;;
+        *) exit 0 ;;
+    esac
+    # El índice sigue siendo el de la lista original, incluso tras filtrar.
+    row=${selection%% *}
+    filter=${selection#* }
+    case $row in ''|*[!0-9]*) exit 0 ;; esac
+    id=$(sed -n "$((row + 1))p" "$work/ids")
+    cliphist decode "$id" > "$work/selected"
+    [ "$status" -eq 10 ] || break
+
+    # Las imágenes ya se ven en el panel lateral. Leer solo entradas de texto.
+    if ! grep -Iq . "$work/selected"; then continue; fi
+    expand -t 4 "$work/selected" | fold -s -w 78 > "$work/reader"
+    if rofi -dmenu -i -no-custom -p "Texto completo" -theme "$theme" \
+        -theme-str 'history-preview { children: [ listview ]; }
+                    element { children: [ element-text ]; }
+                    listview { lines: 14; }
+                    entry { placeholder: "Buscar en el texto…"; }
+                    textbox-hint { str: "Enter · copiar todo     Esc · volver"; }' \
+        < "$work/reader" > /dev/null; then
+        break
+    fi
+done
+wl-copy < "$work/selected"
