@@ -18,7 +18,7 @@ $git_status\
 right_format = ""
 
 [palettes.hyprnix]
-surface = "#1a2230"
+surface = "#33455e"
 text = "#e1e8f3"
 steel = "#93b6dc"
 muted = "#a4b6ce"
@@ -47,7 +47,7 @@ style = "bg:surface fg:muted"
 format = "([ $all_status$ahead_behind]($style))"
 
 [character]
-success_symbol = "[󰁔](bold white)"
+success_symbol = "[󰁔](bold steel)"
 error_symbol = "[󰁔](bold err)"
 
 [sudo]
