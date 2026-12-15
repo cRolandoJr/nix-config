@@ -6,19 +6,16 @@
 }:
 
 let
-  # Wallpaper SDDM generado: gradient azul + snowflake NixOS centrado (opacity 25%).
+  # Copo de grafito por encima del formulario centrado.
   sddmWallpaper =
     pkgs.runCommand "sddm-wallpaper-nixos.png"
       {
         nativeBuildInputs = [ pkgs.imagemagick ];
       }
       ''
-        logo="${pkgs.nixos-icons}/share/icons/hicolor/1024x1024/apps/nix-snowflake.png"
-
-        magick -size 1920x1080 gradient:'#0a0e27-#1a1f4e' base.png
-        magick "$logo" -resize x600 -alpha set \
-          -channel A -evaluate multiply 0.25 +channel logo.png
-        magick base.png logo.png -gravity center -composite $out
+        magick -size 1920x1080 gradient:'#11151c-#090b10' \
+          \( "${../dotfiles/fastfetch/.config/fastfetch/logos/nixos-graphite.png}" -resize 224x224 \) \
+          -gravity north -geometry +0+124 -composite "$out"
       '';
 
   # Definido una vez, referenciado en extraPackages Y systemPackages.
@@ -28,7 +25,7 @@ let
     themeConfig = {
       Background = "${sddmWallpaper}";
       HeaderText = ""; # el wallpaper ya incluye el logo; texto aquí lo duplicaría
-      AccentColor = "#5277C3";
+      AccentColor = "#93A8C4";
       DimBackground = "0.0";
       FullBlur = "";
       PartialBlur = "false";
