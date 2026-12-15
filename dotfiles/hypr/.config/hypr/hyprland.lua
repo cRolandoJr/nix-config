@@ -2,7 +2,6 @@
 -- Validar: Hyprland --config ~/.config/hypr/hyprland.lua --verify-config
 hl.plugin.load(os.getenv("HOME") .. "/.local/lib/hyprland/libhymission.so")
 hl.plugin.load(os.getenv("HOME") .. "/.local/lib/hyprland/libhyprcapture.so")
-hl.plugin.load(os.getenv("HOME") .. "/.local/lib/hyprland/libhyprfocus.so")
 hl.plugin.load(os.getenv("HOME") .. "/.local/lib/hyprland/libhyprbars.so")
 
 hl.config({
@@ -11,11 +10,6 @@ hl.config({
 			save_dir = os.getenv("HOME") .. "/Imágenes/Screenshots",
 			window_background = "real",
 			remember_settings = true,
-		},
-		hyprfocus = {
-			keyboard_focus_animation = "flash",
-			mouse_focus_animation = "flash",
-			fade_opacity = 0.85,
 		},
 		hyprbars = {
 			enabled = true,

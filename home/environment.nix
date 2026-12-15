@@ -80,9 +80,6 @@ in
 
   home.file.".local/lib/hyprland/libhymission.so".source = "${hymission}/lib/libhymission.so";
 
-  home.file.".local/lib/hyprland/libhyprfocus.so".source =
-    "${pkgs.hyprlandPlugins.hyprfocus}/lib/libhyprfocus.so";
-
   home.file.".local/lib/hyprland/libhyprbars.so".source =
     "${pkgs.hyprlandPlugins.hyprbars}/lib/libhyprbars.so";
 

@@ -42,7 +42,16 @@ hl.bind(
 	hl.dsp.exec_cmd("ryogami wallpaper browse"),
 	{ description = "Buscar wallpapers en Wallhaven" }
 )
+hl.bind("SUPER + CTRL + W", function()
+	local monitor = hl.get_active_monitor()
+	if monitor then
+		hl.dispatch(hl.dsp.exec_cmd("ryogami wallpaper random --screen " .. monitor.name))
+	end
+end, { description = "Wallpaper aleatorio en el monitor enfocado" })
 hl.bind("SUPER + C", hl.dsp.exec_cmd(clipboard), { description = "Historial de portapapeles" })
+hl.bind("SUPER + comma", hl.dsp.exec_cmd("python3 ~/.config/eww/scripts/notification-history.py"), {
+	description = "Historial de notificaciones",
+})
 hl.bind("SUPER + L", hl.dsp.exec_cmd("~/.config/hypr/scripts/lock.sh"), { description = "Bloquear pantalla" })
 hl.bind("SUPER + A", hl.dsp.exec_cmd(wifi), { description = "Redes WiFi" })
 hl.bind(
@@ -67,6 +76,9 @@ hl.bind("SUPER + V", function()
 		hl.dispatch(hl.dsp.window.center())
 	end
 end, { description = "Alternar flotante (1450x800 y centrar)" })
+hl.bind("SUPER + SHIFT + V", require("configs.corner-window"), {
+	description = "Fijar en la esquina o restaurar la ventana",
+})
 hl.bind("SUPER + P", hl.dsp.window.pseudo(), { description = "Alternar pseudo-tiling" })
 hl.bind("SUPER + grave", hl.dsp.exec_cmd("~/.config/hypr/scripts/hub-toggle.sh"), { description = "Hub dashboard" })
 hl.bind("SUPER + SHIFT + grave", hl.dsp.exec_cmd("~/.config/hypr/scripts/monitor-toggle.sh"), { description = "Monitor del sistema" })
