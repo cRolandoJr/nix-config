@@ -6,6 +6,74 @@
 
 ---
 
+## Navegacion: ventanas, buffers y terminal
+
+Una ventana muestra un buffer; varias ventanas pueden mostrar el mismo archivo.
+Tu leader es Espacio. Los atajos propios se definen en `lua/config/keymaps.lua`
+y `lua/plugins/snacks.lua`; los comandos indicados como estandar vienen de Neovim.
+
+| Accion | Teclas | Origen y modo |
+| --- | --- | --- |
+| Abrir explorador | `F2` o `Espacio e` | Snacks, normal |
+| Abrir terminal abajo | `Espacio t h` | Snacks, normal |
+| Salir de modo terminal | `Ctrl+\` seguido de `Ctrl+n` | Neovim, terminal |
+| Ir al split superior | `Ctrl+w`, `k` | Neovim, normal; evita la colision con LSP |
+| Ir al split inferior | `Ctrl+j` | Propio, normal |
+| Elegir archivo abierto | `Espacio f b` | Snacks, normal |
+| Buffer siguiente / anterior | `Shift+l` / `Shift+h` | Propio, normal |
+| Abrir una ruta en la ventana actual | `:edit /ruta/archivo` | Neovim, normal |
+| Volver al archivo alternativo | `Ctrl+^` | Neovim, normal; depende del teclado |
+| Consultar atajos activos | `Espacio f k` | Snacks, normal |
+
+`Ctrl+k` tiene dos asignaciones en modo normal: la global mueve al split superior,
+pero el LSP del buffer la reemplaza por ayuda de firma al adjuntarse. Para comprobar
+una tecla en el buffer actual usa `:verbose nmap <C-k>`; para la terminal,
+`:verbose tmap <C-k>`. Los mapeos por buffer y los plugins cargados bajo demanda
+pueden hacer que la lista activa dependa del archivo y del momento.
+
+Atajos estandar utiles en modo normal: `Ctrl+w` seguido de `h`, `j`, `k` o `l`
+mueve el foco entre ventanas; `:ls` lista buffers; `:bnext` y `:bprevious`
+los recorren; `:edit /ruta` abre un archivo. `:help` explica los comandos.
+
+En terminal, salir de modo terminal no cierra el proceso. Para volver a escribir
+comandos, enfoca su ventana y pulsa `i`. El explorador F2 no es el selector de
+buffers: usa `Espacio f b` para alternar entre archivos ya abiertos.
+
+## Atajos segun el buffer y el tipo de archivo
+
+Los atajos generales estan en las tablas siguientes. Estos dependen del contexto:
+los de LSP aparecen cuando un servidor se adjunta, no solamente por la extension.
+
+| Contexto | Atajos o comportamiento | Fuente y condicion |
+| --- | --- | --- |
+| Nix, Go, Python, Lua y otros con LSP adjunto | `gd`, `gD`, `gr`, `gi`, `gt`, `K`, `Ctrl+k`, `Espacio rn`, `Espacio ca` y, si disponible, `Espacio ih` | `lsp.lua`: `LspAttach`; `Ctrl+k` en normal pasa a ayuda de firma |
+| Archivo seguido por Git | `]h`, `[h` y `Espacio h...` | `git.lua`: al adjuntarse Gitsigns al buffer |
+| Ayuda, quickfix, lspinfo, checkhealth, man, notify o Trouble | `q` cierra la ventana | `autocmds.lua`: mapeo local al buffer |
+| Dart | Se carga Flutter Tools y sus comandos `:Flutter...` | `lang-flutter.lua`; no declara atajos propios adicionales |
+| Rust | Se carga rustaceanvim | `lang-rust.lua`; los atajos adicionales del plugin dependen de su version |
+| YAML o Ansible | Se carga nvim-ansible | `lang-iac.lua`; no declara explicitamente un atajo para ejecutarlo |
+| Markdown | Se carga render-markdown | `markdown.lua`; renderizado, no un atajo especifico declarado |
+| Terminal de Snacks | Doble `Esc` rapido pasa a modo normal; `q` en normal oculta | Defaults de `snacks.nvim` instalado; puede depender de la version |
+
+Para ver el tipo del buffer actual: `:set filetype?`. Para revisar los mapeos
+locales efectivos: `:nmap <buffer>` y `:imap <buffer>`; en terminal, `:tmap <buffer>`.
+`:verbose nmap <C-k>` muestra de donde sale la asignacion efectiva de esa tecla.
+Los defaults internos de plugins pueden cambiar con la version y se inspeccionan
+en la sesion; esta tabla cubre las condiciones declaradas y el caso de terminal
+comprobado en el codigo instalado.
+
+## Barra de estado, linea de comandos y terminal
+
+La barra de la captura con `NORMAL`, ruta y `nix` es la **barra de estado**;
+tu configuracion la presenta con lualine. La linea inferior donde aparece `:`
+es la **linea de comandos** de Neovim: recibe comandos como `:edit`. No es un
+shell interactivo. `:!comando` ejecuta un comando externo desde esa linea.
+
+La terminal abierta con `Espacio t h` es un buffer de terminal en un split abajo;
+`F4` usa la presentacion de terminal de Snacks configurada por defecto. La barra
+de estado identifica la ventana y el modo; la terminal ocupa el panel de contenido,
+no la barra. Una terminal puede ocupar un split o una ventana flotante.
+
 ## Parte 1 — Cheatsheet completo de tu config
 
 ### General (keymaps.lua)
@@ -15,7 +83,7 @@
 | `Ctrl+s`              | n/i/v | Guardar (+ autoformat al guardar)                  | keymaps.lua |
 | `<leader>qq`          | n     | Salir de Neovim (`:qa`)                            | keymaps.lua |
 | `Esc`                 | n     | Limpiar highlight de busqueda                      | keymaps.lua |
-| `Ctrl+h/j/k/l`        | n     | Moverse entre splits                               | keymaps.lua |
+| `Ctrl+h/j/k/l`        | n     | Moverse entre splits; `Ctrl+k` cambia con LSP      | keymaps.lua |
 | `Ctrl+Flechas`        | n     | Redimensionar split                                | keymaps.lua |
 | `Alt+j/k`             | n/v/i | Mover linea(s) arriba/abajo                        | keymaps.lua |
 | `>` / `<`             | v     | Indentar/desindentar sin perder seleccion          | keymaps.lua |
@@ -83,6 +151,7 @@
 | `-`         | Oil (dir como buffer) | oil.nvim   | Edita el filesystem como si fuera texto |
 
 **`mini.ai` + `nvim-surround`**:
+
 - `mini.ai` extiende los textobjects nativos (`vaq` selecciona dentro/fuera de comillas, `cib` dentro de parentesis/llaves/corchetes sin importar cual sea).
 - `ysiw"` — rodea la palabra con comillas · `cs'"` — cambia `'` por `"` · `ds"` — elimina comillas.
 - `nvim-treesitter-context` deja fijada arriba (hasta 3 lineas) la cabecera de la funcion o bloque actual mientras scrolleas.
@@ -301,7 +370,7 @@ Flutter Tools agrega comandos por encima del LSP estandar:
 ### Lang-specific: Terraform / HCL y Ansible (lang-iac.lua / autocmds.lua)
 
 - **Terraform / HCL**: `.tf`, `.tfvars` y `.hcl` se mapean a `terraform` / `terraform-vars` / `hcl` con indentacion a 2 espacios, Treesitter, `terraformls`, `tflint` y autoformat con `terraform_fmt`.
-- **Ansible**: `mfussenegger/nvim-ansible` detecta playbooks/roles/handlers como `yaml.ansible`, activa `ansiblels` + `ansible-lint` y te permite ejecutar el playbook/task actual con `<leader>te` (o `:lua require('ansible').run()`).
+- **Ansible**: `mfussenegger/nvim-ansible` detecta playbooks/roles/handlers como `yaml.ansible`, activa `ansiblels` + `ansible-lint` ; sus atajos propios deben consultarse en el plugin instalado antes de usarlos.
 
 ---
 
@@ -513,7 +582,7 @@ que el actual sea reflejo. Practicá sobre código real (Wind), no sobre ejercic
 
 - `hjkl` sí, pero **nunca repetido**: si vas a apretar `jjjj`, es `4j` o mejor un salto.
 - Salir de insert sin estirar la mano: ya tenés `Ctrl+s` para guardar; para salir de
-  insert, `jk` o `Esc`. No uses flechas — son el hábito que hardtime castigaba.
+  insert, `Esc`. No uses flechas — son el hábito que hardtime castigaba.
 
 ### Nivel 1 — Moverte por la línea (semana 1)
 
