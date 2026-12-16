@@ -6,7 +6,7 @@
 }:
 
 let
-  # Copo de grafito por encima del formulario centrado.
+  # El copo ocupa el espacio a la izquierda del formulario de Astronaut.
   sddmWallpaper =
     pkgs.runCommand "sddm-wallpaper-nixos.png"
       {
@@ -14,24 +14,36 @@ let
       }
       ''
         magick -size 1920x1080 gradient:'#11151c-#090b10' \
-          \( "${../dotfiles/fastfetch/.config/fastfetch/logos/nixos-graphite.png}" -resize 224x224 \) \
-          -gravity north -geometry +0+124 -composite "$out"
+          "${../dotfiles/fastfetch/.config/fastfetch/logos/nixos-graphite.png}" \
+          -gravity center -geometry -400+0 -composite "$out"
       '';
 
   # Definido una vez, referenciado en extraPackages Y systemPackages.
   # Sin la entry en systemPackages el theme no queda visible para SDDM (cae a Maui).
-  sddmAstronaut = pkgs.sddm-astronaut.override {
-    embeddedTheme = "astronaut";
-    themeConfig = {
-      Background = "${sddmWallpaper}";
-      HeaderText = ""; # el wallpaper ya incluye el logo; texto aquí lo duplicaría
-      AccentColor = "#93A8C4";
-      DimBackground = "0.0";
-      FullBlur = "";
-      PartialBlur = "false";
-      CropBackground = "true";
-    };
-  };
+  sddmAstronaut =
+    (pkgs.sddm-astronaut.override {
+      embeddedTheme = "astronaut";
+      themeConfig = {
+        Background = "${sddmWallpaper}";
+        FormPosition = "right";
+        HeaderText = ""; # el wallpaper ya incluye el logo; texto aquí lo duplicaría
+        AccentColor = "#93A8C4";
+        TimeTextColor = "#E1E8F3";
+        DateTextColor = "#A4B6CE";
+        DimBackground = "0.0";
+        FullBlur = "";
+        PartialBlur = "false";
+        CropBackground = "true";
+      };
+    }).overrideAttrs
+      (previous: {
+        postInstall = (previous.postInstall or "") + ''
+          substituteInPlace "$out/share/sddm/themes/sddm-astronaut-theme/Main.qml" \
+            --replace-fail 'anchors.right: config.FormPosition == "right" ? parent.right : undefined' \
+            'anchors.right: config.FormPosition == "right" ? parent.right : undefined
+                anchors.rightMargin: config.FormPosition == "right" ? parent.width * 0.14 : 0'
+        '';
+      });
 in
 {
   # No modificar los .desktop generados: unificar "Hyprland" y "Hyprland (uwsm-managed)"
