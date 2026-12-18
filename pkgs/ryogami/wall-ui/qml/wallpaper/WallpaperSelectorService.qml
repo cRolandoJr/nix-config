@@ -354,31 +354,57 @@ QtObject {
     if (out.join(" ") !== availableFolders.join(" ")) availableFolders = out
   }
 
+  function duoRows() {
+    var files = Object.create(null)
+    var laptops = Object.create(null)
+    var pairs = []
+    for (var row of _wallpaperData) {
+      if (row.type !== "static") continue
+      files[row.name] = row
+      var key = /^match-(.+)-laptop\.[^.]+$/.exec(row.name)
+      if (key) laptops[key[1]] = row
+    }
+    for (var name in files) {
+      var match = /^match-(.+)-externo\.[^.]+$/.exec(name)
+      if (!match || !laptops[match[1]] || Config.duos.hidden.includes(name)) continue
+      pairs.push({external: files[name], laptop: laptops[match[1]], label: match[1].replace(/-/g, " ")})
+    }
+    for (var pair of Config.duos.saved) {
+      if (files[pair.laptop] && files[pair.external])
+        pairs.push({external: files[pair.external], laptop: files[pair.laptop], label: pair.label, custom: true})
+    }
+    return pairs
+  }
+
+  function saveDuo(label, laptop, external) {
+    var saved = Config.duos.saved.concat([{label: label, laptop: laptop, external: external}])
+    Config.saveKey("duos", {saved: saved, hidden: Config.duos.hidden})
+  }
+
+  function unpairDuo(item) {
+    var saved = Config.duos.saved
+    var hidden = Config.duos.hidden
+    if (item.customDuo) saved = saved.filter(p => p.label.toUpperCase() !== item.duoLabel)
+    else hidden = hidden.concat([item.name])
+    Config.saveKey("duos", {saved: saved, hidden: hidden})
+    updateFilteredModel()
+  }
+
   function updateFilteredModel(skipCrossfade) {
     _skipCrossfade = !!skipCrossfade
     _rebuildFolders()
 
     var duo = selectedTypeFilter === "duo"
-    var laptops = Object.create(null)
-    if (duo) {
-      for (var row of _wallpaperData) {
-        var key = /^match-(.+)-laptop\.[^.]+$/.exec(row.name)
-        if (key && row.type === "static") laptops[key[1]] = row
-      }
-    }
+    var rows = duo ? duoRows() : _wallpaperData
     var items = []
-    for (var i = 0; i < _wallpaperData.length; i++) {
-      var item = _wallpaperData[i]
+    for (var i = 0; i < rows.length; i++) {
+      var item = duo ? rows[i].external : rows[i]
       var hue = item.hue
       var saturation = item.saturation || 0
       var effectiveType = (item.type === "we" && item.videoFile) ? "video" : item.type
       if (selectedFolder !== "*" && _folderOf(item) !== selectedFolder) continue
-      var laptop = null
-      if (duo) {
-        var match = /^match-(.+)-externo\.[^.]+$/.exec(item.name)
-        if (!match || item.type !== "static" || !laptops[match[1]]) continue
-        laptop = laptops[match[1]]
-      } else if (selectedTypeFilter !== "" && effectiveType !== selectedTypeFilter) continue
+      var laptop = duo ? rows[i].laptop : null
+      if (!duo && selectedTypeFilter !== "" && effectiveType !== selectedTypeFilter) continue
       if (selectedColorFilter !== -1 && hue !== selectedColorFilter) continue
       if (favouriteFilterActive && !isFavourite(item.name, item.weId)) continue
 
@@ -390,7 +416,8 @@ QtObject {
         applyCount: (item.applyCount != null ? item.applyCount : 0),
         laptopPath: laptop ? laptop.path : "",
         laptopThumb: laptop ? laptop.thumb : "",
-        duoLabel: laptop ? match[1].replace(/-/g, " ").toUpperCase() : "",
+        duoLabel: duo ? rows[i].label.toUpperCase() : "",
+        customDuo: duo && !!rows[i].custom,
         placeholder: !!item.placeholder
       })
     }
@@ -520,6 +547,7 @@ QtObject {
   }
 
   function deleteWallpaperItem(type, name, weId) {
+    if (selectedTypeFilter === "duo") return
     for (var i = filteredModel.count - 1; i >= 0; i--) {
       var fi = filteredModel.get(i)
       if (fi.name === name && (fi.weId || "") === (weId || "")) {

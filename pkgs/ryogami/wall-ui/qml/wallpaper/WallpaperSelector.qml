@@ -71,7 +71,34 @@ Scope {
     if (Config.closeOnSelection) wallpaperSelector.showing = false
   }
 
+  property var pairFirst: null
+  property var pairSecond: null
+  property string savedPairLabel: ""
+
+  function startPair(item) {
+    if (item.laptopPath) {
+      service.unpairDuo(item)
+      return
+    }
+    pairFirst = {name: item.name, thumb: item.thumb}
+    _focusActiveList()
+  }
+
+  function cancelPair() {
+    pairSecond = null
+    pairFirst = null
+    pairName.text = ""
+    if (showing) _focusActiveList()
+  }
+
   function _applyItem(item, forcePicker) {
+    if (pairFirst) {
+      if (item.type === "static" && item.name !== pairFirst.name && !item.laptopPath) {
+        pairSecond = {name: item.name, thumb: item.thumb}
+        pairName.forceActiveFocus()
+      }
+      return
+    }
     if (item && item.kind === "theme") {
       Quickshell.execDetached(["ryoku-shell", "theme", item.id])
       wallpaperSelector.themesOpen = false
@@ -151,6 +178,16 @@ Scope {
           idx = 0
         } else if (wallpaperSelector.showing && wallpaperSelector._preCommitIndex >= 0) {
           idx = Math.min(wallpaperSelector._preCommitIndex, service.filteredModel.count - 1)
+        }
+        if (wallpaperSelector.savedPairLabel && service.selectedTypeFilter === "duo") {
+          for (var i = 0; i < service.filteredModel.count; i++) {
+            if (service.filteredModel.get(i).duoLabel === wallpaperSelector.savedPairLabel) {
+              wallpaperSelector.suppressWidthAnim = true
+              idx = i
+              break
+            }
+          }
+          wallpaperSelector.savedPairLabel = ""
         }
         wallpaperSelector._preCommitIndex = -1
         sliceListView.currentIndex = idx
@@ -352,6 +389,8 @@ Scope {
       service.startCacheCheck()
       cardShowTimer.restart()
     } else {
+      cancelPair()
+      savedPairLabel = ""
       cardShowTimer.stop()
       cardVisible = false
       settingsOpen = false
@@ -384,7 +423,10 @@ Scope {
 
       service.filterTransitioning = true
       _snapshotCommitFallback.restart()
+      // Only the most recent filter change owns the pending rows.
+      var pending = service._pendingItems
       sliceListView.grabToImage(function(result) {
+        if (pending !== service._pendingItems) return
         _snapshotCommitFallback.stop()
         _snapshotImage.source = result.url
         _snapshotImage.visible = true
@@ -436,7 +478,9 @@ Scope {
     interval: 0
     onTriggered: {
       console.log("[TIMER] posIdx=", posIdx, "count=", sliceListView.count, "visible=", sliceListView.visible, "contentX=", sliceListView.contentX, "width=", sliceListView.width, "height=", sliceListView.height, "contentWidth=", sliceListView.contentWidth)
+      if (wallpaperSelector.suppressWidthAnim) sliceListView.forceLayout()
       sliceListView.positionViewAtIndex(posIdx, ListView.Center)
+      if (wallpaperSelector.suppressWidthAnim && sliceListView.count > 0) sliceListView.currentIndex = posIdx
       console.log("[TIMER] after position: contentX=", sliceListView.contentX)
       wallpaperSelector.suppressWidthAnim = false
     }
@@ -627,6 +671,141 @@ Scope {
 
     exclusionMode: ExclusionMode.Ignore
 
+    Rectangle {
+      id: pairHint
+      visible: !!wallpaperSelector.pairFirst && !wallpaperSelector.pairSecond
+      anchors.horizontalCenter: parent.horizontalCenter
+      anchors.bottom: sliceListView.top
+      anchors.bottomMargin: 6
+      z: 100
+      width: hintRow.implicitWidth + 20; height: 36
+      color: pairEditor.panelColor; radius: 12
+      Row {
+        id: hintRow
+        anchors.centerIn: parent; spacing: 12
+        Image {
+          width: 44; height: 25
+          source: wallpaperSelector.pairFirst ? ImageService.fileUrl(wallpaperSelector.pairFirst.thumb) : ""
+        }
+        Text {
+          anchors.verticalCenter: parent.verticalCenter
+          text: "Choose a second wallpaper"
+          color: pairEditor.ink; font.family: Style.fontFamily
+        }
+        FilterButton {
+          label: "CANCEL"; register: false; colors: wallpaperSelector.colors
+          onClicked: wallpaperSelector.cancelPair()
+        }
+      }
+    }
+
+    Rectangle {
+      id: pairEditor
+      anchors.fill: parent
+      z: 1100
+      color: "#99000000"
+      visible: !!wallpaperSelector.pairSecond
+      readonly property color panelColor: wallpaperSelector.colors ? wallpaperSelector.colors.surface : "#15171b"
+      readonly property color ink: wallpaperSelector.colors ? wallpaperSelector.colors.surfaceText : "#eeeeee"
+      readonly property string label: pairName.text.trim()
+      readonly property bool taken: visible && (service.duoRows().some(p => p.label.toUpperCase() === label.toUpperCase())
+          || Config.duos.saved.some(p => p.label.toUpperCase() === label.toUpperCase()))
+      function swap() {
+        var first = wallpaperSelector.pairFirst
+        wallpaperSelector.pairFirst = wallpaperSelector.pairSecond
+        wallpaperSelector.pairSecond = first
+      }
+      function save() {
+        if (!visible || !label || taken) return
+        wallpaperSelector.savedPairLabel = label.toUpperCase()
+        service.saveDuo(label, wallpaperSelector.pairFirst.name, wallpaperSelector.pairSecond.name)
+        wallpaperSelector.cancelPair()
+        service.selectedColorFilter = -1
+        service.favouriteFilterActive = false
+        service.selectedFolder = "*"
+        service.selectedTypeFilter = "duo"
+      }
+      MouseArea {
+        anchors.fill: parent; hoverEnabled: true; acceptedButtons: Qt.AllButtons
+        onWheel: wheel => wheel.accepted = true
+        onClicked: wallpaperSelector.cancelPair()
+      }
+      Rectangle {
+        anchors.centerIn: parent
+        width: Math.min(parent.width - 40, 760 * Config.uiScale)
+        height: pairColumn.implicitHeight + 40
+        color: pairEditor.panelColor; radius: Style.radiusLarge
+        border.color: Qt.rgba(1, 1, 1, 0.16)
+        MouseArea { anchors.fill: parent; acceptedButtons: Qt.AllButtons }
+        Column {
+          id: pairColumn
+          anchors.centerIn: parent; width: parent.width - 40; spacing: 16
+          Text {
+            text: "Pair wallpapers"; color: pairEditor.ink
+            font.family: Style.fontFamily; font.pixelSize: 18; font.weight: Font.DemiBold
+          }
+          Row {
+            width: parent.width; spacing: 12
+            Repeater {
+              model: [wallpaperSelector.pairFirst, wallpaperSelector.pairSecond]
+              Column {
+                required property int index
+                required property var modelData
+                width: (pairColumn.width - 12) / 2; spacing: 6
+                Image {
+                  width: parent.width; height: width * 9 / 16
+                  fillMode: Image.PreserveAspectFit
+                  source: modelData ? ImageService.fileUrl(modelData.thumb) : ""
+                }
+                Text {
+                  anchors.horizontalCenter: parent.horizontalCenter
+                  text: index === 0 ? "LAPTOP" : "EXTERNAL"
+                  color: pairEditor.ink; font.family: Style.fontFamily; font.pixelSize: 11
+                }
+              }
+            }
+          }
+          TextField {
+            id: pairName
+            width: parent.width; height: 38
+            placeholderText: "Pair name"; maximumLength: 40; selectByMouse: true
+            font.family: Style.fontFamily; color: pairEditor.ink
+            placeholderTextColor: Qt.rgba(pairEditor.ink.r, pairEditor.ink.g, pairEditor.ink.b, 0.6)
+            background: Rectangle {
+              radius: 8; color: Qt.rgba(0, 0, 0, 0.18)
+              border.color: Qt.rgba(1, 1, 1, 0.25)
+            }
+            onAccepted: pairEditor.save()
+            Keys.onEscapePressed: wallpaperSelector.cancelPair()
+          }
+          Item {
+            width: parent.width; height: actions.height
+            FilterButton {
+              label: "⇄  SWAP"; register: false; colors: wallpaperSelector.colors
+              onClicked: pairEditor.swap()
+            }
+            Text {
+              visible: pairEditor.taken; text: "Name already in use"
+              anchors.centerIn: parent; color: pairEditor.ink; font.family: Style.fontFamily
+            }
+            Row {
+              id: actions; anchors.right: parent.right; spacing: 8
+              FilterButton {
+                label: "CANCEL"; register: false; colors: wallpaperSelector.colors
+                onClicked: wallpaperSelector.cancelPair()
+              }
+              FilterButton {
+                label: "SAVE"; register: false; colors: wallpaperSelector.colors
+                isActive: true; enabled: pairEditor.label.length > 0 && !pairEditor.taken
+                opacity: enabled ? 1 : 0.4
+                onClicked: pairEditor.save()
+              }
+            }
+          }
+        }
+      }
+    }
+
     Shortcut {
       sequence: "Ctrl+X"
       context: Qt.WindowShortcut
@@ -716,8 +895,8 @@ Scope {
       }
       onFollowToggled: Quickshell.execDetached(["ryoku-shell", "theme", "Wallpaper"])
       visible: !wallpaperSelector.browseOpen
-      enabled: wallpaperSelector._filterBarShown
-      opacity: (wallpaperSelector.browseOpen || !wallpaperSelector._filterBarShown) ? 0 : 1
+      enabled: wallpaperSelector._filterBarShown && !wallpaperSelector.pairFirst
+      opacity: (wallpaperSelector.pairFirst || wallpaperSelector.browseOpen || !wallpaperSelector._filterBarShown) ? 0 : 1
       Behavior on opacity { NumberAnimation { duration: Style.animNormal } }
 
       HoverHandler {
@@ -1073,7 +1252,10 @@ Scope {
         }
       }
 
-      Keys.onEscapePressed: wallpaperSelector.showing = false
+      Keys.onEscapePressed: {
+        if (wallpaperSelector.pairFirst) wallpaperSelector.cancelPair()
+        else wallpaperSelector.showing = false
+      }
       Keys.onReturnPressed: {
         if (currentIndex >= 0 && wallpaperSelector._activeModel && currentIndex < wallpaperSelector._activeModel.count) {
           const item = wallpaperSelector._activeModel.get(currentIndex)
@@ -1132,6 +1314,10 @@ Scope {
         }
 
         if (event.key === Qt.Key_Delete && !(event.modifiers & Qt.ShiftModifier)) {
+          if (wallpaperSelector.pairFirst || service.selectedTypeFilter === "duo") {
+            event.accepted = true
+            return
+          }
           if (currentIndex >= 0 && wallpaperSelector._activeModel && currentIndex < wallpaperSelector._activeModel.count) {
             const item = wallpaperSelector._activeModel.get(currentIndex)
             const idx = currentIndex
@@ -1153,6 +1339,7 @@ Scope {
         service: wallpaperSelector.selectorService
         suppressWidthAnim: wallpaperSelector.suppressWidthAnim
         isDepth: wallpaperSelector._isDepthWall(model.path)
+        onPairRequested: item => wallpaperSelector.startPair(item)
         applyRequest: function(item, forcePicker) { wallpaperSelector._applyItem(item, forcePicker) }
         deleteRequest: function(item) {
           wallpaperSelector._deleteConfirmSlug = "" + item.slug

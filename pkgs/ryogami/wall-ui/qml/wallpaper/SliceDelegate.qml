@@ -17,6 +17,7 @@ Item {
     property int sliceWidth: 108
     property int skewOffset: 28
     property var service
+    signal pairRequested(var item)
     property var applyRequest: null
     property var deleteRequest: null
     property bool isDepth: false
@@ -702,7 +703,7 @@ Item {
                     spacing: 6
 
 
-                    property int _slotCount: delegateItem.model.type === "we" ? 3 : 2
+                    property int _slotCount: delegateItem.model.laptopPath ? 2 : 3
                     property real _slotWidth: (width - spacing * (_slotCount - 1)) / _slotCount
 
                     ActionButton {
@@ -718,6 +719,18 @@ Item {
                     }
 
                     ActionButton {
+                        visible: delegateItem.model.type === "static"
+                        width: backActionRow._slotWidth
+                        colors: delegateItem.colors
+                        icon: "\u21c4"; label: delegateItem.model.laptopPath ? "UNPAIR" : "PAIR"
+                        onClicked: {
+                            delegateItem.flipped = false
+                            delegateItem.pairRequested(delegateItem.model)
+                        }
+                    }
+
+                    ActionButton {
+                        visible: !delegateItem.model.laptopPath
                         width: backActionRow._slotWidth
                         colors: delegateItem.colors
                         icon: "\u{f0a79}"; label: "DELETE"; danger: true

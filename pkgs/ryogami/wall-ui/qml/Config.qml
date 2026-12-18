@@ -79,6 +79,7 @@ QtObject {
 
     readonly property string mainMonitor: _data.monitor ?? ""
 
+    readonly property var duos: _data.duos ?? {saved: [], hidden: []}
     readonly property bool closeOnSelection: _data.general?.closeOnSelection !== false
     readonly property bool filterBarAlwaysVisible: _data.general?.filterBarAlwaysVisible !== false
     readonly property int randomInterval: _data.general?.randomInterval ?? 300
