@@ -89,6 +89,10 @@ Scope {
       wallpaperSelector._workshopOpen = true
       return
     }
+    if (item.laptopPath) {
+      service.applyDuo(item.laptopPath, item.path)
+      return
+    }
     if (forcePicker || Config.wallpaperPerMonitor) {
       _monitorPicker.open(item)
       return

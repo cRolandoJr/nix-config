@@ -245,11 +245,30 @@ Item {
     Item {
         id: imageContainer
         anchors.fill: parent
+        Rectangle {
+            anchors.fill: parent
+            visible: duoPreview.visible
+            color: "#101215"
+        }
+        Image {
+            id: duoPreview
+            visible: !!delegateItem.model.laptopThumb && delegateItem.isCurrent
+            anchors.left: parent.left
+            anchors.leftMargin: delegateItem._skAbs / 2
+            anchors.verticalCenter: parent.verticalCenter
+            width: parent.width * 0.38
+            height: parent.height
+            source: visible ? ImageService.fileUrl(delegateItem.model.laptopThumb) : ""
+            fillMode: Image.PreserveAspectFit
+            asynchronous: true
+        }
         Image {
             id: thumbImage
             anchors.fill: parent
+            anchors.leftMargin: duoPreview.visible ? duoPreview.x + duoPreview.width + 6 : 0
+            anchors.rightMargin: duoPreview.visible ? delegateItem._skAbs / 2 : 0
             source: delegateItem.model.thumb ? ImageService.fileUrl(delegateItem.model.thumb) : ""
-            fillMode: Image.PreserveAspectCrop
+            fillMode: duoPreview.visible ? Image.PreserveAspectFit : Image.PreserveAspectCrop
             smooth: true
             asynchronous: true
             cache: true
@@ -393,7 +412,8 @@ Item {
         Text {
             id: typeBadgeText
             anchors.centerIn: parent
-            text: delegateItem.model.type === "static" ? "PIC" : ((delegateItem.model.type === "video" || delegateItem.model.videoFile) ? "VID" : "WE")
+            text: delegateItem.model.laptopPath ? (delegateItem.isCurrent ? "DUO  ·  " + delegateItem.model.duoLabel : "DUO")
+                  : delegateItem.model.type === "static" ? "PIC" : ((delegateItem.model.type === "video" || delegateItem.model.videoFile) ? "VID" : "WE")
             font.family: Style.fontFamily
             font.pixelSize: 9
             font.weight: Font.Bold

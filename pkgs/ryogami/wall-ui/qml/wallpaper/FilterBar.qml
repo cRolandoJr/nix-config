@@ -92,7 +92,8 @@ Item {
         Repeater {
             model: [
                 { type: "", label: "ALL" },
-                { type: "static", label: "PIC" }
+                { type: "static", label: "PIC" },
+                { type: "duo", label: "DUO" }
                 // { type: "video", label: "VID" },  // sin backend de video
                 // { type: "we", label: "WE" }       // sin Steam Workshop
             ]

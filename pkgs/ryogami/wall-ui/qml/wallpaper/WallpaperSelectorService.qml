@@ -188,6 +188,7 @@ QtObject {
       _wallpaperData.push(item)
       _wallpaperDataKeys[lookupKey] = true
 
+      if (service.selectedTypeFilter === "duo") return // cacheReady rebuilds complete pairs
       var idx = _findInsertIndex(item)
       service.filteredModel.insert(idx, item)
     }
@@ -357,6 +358,14 @@ QtObject {
     _skipCrossfade = !!skipCrossfade
     _rebuildFolders()
 
+    var duo = selectedTypeFilter === "duo"
+    var laptops = Object.create(null)
+    if (duo) {
+      for (var row of _wallpaperData) {
+        var key = /^match-(.+)-laptop\.[^.]+$/.exec(row.name)
+        if (key && row.type === "static") laptops[key[1]] = row
+      }
+    }
     var items = []
     for (var i = 0; i < _wallpaperData.length; i++) {
       var item = _wallpaperData[i]
@@ -364,7 +373,12 @@ QtObject {
       var saturation = item.saturation || 0
       var effectiveType = (item.type === "we" && item.videoFile) ? "video" : item.type
       if (selectedFolder !== "*" && _folderOf(item) !== selectedFolder) continue
-      if (selectedTypeFilter !== "" && effectiveType !== selectedTypeFilter) continue
+      var laptop = null
+      if (duo) {
+        var match = /^match-(.+)-externo\.[^.]+$/.exec(item.name)
+        if (!match || item.type !== "static" || !laptops[match[1]]) continue
+        laptop = laptops[match[1]]
+      } else if (selectedTypeFilter !== "" && effectiveType !== selectedTypeFilter) continue
       if (selectedColorFilter !== -1 && hue !== selectedColorFilter) continue
       if (favouriteFilterActive && !isFavourite(item.name, item.weId)) continue
 
@@ -374,6 +388,9 @@ QtObject {
         hue: hue, saturation: saturation,
         richness: (item.richness != null ? item.richness : 0),
         applyCount: (item.applyCount != null ? item.applyCount : 0),
+        laptopPath: laptop ? laptop.path : "",
+        laptopThumb: laptop ? laptop.thumb : "",
+        duoLabel: laptop ? match[1].replace(/-/g, " ").toUpperCase() : "",
         placeholder: !!item.placeholder
       })
     }
@@ -454,6 +471,20 @@ QtObject {
       }
     }
     return picks
+  }
+
+  function applyDuo(laptopPath, externalPath) {
+    var screens = Quickshell.screens.map(s => s.name)
+    var laptop = screens.find(name => name.startsWith("eDP-"))
+    var external = screens.find(name => name !== laptop)
+    if (!laptop || !external || screens.length !== 2) {
+      _handleApplyResult(null, {message: "DUO requires a laptop and one external monitor"})
+      return
+    }
+    DaemonClient.applyStatic(laptopPath, [laptop], null, screens, function(result, error) {
+      if (error) service._handleApplyResult(result, error)
+      else service.applyStatic(externalPath, [external])
+    })
   }
 
   function applyStatic(path, outputs) {
